@@ -1,0 +1,17 @@
+// Pie de página.
+/* PIE: información de autoría y retorno al inicio. */
+.footer {
+    border-top: 1px solid var(--line);
+    padding-block: 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+.footer p,
+.footer > span,
+.footer > a:last-child {
+    font-size: 10px;
+    margin: 0;
+    line-height: 1.6;
+}
