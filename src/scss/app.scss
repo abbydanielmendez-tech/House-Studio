@@ -11,9 +11,6 @@
 
 // 2. CABECERA y hero antiguo (el hero vigente es scenes/_hero)
 @use "layout/header";
-@use "scenes/hero-legacy";
-@use "components/circle-link";
-@use "scenes/hero-legacy-scene";
 @use "components/service-strip";
 
 // 3. PROYECTOS
@@ -23,12 +20,11 @@
 @use "components/tags";
 @use "components/project-actions";
 
-// 4. BANNERS, GALERÍA, SOBRE MÍ, CONTACTO, PIE
+// 4. BANNER, CASOS DE MARCA, SOBRE MÍ, PIE
 @use "components/banners";
-@use "components/stack-deck";
 @use "components/vertical-tabs";
+@use "components/flip-links";
 @use "components/about";
-@use "components/contact";
 @use "layout/footer";
 
 // 5. MODAL y movimiento heredado
@@ -45,7 +41,6 @@
 // 8. MODO OSCURO, tema, franjas y apariciones
 @use "layers/dark-mode";
 @use "components/theme-toggle";
-@use "components/typewriter";
 @use "components/marquee";
 @use "components/scroll-reveal";
 @use "layers/experience-media";
@@ -61,7 +56,6 @@
 // 12. PROFUNDIDAD 3D y HOVERS (se cargan al final para sumarse a todo lo anterior)
 @use "components/hover-fx";
 @use "components/site-header";
-@use "components/showcase";
 
 // 12b. CARRUSEL de proyectos (reemplaza la grilla; va después de las capas que aún mencionan .project:first-child)
 @use "components/carousel";

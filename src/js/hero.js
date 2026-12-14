@@ -116,9 +116,7 @@
     const RAMP = 1.1, RATE_MIN = .6;   // frenado en los extremos del vaivén
     function setupVideo() {
         if (!video || saveData || calm()) return;   // solo el póster
-        // Full HD (1920×1080) solo si la pantalla lo aprovecha; teléfonos y pantallas pequeñas reciben la versión 720p (más liviana).
-        const pixels = innerWidth * Math.min(devicePixelRatio || 1, 2);
-        video.src = innerWidth <= 700 || pixels <= 1500 ? video.dataset.srcSm : video.dataset.src;
+        video.src = video.dataset.src;
         try { video.load(); } catch (error) { /* navegador sin multimedia */ }
         videoReady = true;
         if ('requestVideoFrameCallback' in video) {
@@ -238,7 +236,7 @@
 
     /* ---------- 6. Integración con el scroll ---------- */
     // out (0…1) = cuánto se alejó el hero. El video se mueve más lento y crece un poco (profundidad),
-    // se oscurece hasta el negro del vistazo (.hero-dim) y la interfaz sube y se desvanece.
+    // se oscurece hasta el negro (.hero-dim) y la interfaz sube y se desvanece.
     const bg = $('.hero-bg'), dim = $('.hero-dim'), ui = $('.hero-ui');
     let tx = 0, ty = 0, hx = 0, hy = 0, out = 0, outTarget = 0, raf = 0, heroHeight = 1;
     function paint() {

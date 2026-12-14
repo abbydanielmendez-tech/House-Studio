@@ -12,10 +12,7 @@
     --blue: #79a4ff;
 }
 /* Los colores de las piezas originales se conservan; no se invierten imágenes. */
-[data-theme="dark"] .service-strip,
-[data-theme="dark"] .film:not(.film-second) { background: #193d8e; color: #fff3dc; }
-[data-theme="dark"] .film-second { background: #442d24; color: #fff3dc; }
+[data-theme="dark"] .service-strip { background: #193d8e; color: #fff3dc; }
 [data-theme="dark"] .cover-art { color: #191919; }
 [data-theme="dark"] .cover-festival { background: #193d8e; color: #fff3dc; }
 [data-theme="dark"] .skip { background: #fff3dc; color: #191919; }
-[data-theme="dark"] .hero-floor button { color: #fff3dc; }

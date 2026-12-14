@@ -24,7 +24,6 @@ h2 em {color:var(--blue)}
 .nav {height:84px;border-bottom:1px solid var(--line)}
 .wordmark {font-family:Arial,Helvetica,sans-serif;font-size:22px;letter-spacing:-1px;font-weight:700;transform:none;line-height:.95;color:var(--ink)}
 .wordmark span {font-weight:400;letter-spacing:.3px;font-size:14px;margin-top:5px}
-.nav nav {color:var(--muted)}
 .nav-contact {border-color:var(--line);background:var(--paper);color:var(--ink)}
 .nav-contact:hover {border-color:var(--blue)}
 /* La franja nace del negro del césped y desemboca suavemente en los proyectos. */
@@ -35,9 +34,6 @@ html .service-strip, html[data-theme="dark"] .service-strip {
 }
 .service-strip b {color:var(--blue);font-size:.85em}
 html[data-theme="light"] .service-strip {background:linear-gradient(#060a0b,#171e21);color:#ded4c3}
-
-/* 3. Proyectos: superficies discretas; el trabajo es el protagonista. */
-.project-grid {gap:48px 30px}
 .project {min-width:0}
 .project:first-child {background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow)}
 .project:first-child .project-info {padding:clamp(24px,4vw,52px)}
@@ -63,37 +59,29 @@ html .cover-festival,html[data-theme="dark"] .cover-festival {background:linear-
 .brand-case-footer a {color:var(--blue)}
 .brand-jump a {color:var(--muted);background:transparent}
 .brand-jump a:hover {background:var(--surface);color:var(--blue);border-color:var(--blue)}
-.house-gallery-heading {padding-top:55px;border-top:1px solid var(--line)}
-.house-gallery-heading h3 {font-weight:500}
 
-/* 5. Grandes pausas visuales con la luz del horizonte, sin bloques saturados. */
-html .film,html[data-theme="dark"] .film:not(.film-second),html .film-second,html[data-theme="dark"] .film-second {
+html .film, html[data-theme="dark"] .film {
     background:radial-gradient(ellipse at 80% 60%,var(--glow),transparent 60%),linear-gradient(150deg,var(--deep),var(--paper));
     color:var(--ink);border-block:1px solid var(--line);
 }
 .film h2 {font-weight:500}
 .film p:last-child {color:var(--muted)}
-.film-art,.film-second .film-art {transform:none;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.film-art {transform:none;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
 .about {background:linear-gradient(var(--cream),var(--paper));border-block:1px solid var(--line)}
 .about-art {transform:none}
 .about-art img {border:1px solid var(--line);box-shadow:var(--shadow)}
 .about-art span {font-weight:500;font-size:22px;letter-spacing:-.5px;color:var(--muted)}
 .about p:not(.eyebrow):not(.hand-note) {color:var(--muted);font-size:15px;line-height:1.85}
-.contact {position:relative;background:radial-gradient(ellipse at 90% 50%,var(--glow),transparent 65%)}
-.contact h2 {color:var(--ink)}
-.circle-link {background:transparent;border:1px solid var(--blue);color:var(--blue);transition:background .3s,color .3s}
-.circle-link:hover {background:var(--blue);color:var(--cream)}
-.contact-bottom {border-color:var(--line);color:var(--muted)}
 .footer {border-color:var(--line);color:var(--muted);padding-bottom:100px}
-.footer a:hover {color:var(--blue)}
+.footer-meta a:hover {color:var(--blue)}
 .theme-toggle {background:var(--paper);color:var(--ink);border-color:var(--line);box-shadow:var(--shadow)}
 #detail-dialog {background:var(--paper);color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow)}
 .dialog-close {background:var(--surface);color:var(--ink);border:1px solid var(--line)}
 html .skip {background:var(--blue);color:var(--cream)}
 @media(max-width:700px) {
-    .nav {height:76px}.nav nav{gap:16px}
+    .nav {height:76px}
     .project:first-child .project-info {padding:24px}
-    .brand-case {border-radius:10px}.project-grid{gap:38px}
+    .brand-case {border-radius:10px}
     .film-layout {gap:36px}.about-grid{gap:40px}
     .theme-toggle {bottom:16px;right:16px}
     .footer {padding-bottom:100px}

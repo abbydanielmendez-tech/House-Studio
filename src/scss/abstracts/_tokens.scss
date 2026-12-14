@@ -13,8 +13,7 @@ $day: (cream:#eee7da, paper:#e5dccd, ink:#20282b, muted:#5a5c58,
 // Se emite como --pr-* dentro de .pricing; no pisa las variables globales del tema.
 // >>> COLOR DE ACENTO (letras, líneas, bordes y brillos de la sección): cambia SOLO este valor. <<<
 $pr-accent: #e8812e;   // naranja. El ámbar original era #a77b50
-$pricing: (pr-black:#080b0d, pr-carbon:#15191c, pr-petrol:#14252d, pr-graphite:#303638,
-  pr-silver:#c5c8c8, pr-ivory:#f7f7f5, pr-amber:$pr-accent);
+$pricing: (pr-black:#080b0d, pr-carbon:#15191c, pr-petrol:#14252d, pr-silver:#c5c8c8, pr-ivory:#f7f7f5, pr-amber:$pr-accent);
 
 // Reutilizable: transforma cada par nombre/valor en una propiedad --nombre.
 @mixin emit($palette) {

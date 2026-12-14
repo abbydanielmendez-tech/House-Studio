@@ -1,10 +1,4 @@
-// Grid de proyectos, portadas y fichas.
-/* PROYECTOS: dos columnas en escritorio y una en móvil. */
-.project-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 48px 30px;
-}
+
 /* PROYECTO DESTACADO: la primera tarjeta ocupa todo el ancho. */
 .project:first-child {
     grid-column: 1/-1;

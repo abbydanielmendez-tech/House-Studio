@@ -6,5 +6,3 @@
 .scroll-reveal.is-visible { opacity: 1; translate: 0 0; }
 /* Si recibe foco con Tab, el contenido se muestra inmediatamente. */
 .scroll-reveal:focus-within { opacity: 1; translate: 0 0; }
-.motion-paused .scroll-reveal { opacity: 1; translate: 0 0; }
-.motion-paused .marquee-track { transform: none; }

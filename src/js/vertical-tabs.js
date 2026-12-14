@@ -28,7 +28,7 @@
 
    Accesibilidad: patrón de pestañas (role="tablist"/"tab"/"tabpanel") con flechas, Inicio y Fin; las diapositivas
    no activas van aria-hidden. Regla de movimiento del sitio: script.js fija data-motion="on" y eso gana sobre
-   "reducir movimiento" (igual que hero.js y stack-deck.js); si se quita, sin movimiento no hay avance automático.
+   "reducir movimiento" (igual que hero.js); si se quita, sin movimiento no hay avance automático.
 
    Imágenes: llegan con loading="lazy"; cuando el componente se acerca a la pantalla se cargan todas, para que la
    siguiente diapositiva ya esté lista cuando entre. */

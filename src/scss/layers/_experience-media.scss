@@ -5,5 +5,5 @@
 }
 @media (prefers-reduced-motion: reduce) {
     html:not([data-motion="on"]) .scroll-reveal { opacity: 1 !important; translate: none !important; transition: none; }
-    html:not([data-motion="on"]) .marquee-track, html:not([data-motion="on"]) .type-letter.is-cursor::after { animation: none !important; }
+    html:not([data-motion="on"]) .marquee-track { animation: none !important; }
 }

@@ -88,20 +88,6 @@
     text-underline-offset: 4px;
 }
 
-.house-gallery-heading {
-    padding-top: 25px;
-    margin-bottom: 30px;
-}
-.house-gallery-heading h3 {
-    font-size: 35px;
-    letter-spacing: -0.04em;
-    margin: 0 0 15px;
-}
-.house-gallery-heading p:last-child {
-    font-size: 14px;
-    color: var(--muted);
-}
-
 /* Los visores también conservan la identidad visual de House Studio. */
 dialog[data-brand-theme="carmencita"],
 dialog[data-brand-theme="moonflower"] {
@@ -121,8 +107,5 @@ dialog[data-brand-theme="moonflower"] {
     .brand-jump a {
         font-size: 11px;
         padding: 10px 12px;
-    }
-    .house-gallery-heading h3 {
-        font-size: 28px;
     }
 }

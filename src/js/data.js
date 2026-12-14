@@ -1,7 +1,7 @@
 /* ==========================================================
    ARCHIVO: data.js
-   CATÁLOGO LOCAL DE OCHO PROYECTOS. profile: datos personales. projects: sitios, capturas, tecnologías e historia. gallery: piezas de House Studio. banners: imágenes o videos de separadores. brands: Carmencita y Moonflower. Agregá objetos respetando comas, comillas y un id único. Es JavaScript público, no una base de datos de servidor.
-   Pegá TODO este contenido en data.js (sin .txt).
+   Catálogo de contenido. projects: sitios y apps. banners: separadores con imagen. brands: casos de identidad visual.
+   Agregá objetos respetando las comas.
    ========================================================== */
 
 /**
@@ -15,15 +15,7 @@
 // window.STUDIO hace que script.js pueda consultar este catálogo.
 // IMPORTANTE: se descarga al navegador. Nunca coloqués claves o datos privados aquí.
 window.STUDIO = {
-    // 01. PERFIL DE REFERENCIA.
-    // En esta versión la biografía y los enlaces del HTML se editan en index.html.
-    // Cambiar profile por sí solo no cambia esos textos visibles.
-    profile: {
-        name: "Abby Mendez Alvarez",
-        location: "La Suiza, Turrialba · Costa Rica",
-        whatsapp: "50662395171",
-    },
-    // 02. PROYECTOS WEB Y APPS.
+    // 01. PROYECTOS WEB Y APPS.
     // id: identificador único. title: nombre visible. label: especialidad.
     // category: filtro ('web', 'apps' o una categoría nueva).
     // cover: clase de portada editorial ('festival', 'store', 'cafe', etc.).
@@ -266,6 +258,34 @@ window.STUDIO = {
         },
 
 
+         // Proyecto: Qburguer
+           {
+            id: "Qburguer",
+            title: "Qburguer",
+            label: "Restaurante",
+            category: "web",
+            cover: "restaurante",
+            coverTitle: "UN SABOR\nQUE SE SIENTE.",
+            color: "#2c303a",
+            image: "assets/Qburguer.webp",
+            url: "https://q-burguer.netlify.app/",
+            tech: ["HTML5", "CSS", "JavaScript"],
+            summary: "Un sitio web para un restaurante de hamburguesas.",
+            story: [
+                { title: "La idea", text: "Diseñar un sitio web para el restaurante Qburguer." },
+                {
+                    title: "La construcción",
+                    text: "Utilicé HTML5, CSS, SAAS,GULP, JAVASCRIPT para desarrollar su presentación web.",
+                },
+                {
+                    title: "El proyecto",
+                    text: "Una propuesta de diseño limpio y funcional que podés visitar en línea.",
+                },
+            ],
+        },
+
+
+
 
         {
             id: "carmencita",
@@ -293,57 +313,7 @@ window.STUDIO = {
         }
          
     ],
-    // 03. GALERÍA DE IDENTIDAD VISUAL.
-    // id: único; title: título de la pieza; filter: categoría de los filtros.
-    // image: ruta del archivo en assets/; description: explicación del modal.
-    // Las imágenes deben ser tuyas o contar con permiso de uso.
-    // Agregá nuevas imágenes aquí. filter: 'Logos', 'Branding' o 'Ilustración'.
-    // tone (opcional): color de la tarjeta en la pila: 'blue' (azul), 'orange' (naranja), 'ink' (negro) o 'cream' (crema).
-    // Si no lo pones, se asigna uno por orden. Elige un tono que contraste con el fondo de la imagen.
-    gallery: [
-        {
-            id: "identity",
-            title: "House Studio · Identidad",
-            filter: "Branding",
-            tone: "blue",
-            image: "assets/brand-board.webp",
-            description:
-                "Una identidad retro para un estudio digital: azul eléctrico, crema y naranja.",
-        },
-        {
-            id: "wordmark",
-            title: "El nombre de la casa",
-            filter: "Logos",
-            tone: "orange",
-            image: "assets/logo.webp",
-            description: "Lettering redondeado y una mascota que le pone personalidad al estudio.",
-        },
-        {
-            id: "poster",
-            title: "Wanted: por robar miradas",
-            filter: "Ilustración",
-            tone: "ink",
-            image: "assets/wanted.webp",
-            description: "Exploración gráfica en crema y negro con textura de impresión vintage.",
-        },
-        {
-            id: "system",
-            title: "Una marca, muchas formas",
-            filter: "Logos",
-            tone: "cream",
-            image: "assets/variants.webp",
-            description: "Variaciones cromáticas y de composición del logotipo.",
-        },
-        {
-            id: "mascot",
-            title: "El habitante de House Studio",
-            filter: "Ilustración",
-            tone: "orange",
-            image: "assets/avatar.webp",
-            description: "La mascota naranja en su versión para redes sociales.",
-        },
-    ],
-    // 04. BANNERS ENTRE SECCIONES.
+    // 02. BANNERS ENTRE SECCIONES.
     // id debe coincidir con el id del contenedor en index.html.
     // src vacío muestra la composición con imagen; completarlo activa video MP4.
     // poster es la imagen de respaldo. eyebrow, title y caption son los textos.
@@ -354,17 +324,9 @@ window.STUDIO = {
             id: "film-one",
             src: "",
             poster: "assets/wanted.webp",
-            eyebrow: "UN POCO DE PERSONALIDAD",
-            title: "El código también\npuede tener alma.",
+            eyebrow: "Diseño que se siente.",
+            title: "house studio",
             caption: "Diseño que se siente. Ideas que funcionan.",
-        },
-        {
-            id: "film-two",
-            src: "",
-            poster: "assets/brand-board.webp",
-            eyebrow: "DEL BOCETO A LA PANTALLA",
-            title: "Todo empieza\ncon una buena idea.",
-            caption: "Un espacio para experimentar, crear y compartir.",
         },
     ],
 };
@@ -377,12 +339,12 @@ CÓMO AGREGAR UN PROYECTO
 4. Guardá una captura en assets/ y escribí su ruta en image.
 5. Guardá data.js y recargá la página: tarjeta, filtro y contador se actualizan.
 
-No hace falta modificar script.js para sumar proyectos o piezas de galería.
+No hace falta modificar script.js para sumar proyectos o piezas de marcas.
 Esto es un catálogo local en JavaScript, no una base de datos de servidor.
 */
 
 /* ==========================================================
-   05. CASOS DE BRANDING
+   03. CASOS DE BRANDING
    Cada marca vive en una sección independiente del portafolio.
    theme define el estilo CSS, nunca cambia los colores globales.
    pieces guarda las imágenes completas que se abren en el modal.
@@ -417,9 +379,6 @@ window.STUDIO.brands = [
                 color: "#f4c6c9",
             },
         ],
-        cover: "assets/carmencita/abuela-maria.webp",
-        logoStory:
-            "La identidad se construye alrededor de Abuela María: un personaje cercano que representa la cocina casera. El sistema se amplía con un lettering retro de formas gruesas y orgánicas, y variaciones de color para distintas aplicaciones.",
         mascots: [
             {
                 id: "rosa",
@@ -521,6 +480,119 @@ window.STUDIO.brands = [
             },
         ],
     },
+
+
+
+     {
+        id: "qburguer",
+        theme: "qburguer",
+        name: "Q Burguer",
+        eyebrow: "HAMBURGUESAS ARTESANALES · IDENTIDAD VISUAL",
+        headline: "Una marca hecha\ncon mucho cariño.",
+        intro: "qburguer es una marca de hamburguesas artesanales que busca transmitir su pasión por la comida a través de un diseño visual atractivo y coherente. La identidad visual combina elementos gráficos modernos con un toque artesanal, reflejando la calidad y el sabor de sus productos.",
+        palette: [
+            {
+                name: "Amarillo",
+                color: "#FFC928",
+            },
+            {
+                name: "Rojo",
+                color: "#E52B24",
+            },
+            {
+                name: "Negro",
+                color: "#111111",
+            },
+            {
+                name: "Blanco",
+                color: "#F5F2EA",
+            },
+        ],
+        mascots: [
+           
+        ],
+        pieces: [
+            {
+                id: "logo",
+                title: "Q Burguer · el origen visual",
+                group: "Logo",
+                image: "assets/QBurguer/logoQburguer.webp",
+                description:
+                    "El logotipo de Q Burguer combina tipografía moderna con un ícono que representa una hamburguesa artesanal, transmitiendo la esencia de la marca.",
+            },
+            {
+                id: "poster",
+                title: "poster promocional",
+                group: "Poster",
+                image: "assets/QBurguer/poster.webp",
+                description:
+                    "Un poster promocional que destaca la calidad de los ingredientes y el sabor único de las hamburguesas, utilizando colores cálidos y tipografía llamativa.",
+            },
+           
+            {
+                id: "papel antigrasa",
+                title: "Papel antigrasa personalizado",
+                group: "Packaging",
+                image: "assets/QBurguer/PapelAntigrasaQburguer.webp",
+                description:
+                    "Papel antigrasa personalizado con el logotipo de Q Burguer, diseñado para envolver las hamburguesas y mantener su frescura mientras refuerza la identidad de la marca.",
+            },
+            {
+                id: "bolsa",
+                title: "Bolsa de papel con identidad",
+                group: "Packaging",
+                image: "assets/QBurguer/Bolsa.webp",
+                description:
+                    "Bolsa de papel con el logotipo y los colores de Q Burguer, diseñada para llevar las hamburguesas de manera segura y estilizada, reforzando la presencia de la marca en cada entrega.",
+            },
+            {
+                id: "branding",
+                title: "Un universo, muchos detalles",
+                group: "Branding",
+                image: "assets/QBurguer/ColoresQBurguer.webp",
+                description:
+                    "Presentación de identidad y propuestas de aplicación en empaques, tarjetas y materiales de marca, mostrando la coherencia visual y la personalidad de Q Burguer.",
+            },
+            {
+                id: "papas qb",
+                title: "Papas Q Burguer",
+                group: "Packaging",
+                image: "assets/QBurguer/PapasQBurguer.webp",
+                description:
+                    "Diseño de envase para papas fritas, con el logotipo y los colores de Q Burguer, asegurando que cada elemento del packaging refleje la identidad de la marca.",
+            },
+            {
+                id: "mockup",
+                title: "Mockup de presentación",
+                group: "Presentación",
+                image: "assets/QBurguer/mockup.webp",
+                description:
+                    "Mockup que muestra cómo se aplican los elementos de la identidad visual en diferentes soportes, permitiendo visualizar la coherencia y el impacto de la marca en el mundo real.",
+            },
+            {
+                id: "Menu",
+                title: "Menú Q Burguer",
+                group: "Menu",
+                image: "assets/QBurguer/Menu.webp",
+                description:
+                    "Diseño del menú de Q Burguer, presentando las opciones de hamburguesas y acompañamientos de manera clara y atractiva, utilizando la tipografía y los colores de la marca para mantener la identidad visual.",
+            },
+            {
+                id: "servilletas",
+                title: "Servilletas Q Burguer",
+                group: "Packaging",
+                image: "assets/QBurguer/ServilletasQBurguer.webp",
+                description:
+                    "Servilletas personalizadas con el logotipo de Q Burguer, diseñadas para complementar la experiencia del cliente y reforzar la identidad de la marca en cada comida.",
+            },
+        ],
+    },
+
+
+
+
+
+    
     {
         id: "moonflower",
         theme: "moonflower",
@@ -528,7 +600,6 @@ window.STUDIO.brands = [
         eyebrow: "CROCHET & ART · IDENTIDAD VISUAL",
         headline: "Ideas que se tejen\ncon personalidad.",
         intro: "Lila, amarillo suave y detalles de hilo: una identidad que conecta lo hecho a mano con un mundo creativo y delicado.",
-        cover: "assets/moonflower/logo.webp",
         palette: [
             {
                 name: "Lila",
@@ -573,6 +644,5 @@ window.STUDIO.brands = [
                     "Pieza de contacto con lettering, motivos de tejido y patrón ondulado.",
             },
         ],
-        instagram: "https://www.instagram.com/moonflowercr/",
     },
 ];

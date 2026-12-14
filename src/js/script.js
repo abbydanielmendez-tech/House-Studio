@@ -6,7 +6,7 @@
     // Esta función se ejecuta al cargar el archivo y mantiene sus variables aisladas.
     "use strict"; // Detecta ciertos errores de JavaScript con mayor claridad.
     // Tomamos las colecciones de data.js; por eso debe cargarse antes de este archivo.
-    const { projects, gallery, banners } = window.STUDIO;
+    const { projects, banners } = window.STUDIO;
     // Atajo local: $(selector) devuelve el primer elemento que coincide.
     const $ = (selector) => document.querySelector(selector);
     // Escapar contenido protege el HTML si agregás textos con símbolos especiales.
@@ -159,51 +159,7 @@
     renderProjects();
     $(".nav sup").textContent = String(projects.length).padStart(2, "0");
 
-    // 4. Galería de identidad visual + ampliación de cada pieza.
-    // Filtra las piezas y dibuja las miniaturas; el modal usa la imagen completa.
-    // Cada pieza se dibuja como una tarjeta de la pila (js/stack-deck.js las apila al hacer scroll).
-    // tone (data.js) elige el color de la tarjeta; si falta, se reparte por orden en la lista completa, así una pieza
-    // conserva su color aunque cambie el filtro.
-    const TONES = ["blue", "orange", "ink", "cream"];
-    function renderGallery(filter = "Todos") {
-        const list = gallery.filter((g) => filter === "Todos" || g.filter === filter);
-        const cards = list
-            .map((g, i) => {
-                const tone = TONES.includes(g.tone) ? g.tone : TONES[gallery.indexOf(g) % TONES.length];
-                return `<article class="stack-card tone-${tone}" style="--i:${i}" aria-labelledby="gal-${esc(g.id)}">
-                    <div class="stack-tab"><span>${String(i + 1).padStart(2, "0")} · ${esc(g.filter)}</span></div>
-                    <div class="stack-body">
-                        <div class="stack-copy">
-                            <h4 id="gal-${esc(g.id)}">${esc(g.title)}</h4>
-                            <p>${esc(g.description)}</p>
-                            <button type="button" class="stack-cta" data-gallery="${esc(g.id)}">Ver pieza completa <span aria-hidden="true">↗</span></button>
-                        </div>
-                        <button type="button" class="stack-media" data-gallery="${esc(g.id)}" aria-label="Ampliar ${esc(g.title)}"><img src="${safeUrl(g.image)}" alt="${esc(g.title)}" loading="lazy" decoding="async"></button>
-                    </div>
-                </article>`;
-            })
-            .join("");
-        $("#gallery").innerHTML = `<div class="stack-track" style="--n:${list.length}"><div class="stack-sticky"><div class="stack-stage">${cards}</div><p class="stack-count" aria-hidden="true"><span data-now>01</span> / ${String(list.length).padStart(2, "0")}</p></div></div>`;
-        enhanceIconography($("#gallery"));
-        window.StackDeck && window.StackDeck.mount($("#gallery"));
-    }
-    setupFilters(
-        $("#gallery-filters"),
-        ["Todos", ...new Set(gallery.map((g) => g.filter))].map((c) => [c, c]),
-        renderGallery,
-    );
-    renderGallery();
-    // Al seleccionar una miniatura, recuperamos su ficha y abrimos el modal.
-    $("#gallery").addEventListener("click", (e) => {
-        const button = e.target.closest("[data-gallery]");
-        if (!button) return;
-        const g = gallery.find((item) => item.id === button.dataset.gallery);
-        openDetail(
-            `<p class="eyebrow">${esc(g.filter)}</p><h2>${esc(g.title)}</h2><img src="${safeUrl(g.image)}" alt="${esc(g.title)}"><p>${esc(g.description)}</p>`,
-        );
-    });
-
-    /* 4B. CASOS DE BRANDING · Integrados con la identidad de House Studio.
+    /* 4. CASOS DE BRANDING · Integrados con la identidad de House Studio.
        brands está en data.js. Cada botón conserva el id de marca y de pieza.
        Las imágenes completas se muestran con object-fit: contain, sin recortar logos. */
     const brands = window.STUDIO.brands || [];
@@ -247,9 +203,7 @@
                     )
                     .join("");
                 const slides = brand.pieces.map((piece, i) => brandSlide(brand, piece, i)).join("");
-                const footerLink = next
-                    ? `<a href="#marca-${esc(next.id)}">Siguiente proyecto: ${esc(next.name)} ↓</a>`
-                    : `<a href="#house-gallery">Volver a House Studio ↓</a>`;
+                const footerLink = next ? `<a href="#marca-${esc(next.id)}">Siguiente proyecto: ${esc(next.name)} ↓</a>` : "";
                 return `<article id="marca-${esc(brand.id)}" class="brand-case brand-${esc(brand.id)}" aria-labelledby="${id}-heading">
                     <div class="vtabs" data-vtabs data-autoplay="off">
                         <header class="vtabs-head">
@@ -310,14 +264,10 @@
     // 6. Movimiento siempre activo, como configuración de este portafolio.
     // (El parallax y la entrada del hero viven en hero.js.)
     document.documentElement.dataset.motion = "on";
-    document.documentElement.classList.remove("motion-paused");
 
     // Normaliza también las flechas del HTML y de los casos de branding.
     enhanceIconography(document.body);
 
-    // Contador de la navegación: sale de data.js para que no vuelva a desactualizarse.
-    const navCount = document.querySelector('.nav-pill a[href="#proyectos"] sup');
-    if (navCount) navCount.textContent = String(projects.length).padStart(2, "0");
 
     // Año del pie de página: evita actualizarlo a mano cada enero.
     $("#year").textContent = new Date().getFullYear();
@@ -331,7 +281,6 @@
     const root = document.documentElement;
     const intro = document.querySelector('#studio-intro');
     const themeButton = document.querySelector('#theme-toggle');
-    const systemTheme = matchMedia('(prefers-color-scheme: dark)');
     let explicitTheme = false;
     try { explicitTheme = ['light', 'dark'].includes(localStorage.getItem('house-studio-atmosphere-theme')); } catch {}
     function paintTheme(theme) {
@@ -367,7 +316,7 @@
 
     // Apariciones al hacer scroll; MutationObserver incluye tarjetas nuevas tras filtrar.
     let observer = null;
-    const selectors = '.projects-carousel, .section-head, .film-layout, .about, .contact, .pricing-foot';
+    const selectors = '.projects-carousel, .section-head, .film-layout, .about, .pricing-foot';
     function registerReveals() {
         if (!started || !observer) return;
         document.querySelectorAll(selectors).forEach(element => {
@@ -379,7 +328,7 @@
         document.querySelectorAll('.scroll-reveal').forEach(element => element.classList.add('is-visible'));
         observer?.disconnect();
     }
-    function begin(typewriter = true) {
+    function begin() {
         if (started || intro?.open) return;
         started = true;
 
@@ -391,19 +340,22 @@
                 });
             }, { threshold: 0, rootMargin: '0px 0px -35px 0px' });
             registerReveals();
+        } else {
+            registerReveals();
+            showAll();   // sin IntersectionObserver no hay aparición progresiva: todo queda visible
         }
     }
     // La intro avisa al terminar el acercamiento, no al pulsar ni durante la carga.
-    window.addEventListener('house:entered', event => {
-        requestAnimationFrame(() => requestAnimationFrame(() => begin(event.detail.typewriter)));
+    window.addEventListener('house:entered', () => {
+        requestAnimationFrame(() => requestAnimationFrame(() => begin()));
     }, { once: true });
-    if (!intro) requestAnimationFrame(() => begin(true));
+    if (!intro) requestAnimationFrame(() => begin());
     // Respaldo para una intro ausente o que no pudo abrirse.
     window.addEventListener('load', () => {
-        if (!intro?.open && !started) requestAnimationFrame(() => begin(false));
+        if (!intro?.open && !started) requestAnimationFrame(() => begin());
     }, { once: true });
     const contentObserver = new MutationObserver(registerReveals);
-    ['#projects', '#gallery'].forEach(id => {
+    ['#projects'].forEach(id => {
         const element = document.querySelector(id);
         if (element) contentObserver.observe(element, { childList: true });
     });

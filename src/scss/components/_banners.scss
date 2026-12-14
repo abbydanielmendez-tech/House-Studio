@@ -42,15 +42,6 @@
     height: 100%;
     object-fit: cover;
 }
-/* Segundo banner: variación cálida en naranja. */
-.film-second {
-    background: #ec8650;
-    color: var(--ink);
-}
-.film-second .film-art {
-    transform: rotate(-4deg);
-    height: 310px;
-}
 /* Videos sin deformación, sobre fondo oscuro. */
 .film video {
     width: 100%;

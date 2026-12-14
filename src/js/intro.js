@@ -18,7 +18,6 @@
     const percent = dialog.querySelector('.intro-percent');
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     const DURACION = 5000; // Cambiá este número para ajustar la duración, en milisegundos.
-    let entered = false;
     let leaving = false, assetsReady = false, ready = false, failed = false;
     let frame = 0, pointerFrame = 0, start = null, value = -1;
     const timers = [], disposers = [];
@@ -42,7 +41,7 @@
         cancelAnimationFrame(frame); cancelAnimationFrame(pointerFrame);
         timers.forEach(clearTimeout); disposers.forEach(dispose => dispose());
         if (dialog.open) dialog.close();
-        window.dispatchEvent(new CustomEvent("house:entered", { detail: { typewriter: entered } }));
+        window.dispatchEvent(new CustomEvent("house:entered"));
         const heading = document.querySelector('main h1');
         if (heading) { heading.tabIndex = -1; heading.focus({ preventScroll: true }); }
     }
@@ -56,7 +55,7 @@
     }
     skip.addEventListener('click', () => leave(false));
     // Protección doble: disabled en HTML y condición en JavaScript.
-    enter.addEventListener('click', () => { if (ready && value === 100) { entered = true; leave(); } });
+    enter.addEventListener('click', () => { if (ready && value === 100) leave(); });
     dialog.addEventListener('cancel', event => { event.preventDefault(); leave(false); });
     dialog.showModal();
     updateProgress(0);

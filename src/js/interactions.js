@@ -1,5 +1,5 @@
 /* HOUSE-STUDIO · INTERACCIONES 3D
-   1. Inclinación 3D con brillo en tarjetas (proyectos, galería, piezas de marca, banners).
+   1. Inclinación 3D con brillo en tarjetas (proyectos y banners).
    2. Efecto imán en botones principales.
    Todo con delegación de eventos sobre contenedores: sigue funcionando al filtrar/re-renderizar.
    Solo actúa con mouse (no con toque) y respeta "reducir movimiento" salvo que el portafolio
@@ -43,7 +43,7 @@
         if (!raf) raf = requestAnimationFrame(apply);
     }
     function onLeave() { release(current); current = null; pending = null; }
-    ['#projects', '#film-one', '#film-two'].forEach(selector => {
+    ['#projects', '#film-one'].forEach(selector => {
         const container = document.querySelector(selector);
         if (!container) return;
         container.addEventListener('pointermove', onMove);
@@ -51,7 +51,7 @@
     });
 
     /* 2. Efecto imán: el botón se desplaza hacia el cursor (propiedad CSS translate) */
-    const MAGNETIC = '.circle-link, .nav-contact, .hero-cta, .hero-cta-arrow, .theme-toggle';
+    const MAGNETIC = '.nav-contact, .hero-cta, .hero-cta-arrow, .theme-toggle';
     document.querySelectorAll(MAGNETIC).forEach(el => {
         el.addEventListener('pointermove', event => {
             if (event.pointerType !== 'mouse' || calm()) return;

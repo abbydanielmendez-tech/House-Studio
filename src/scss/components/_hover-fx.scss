@@ -33,12 +33,6 @@
 }
 
 /* 4. Navegación y enlaces */
-.nav nav a { position: relative; }
-.nav nav a::after {
-    content: ""; position: absolute; left: 0; right: 0; bottom: -7px; height: 1px;
-    background: var(--blue); transform: scaleX(0); transform-origin: left; transition: transform .35s ease;
-}
-.nav nav a:hover::after { transform: scaleX(1); }
 .wordmark { transition: transform .35s cubic-bezier(.2,.8,.2,1); }
 .wordmark:hover { transform: rotate(-4deg) scale(1.05); }
 .nav-contact {
@@ -62,11 +56,6 @@
 .tags span:hover { transform: translateY(-3px) rotate(-1.5deg); border-color: var(--blue); color: var(--ink); }
 .brand-jump a { transition: background .25s, color .25s, border-color .25s, transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s; }
 .brand-jump a:hover { transform: translateY(-4px); box-shadow: 0 12px 20px -12px var(--blue); }
-.circle-link {
-    translate: var(--mx, 0px) var(--my, 0px);
-    transition: translate .25s ease-out, background .3s, color .3s, transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .3s;
-}
-.circle-link:hover { transform: rotate(10deg) scale(1.08); box-shadow: 0 14px 30px -12px var(--blue); }
 .theme-toggle {
     translate: var(--mx, 0px) var(--my, 0px);
     transition: translate .25s ease-out, transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s;
@@ -75,4 +64,4 @@
     &:hover svg { transform: rotate(35deg) scale(1.1); }
 }
 .dialog-close { transition: transform .3s cubic-bezier(.2,.8,.2,1), background .25s; &:hover { transform: rotate(90deg) scale(1.1); } }
-.footer a:not(.wordmark) { transition: color .25s, transform .25s; &:hover { transform: translateY(-2px); } }
+.footer-meta a:not(.wordmark) { transition: color .25s, transform .25s; &:hover { transform: translateY(-2px); } }

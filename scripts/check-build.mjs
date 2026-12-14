@@ -48,10 +48,37 @@ assert(toggles[0].closest('.price-card').classList.contains('is-open'));
 toggles[0].click();
 assert.equal(toggles[0].getAttribute('aria-expanded'),'false');
 assert(d.querySelector('meta[property="og:title"]'),'Faltan las etiquetas para compartir');
+// Footer: enlaces "flip" con dos capas de letras (una letra por carácter) y nombre accesible; WhatsApp usa el número del sitio.
+const flips=[...d.querySelectorAll('.footer-links .flip-link')];
+assert.equal(flips.length,4);
+for(const link of flips){
+ const text=link.getAttribute('aria-label');assert(text);
+ assert.equal(link.querySelectorAll('.flip-layer').length,2);
+ for(const layer of link.querySelectorAll('.flip-layer')){assert.equal(layer.getAttribute('aria-hidden'),'true');assert.equal(layer.children.length,[...text].length);}
+}
+assert.equal(new URL(flips[0].href).hostname,'wa.me');
+assert(d.querySelector('.footer-meta #year'),'Falta el año del pie');
+// Menú desplegable de la cabecera: cerrado al inicio; el botón lo abre y cierra; elegir una opción lo cierra.
+const menu=d.querySelector('[data-site-menu]'),menuButton=menu.querySelector('.menu-button');
+assert.equal(menu.querySelectorAll('.menu-item a').length,5);
+assert.equal(menuButton.getAttribute('aria-expanded'),'false');
+menuButton.click();assert(menu.classList.contains('is-open'));assert.equal(menuButton.getAttribute('aria-expanded'),'true');
+menu.querySelector('.menu-item a').click();assert(!menu.classList.contains('is-open'));
+menuButton.click();menuButton.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
+d.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));assert(!menu.classList.contains('is-open'));
+assert(!d.querySelector('.nav-pill'),'Quedó la barra antigua');
 assert.equal(d.querySelector('a[href="#proyectos"] sup').textContent,String(w.STUDIO.projects.length).padStart(2,'0'));
 assert.equal(d.documentElement.dataset.theme,'dark');
 d.querySelector('#theme-toggle').click();assert.equal(d.documentElement.dataset.theme,'light');
-d.querySelector('[data-filter="Logos"]').click();assert.equal(d.querySelectorAll('#gallery .stack-card').length,2);
+// Filtros de proyectos: al elegir una categoría quedan menos (o igual) tarjetas; "Todos" las devuelve todas.
+const filterButtons=[...d.querySelectorAll('#project-filters [data-filter]')];
+assert(filterButtons.length>=2);
+const projectTotal=d.querySelectorAll('#projects .project').length;
+filterButtons[1].click();const projectFiltered=d.querySelectorAll('#projects .project').length;assert(projectFiltered>0&&projectFiltered<=projectTotal);
+filterButtons[0].click();assert.equal(d.querySelectorAll('#projects .project').length,projectTotal);
+// Secciones retiradas: no deben quedar rastros en el HTML publicado.
+for(const id of ['house-gallery','gallery','film-two','contacto']) assert(!d.getElementById(id),`Quedó la sección #${id}`);
+assert.equal(new URL(d.querySelector('.nav-contact').href).hostname,'wa.me');
 d.querySelector('[data-project]').click();assert(d.querySelector('#detail-dialog').open);
 d.querySelector('.dialog-close').click();
 // Casos de marca: cada botón que amplía una pieza (o un pastel) abre el visor.
