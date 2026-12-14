@@ -21,20 +21,11 @@
 }
 .project-info h3 { transition: color .3s; }
 
-/* 3. Aparición con giro 3D al hacer scroll */
-.scroll-reveal {
-    transition: opacity .75s ease, translate .75s cubic-bezier(.2,.7,.2,1),
-        transform .85s cubic-bezier(.2,.7,.2,1);
-}
-.scroll-reveal:not(.is-visible) { transform: perspective(1200px) rotateX(9deg) scale(.985); transform-origin: 50% 100%; }
-.scroll-reveal.is-visible, .scroll-reveal:focus-within { transform: none; }
-@media (prefers-reduced-motion: reduce) {
-    html:not([data-motion="on"]) .scroll-reveal { transform: none !important; }
-}
+/* 3. Aparición al hacer scroll: solo fundido y subida corta (ver _scroll-reveal.scss). */
 
 /* 4. Navegación y enlaces */
-.wordmark { transition: transform .35s cubic-bezier(.2,.8,.2,1); }
-.wordmark:hover { transform: rotate(-4deg) scale(1.05); }
+.wordmark { transition: opacity .3s ease; }
+.wordmark:hover { opacity: .7; }
 .nav-contact {
     translate: var(--mx, 0px) var(--my, 0px);
     transition: translate .25s ease-out, border-color .3s, background .3s, color .3s, box-shadow .3s;
@@ -53,7 +44,7 @@
 .filters button:hover { transform: translateY(-3px); box-shadow: 0 10px 18px -10px var(--blue); }
 .filters button:active { transform: translateY(0) scale(.96); }
 .tags span { transition: transform .25s cubic-bezier(.2,.8,.2,1), border-color .25s, color .25s; }
-.tags span:hover { transform: translateY(-3px) rotate(-1.5deg); border-color: var(--blue); color: var(--ink); }
+.tags span:hover { border-color: var(--ink); color: var(--ink); }
 .brand-jump a { transition: background .25s, color .25s, border-color .25s, transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s; }
 .brand-jump a:hover { transform: translateY(-4px); box-shadow: 0 12px 20px -12px var(--blue); }
 .theme-toggle {

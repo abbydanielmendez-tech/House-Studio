@@ -12,7 +12,7 @@ Fuente: src/index.html. La publicación se genera en dist/.
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width,initial-scale=1" />
-        <meta name="theme-color" content="#0c1014" />
+        <meta name="theme-color" content="#0b0b0c" />
         <meta name="color-scheme" content="dark light" />
         <meta name="author" content="Abby Mendez Alvarez" />
         <meta
@@ -60,11 +60,14 @@ Fuente: src/index.html. La publicación se genera en dist/.
         <link rel="stylesheet" href="css/app.min.css?v=__ASSET_VERSION__" />
         <script src="js/app.min.js?v=__ASSET_VERSION__" defer></script>
         <link rel="icon" href="assets/avatar.webp" />
+        <!-- Tipografía de títulos (Lemon Milk): se pide temprano para evitar el cambio de fuente visible. -->
+        <link rel="preload" as="font" href="assets/fonts/lemon-milk-400.otf" type="font/otf" crossorigin />
         <!-- La imagen del escritorio de la intro es lo primero que se ve: se pide con prioridad. -->
         <link rel="preload" as="image" href="assets/intro/estudio-hd.webp" type="image/webp" fetchpriority="high" />
         <!-- Primero los datos; después la lógica. Gulp compila SASS y reúne los scripts. -->
     <script>
-            // Aplica el tema antes de pintar la página para evitar un destello claro.
+            // .js: hay JavaScript (las imágenes pueden aparecer con fundido). El tema se aplica antes de pintar.
+            document.documentElement.classList.add('js');
             try {
                 const saved = localStorage.getItem('house-studio-atmosphere-theme');
                 document.documentElement.dataset.theme = ['dark','light'].includes(saved) ? saved : 'dark';
@@ -205,10 +208,7 @@ Fuente: src/index.html. La publicación se genera en dist/.
                         <p class="eyebrow">01 / DISEÑO & DESARROLLO</p>
                         <h2>Ideas que ya<br />viven en la <em>web.</em></h2>
                     </div>
-                    <p>
-                        Cada proyecto, un pequeño universo.<br />Explorá el resultado y lo que hay
-                        detrás.
-                    </p>
+                    <p>Cada proyecto, un pequeño universo. Explorá el resultado y lo que hay detrás.</p>
                 </div>
                 <!-- Los botones y el contador se construyen a partir de las categorías de data.js. -->
                 <div id="project-filters" class="filters" aria-label="Filtrar proyectos"></div>
@@ -240,10 +240,7 @@ Fuente: src/index.html. La publicación se genera en dist/.
                         <p class="eyebrow">02 / IDENTIDAD VISUAL</p>
                         <h2>Un poco de forma.<br />Mucha <em>personalidad.</em></h2>
                     </div>
-                    <p>
-                        Logos, personajes y universos visuales.<br />El lado más expresivo del
-                        estudio.
-                    </p>
+                    <p>Logos, personajes y universos visuales. El lado más expresivo del estudio.</p>
                 </div>
                 <!-- CASOS DE BRANDING: cada marca tiene colores y estilos limitados a su propio contenedor.
                         Los datos e imágenes se editan en STUDIO.brands dentro de data.js. -->
@@ -264,7 +261,7 @@ Fuente: src/index.html. La publicación se genera en dist/.
                 <a class="flip-link" href="https://wa.me/50662395171" target="_blank" rel="noopener noreferrer" data-flip>WhatsApp</a>
                 <a class="flip-link" href="https://www.instagram.com/housestudiocr/" target="_blank" rel="noopener noreferrer" data-flip>Instagram</a>
                 <a class="flip-link" href="https://github.com/housestudiocr" target="_blank" rel="noopener noreferrer" data-flip>GitHub</a>
-                <a class="flip-link" href="#identidad" data-flip>Galeria</a>
+                <a class="flip-link" href="#identidad" data-flip>Galería</a>
             </nav>
             <div class="footer-meta">
                 <a class="wordmark" href="#inicio">House<span>Studio®</span></a>

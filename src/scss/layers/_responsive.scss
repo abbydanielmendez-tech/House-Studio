@@ -12,18 +12,6 @@
         max-width: 240px;
         font-size: 12px;
     }
-    .project:first-child {
-        display: block;
-    }
-    .project:first-child .project-cover {
-        aspect-ratio: 1.8;
-    }
-    .project:first-child .project-info {
-        padding: 25px;
-    }
-    .about-grid {
-        gap: 40px;
-    }
     .film-layout {
         gap: 40px;
     }
@@ -80,14 +68,7 @@
         font-size: 9px;
         margin-bottom: 20px;
     }
-    .project:first-child {
-        grid-column: auto;
-    }
-    .project:first-child .project-cover {
-        aspect-ratio: 1.4;
-    }
-    .project-info h3,
-    .project:first-child h3 {
+    .project-info h3 {
         font-size: 25px;
     }
     .cover-art strong {
@@ -104,17 +85,6 @@
     }
     .film h2 {
         font-size: 49px;
-    }
-    .about-grid {
-        grid-template-columns: 1fr;
-        gap: 50px;
-    }
-    .about-art {
-        max-width: 300px;
-        margin: auto;
-    }
-    .about-art span {
-        font-size: 24px;
     }
     .footer-meta {
         display: grid;

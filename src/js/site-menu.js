@@ -41,4 +41,41 @@
     root.addEventListener('focusout', event => {
         if (isOpen() && event.relatedTarget && !root.contains(event.relatedTarget)) set(false);
     });
+
+    /* CABECERA FIJA (estilos en layers/_editorial.scss)
+       · .is-solid: pasado el hero, la cabecera toma el fondo del tema para leerse sobre cualquier sección.
+       · .is-hidden: al bajar se esconde para dar espacio al contenido; al subir (o con el menú abierto) vuelve.
+       Un solo listener pasivo y un requestAnimationFrame por fotograma: no bloquea el scroll. */
+    const header = root.closest('header.nav');
+    const hero = document.querySelector('#inicio');
+    if (header) {
+        let lastY = scrollY, ticking = false;
+        const update = () => {
+            ticking = false;
+            const y = scrollY, limit = (hero?.offsetHeight || 600) - 80;
+            header.classList.toggle('is-solid', y > limit);
+            const goingDown = y > lastY + 4, goingUp = y < lastY - 4;
+            if (goingDown && y > limit + 120 && !isOpen()) header.classList.add('is-hidden');
+            else if (goingUp || y <= limit) header.classList.remove('is-hidden');
+            if (goingDown || goingUp) lastY = y;
+        };
+        addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+        update();
+    }
+
+    /* SECCIÓN ACTUAL: la opción del menú que lleva a la sección en pantalla queda marcada (aria-current). */
+    const links = [...panel.querySelectorAll('a[href^="#"]')];
+    const sections = links.map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
+    if ('IntersectionObserver' in window && sections.length) {
+        const seen = new Map();
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => seen.set(entry.target, entry.isIntersecting));
+            const current = sections.find(section => seen.get(section));
+            links.forEach(link => {
+                if (current && link.getAttribute('href') === `#${current.id}`) link.setAttribute('aria-current', 'true');
+                else link.removeAttribute('aria-current');
+            });
+        }, { rootMargin: '-45% 0px -50% 0px' });   // cuenta la sección que cruza la mitad de la pantalla
+        sections.forEach(section => observer.observe(section));
+    }
 })();

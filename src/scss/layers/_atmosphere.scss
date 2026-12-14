@@ -22,7 +22,7 @@ h2 em {color:var(--blue)}
 
 /* 2. Cabecera sobria: continúa el cielo del hero. */
 .nav {height:84px;border-bottom:1px solid var(--line)}
-.wordmark {font-family:Arial,Helvetica,sans-serif;font-size:22px;letter-spacing:-1px;font-weight:700;transform:none;line-height:.95;color:var(--ink)}
+.wordmark {font-size:22px;letter-spacing:-1px;font-weight:700;transform:none;line-height:.95;color:var(--ink)}
 .wordmark span {font-weight:400;letter-spacing:.3px;font-size:14px;margin-top:5px}
 .nav-contact {border-color:var(--line);background:var(--paper);color:var(--ink)}
 .nav-contact:hover {border-color:var(--blue)}
@@ -35,14 +35,12 @@ html .service-strip, html[data-theme="dark"] .service-strip {
 .service-strip b {color:var(--blue);font-size:.85em}
 html[data-theme="light"] .service-strip {background:linear-gradient(#060a0b,#171e21);color:#ded4c3}
 .project {min-width:0}
-.project:first-child {background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow)}
-.project:first-child .project-info {padding:clamp(24px,4vw,52px)}
 .project-cover {background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow)}
 html .cover-art,html[data-theme="dark"] .cover-art {
     color:var(--ink);background:radial-gradient(ellipse at 90% 20%,var(--glow),transparent 65%),var(--surface);
 }
 html .cover-festival,html[data-theme="dark"] .cover-festival {background:linear-gradient(135deg,#202b34,#32352e);color:#eee5d8}
-.cover-festival:after {color:#ba8d57;opacity:.3}
+.cover-festival:after {color:currentColor;opacity:.12}
 .cover-art strong {font-weight:600;letter-spacing:-.055em}
 .project-info h3 {font-weight:600;letter-spacing:-.03em}
 .project-meta {color:var(--blue)}
@@ -67,11 +65,6 @@ html .film, html[data-theme="dark"] .film {
 .film h2 {font-weight:500}
 .film p:last-child {color:var(--muted)}
 .film-art {transform:none;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
-.about {background:linear-gradient(var(--cream),var(--paper));border-block:1px solid var(--line)}
-.about-art {transform:none}
-.about-art img {border:1px solid var(--line);box-shadow:var(--shadow)}
-.about-art span {font-weight:500;font-size:22px;letter-spacing:-.5px;color:var(--muted)}
-.about p:not(.eyebrow):not(.hand-note) {color:var(--muted);font-size:15px;line-height:1.85}
 .footer {border-color:var(--line);color:var(--muted);padding-bottom:100px}
 .footer-meta a:hover {color:var(--blue)}
 .theme-toggle {background:var(--paper);color:var(--ink);border-color:var(--line);box-shadow:var(--shadow)}
@@ -80,19 +73,9 @@ html .film, html[data-theme="dark"] .film {
 html .skip {background:var(--blue);color:var(--cream)}
 @media(max-width:700px) {
     .nav {height:76px}
-    .project:first-child .project-info {padding:24px}
     .brand-case {border-radius:10px}
-    .film-layout {gap:36px}.about-grid{gap:40px}
+    .film-layout {gap:36px}
     .theme-toggle {bottom:16px;right:16px}
     .footer {padding-bottom:100px}
 }
 
-/* 6. Franjas azul marino: el mismo cielo nocturno, en ambos modos de color. */
-html .service-strip,
-html[data-theme="dark"] .service-strip,
-html[data-theme="light"] .service-strip {
-    background:#0d1428;
-    color:#e5dfd5;
-    border-color:#2b354a;
-}
-html .service-strip b {color:#d6ae79}

@@ -23,7 +23,7 @@ header.nav {
     .nav-actions { display: flex; align-items: center; gap: 10px; }
     .nav-contact {
         padding: 11px 20px; border: 0; border-radius: 999px; background: #fff; color: #0c1014; font-size: 13px; font-weight: 600; white-space: nowrap;
-        &:hover { background: #e0b37b; color: #0c1014; }
+        &:hover { background: #d9d8d4; color: #0c1014; }
         span { margin-left: 10px; display: inline-block; }
     }
 }
@@ -32,11 +32,11 @@ header.nav {
 .site-menu { --enter: .3s; --stagger: .1s; --stagger-out: .05s; --n: 6; position: relative; }
 header.nav .menu-button {
     display: inline-flex; align-items: center; gap: 12px; margin: 0; padding: 11px 18px 11px 20px; cursor: pointer;
-    border: 1px solid rgba(255, 255, 255, .12); border-radius: 999px; color: #fff; font: 600 13px/1 Arial, Helvetica, sans-serif;
+    border: 1px solid rgba(255, 255, 255, .12); border-radius: 999px; color: #fff; font: 600 13px/1 var(--font-text);
     background: rgba(20, 24, 28, .58); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
     transition: background .25s ease, border-color .25s ease;
     &:hover { background: rgba(255, 255, 255, .14); border-color: rgba(255, 255, 255, .3); }
-    &:focus-visible { outline: 2px solid #e0b37b; outline-offset: 3px; }
+    &:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 }
 .site-menu.is-open .menu-button { background: rgba(255, 255, 255, .16); border-color: rgba(255, 255, 255, .3); }
 
@@ -86,10 +86,10 @@ header.nav .menu-panel a {
     font-size: 14px; font-weight: 500; white-space: nowrap; color: rgba(255, 255, 255, .84);
     transition: background .2s ease, color .2s ease;
     &::after { content: none; }                                 // sin el subrayado animado heredado de _hover-fx
-    sup { margin-left: 3px; font-size: 9px; color: #e0b37b; }
+    sup { margin-left: 3px; font-size: 9px; color: rgba(255, 255, 255, .55); }
     em { display: inline-flex; align-items: center; font-style: normal; }
     .icon-arrow { width: 14px; height: 14px; margin-left: 4px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-    &:focus-visible { outline: 2px solid #e0b37b; outline-offset: -2px; background: rgba(255, 255, 255, .1); color: #fff; }
+    &:focus-visible { outline: 2px solid #fff; outline-offset: -2px; background: rgba(255, 255, 255, .1); color: #fff; }
     @media (hover: hover) { &:hover { background: rgba(255, 255, 255, .1); color: #fff; } }
     &:active { background: rgba(255, 255, 255, .14); }
 }
@@ -101,8 +101,8 @@ header.nav .menu-panel a {
     svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 }
 .site-menu.is-open .menu-ico { transform: none; transition-delay: calc(var(--enter) * .85 + var(--i) * var(--stagger) + .12s), 0s; }
-header.nav .menu-panel a:focus-visible .menu-ico { color: #e0b37b; }
-@media (hover: hover) { header.nav .menu-panel a:hover .menu-ico { color: #e0b37b; } }
+header.nav .menu-panel a:focus-visible .menu-ico { color: #fff; }
+@media (hover: hover) { header.nav .menu-panel a:hover .menu-ico { color: #fff; } }
 
 // Pantallas táctiles: objetivos de toque de al menos 44 px (igual que el resto del sitio, ver _polish.scss).
 @media (pointer: coarse) {

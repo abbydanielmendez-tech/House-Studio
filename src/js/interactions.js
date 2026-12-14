@@ -1,5 +1,5 @@
 /* HOUSE-STUDIO · INTERACCIONES 3D
-   1. Inclinación 3D con brillo en tarjetas (proyectos, banner y galerías de marca).
+   1. Inclinación 3D con brillo en las portadas de proyectos y en la pieza del banner.
    2. Efecto imán en botones principales.
    Todo con delegación de eventos sobre contenedores: sigue funcionando al filtrar/re-renderizar.
    Solo actúa con mouse (no con toque) y respeta "reducir movimiento" salvo que el portafolio
@@ -11,7 +11,7 @@
     const calm = () => reduce.matches && root.dataset.motion !== 'on';
 
     /* 1. Inclinación 3D */
-    const TILT = '.project-cover, .film-art, .vframe';
+    const TILT = '.project-cover, .film-art';
     const MAX = 9; // grados de inclinación máxima
     let current = null, pending = null, raf = 0;
     function release(el) {
@@ -43,7 +43,7 @@
         if (!raf) raf = requestAnimationFrame(apply);
     }
     function onLeave() { release(current); current = null; pending = null; }
-    ['#projects', '#film-one', '#brand-cases'].forEach(selector => {
+    ['#projects', '#film-one'].forEach(selector => {
         const container = document.querySelector(selector);
         if (!container) return;
         container.addEventListener('pointermove', onMove);

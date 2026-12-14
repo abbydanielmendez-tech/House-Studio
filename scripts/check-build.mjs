@@ -97,6 +97,25 @@ for (const image of report.images) {
   assert(a.equals(b),`Alfa modificada: ${image.source}`);
  }
 }
-assert(css.includes('#0d1428'),'Falta el azul marino');
-console.log(`OK: ${w.STUDIO.projects.length} proyectos, branding, filtros, modales, tema, 1 CSS, 1 JS y ${report.imageCount} imágenes WebP verificadas.`);
+// Sistema editorial: tipografías propias publicadas, sin serif ni monoespaciada heredadas y sin cursivas.
+for (const weight of [300,400,500]) await fs.access(`dist/assets/fonts/lemon-milk-${weight}.otf`);
+assert(css.includes('Lemon Milk'),'Falta la tipografía de títulos');
+assert(!/Georgia|Courier/.test(css),'Quedó una tipografía heredada (Georgia o Courier)');
+assert(!/font-style:\s*italic|font:\s*italic/.test(css),'Quedó una cursiva');
+// Caso de estudio: ficha, pasos numerados y paso al siguiente caso sin cerrar la ventana.
+d.querySelector('#projects [data-project]').click();
+const dialogBox=d.querySelector('#detail-dialog');
+assert(dialogBox.open);
+assert.equal(d.querySelectorAll('#dialog-content .cs-meta dt').length,3);
+assert.equal(d.querySelectorAll('#dialog-content .cs-steps li').length,w.STUDIO.projects[0].story.length);
+const firstTitle=d.querySelector('#dialog-content h2').textContent;
+d.querySelector('#dialog-content .cs-next').click();
+assert(dialogBox.open,'El siguiente caso cerró la ventana');
+assert.equal(d.querySelector('#dialog-content h2').textContent,w.STUDIO.projects[1].title);
+assert.notEqual(firstTitle,w.STUDIO.projects[1].title);
+d.querySelector('.dialog-close').click();
+// Cada tarjeta del carrusel lleva su número y su color para el halo.
+assert.equal(d.querySelectorAll('#projects .project .cs-index').length,w.STUDIO.projects.length);
+for (const card of d.querySelectorAll('#projects .project')) assert(/^#[0-9a-f]{6}$/i.test(card.dataset.color));
+console.log(`OK: ${w.STUDIO.projects.length} proyectos y casos de estudio, branding, filtros, modales, tema, tipografías, 1 CSS, 1 JS y ${report.imageCount} imágenes WebP verificadas.`);
 w.close();

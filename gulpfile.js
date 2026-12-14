@@ -121,6 +121,15 @@ export async function social() {
     }
 }
 
+// 5c. Tipografías propias (src/fonts → dist/assets/fonts). Solo se publican los archivos de fuente, no la licencia.
+export async function fonts() {
+    await fs.rm('dist/assets/fonts',{recursive:true,force:true});
+    await fs.mkdir('dist/assets/fonts',{recursive:true});
+    for (const file of await fs.readdir('src/fonts')) {
+        if (/\.(woff2?|otf|ttf)$/i.test(file)) await fs.copyFile(path.join('src/fonts',file),path.join('dist/assets/fonts',file));
+    }
+}
+
 // 6. JavaScript: respetar el orden es importante; la intro se ejecuta al final.
 // Si falta una captura, el catálogo fuente se conserva y se muestra portada editorial.
 // Al añadir el original a src/images y recompilar, la captura aparece automáticamente.
@@ -198,7 +207,7 @@ export async function report() {
 function productionMode(done) {production=true;done();}
 function developmentMode(done) {production=false;done();}
 // Dependencia explícita: scripts espera a images para comprobar las capturas.
-const compile=series(clean,parallel(styles,images,videos,social),scripts,html,report);
+const compile=series(clean,parallel(styles,images,videos,social,fonts),scripts,html,report);
 export const build=series(productionMode,compile);
 
 // 9. Servidor local y recarga. Gulp espera a que termine una tarea antes de repetirla.
@@ -208,7 +217,7 @@ function serve(done) {
 function reload(done) {server.reload();done();}
 function observe() {
     // Una sola cola evita que un cambio simultáneo de HTML/JS/imagen se pise.
-    watch(['src/**/*'],{delay:250},series(parallel(styles,images,videos,social),scripts,html,report,reload));
+    watch(['src/**/*'],{delay:250},series(parallel(styles,images,videos,social,fonts),scripts,html,report,reload));
 }
 export const dev=series(developmentMode,compile,serve,observe);
 export default dev;

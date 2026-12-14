@@ -1,28 +1,5 @@
 
-/* PROYECTO DESTACADO: la primera tarjeta ocupa todo el ancho. */
-.project:first-child {
-    grid-column: 1/-1;
-    display: grid;
-    grid-template-columns: 1.5fr 1fr;
-    align-items: center;
-    background: #e8eddc;
-    border-radius: var(--radius);
-    overflow: hidden;
-}
-.project:first-child 
-/* Ficha breve debajo de cada portada. */
-.project-info {
-    padding: 40px;
-}
-.project:first-child 
-/* PORTADA: botón que abre la historia; admite captura real o diseño editorial. */
-.project-cover {
-    border-radius: 0;
-    aspect-ratio: 1.4;
-}
-.project:first-child h3 {
-    font-size: 34px;
-}
+/* PORTADA: botón que abre el caso de estudio; admite captura real o diseño editorial. */
 .project-cover {
     border: 0;
     padding: 0;
@@ -104,7 +81,6 @@
     color: #4e306f;
 }
 .cover-cafe {
-    font-family: Georgia, serif;
     color: #543c2b;
 }
 .cover-nebulatte {

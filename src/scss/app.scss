@@ -20,16 +20,14 @@
 @use "components/tags";
 @use "components/project-actions";
 
-// 4. BANNER, CASOS DE MARCA, PIE (_about queda de la antigua sección "Sobre mí")
+// 4. BANNER, CASOS DE MARCA, PIE
 @use "components/banners";
 @use "components/vertical-tabs";
 @use "components/flip-links";
-@use "components/about";
 @use "layout/footer";
 
-// 5. MODAL y movimiento heredado
+// 5. MODAL
 @use "components/modal";
-@use "base/motion-legacy";
 
 // 6. CAPA RESPONSIVE (tablet y móvil de todo lo anterior)
 @use "layers/responsive";
@@ -38,8 +36,7 @@
 @use "components/branding";
 @use "components/depth";
 
-// 8. MODO OSCURO, tema, franjas y apariciones
-@use "layers/dark-mode";
+// 8. Tema, franjas y apariciones (las paletas viven en abstracts/_tokens y las emite layers/_atmosphere)
 @use "components/theme-toggle";
 @use "components/marquee";
 @use "components/scroll-reveal";
@@ -57,11 +54,14 @@
 @use "components/hover-fx";
 @use "components/site-header";
 
-// 12b. CARRUSEL de proyectos (reemplaza la grilla; va después de las capas que aún mencionan .project:first-child)
+// 12b. CARRUSEL de proyectos
 @use "components/carousel";
 
 // 12c. PROFUNDIDAD 3D: inclinación del banner y galerías, hero en capas y escenas ligadas al scroll
 @use "components/depth-3d";
+
+// 12d. SISTEMA EDITORIAL: tipografías, ritmo, cabecera fija, proyectos, marcas, estados (unifica todo lo anterior)
+@use "layers/editorial";
 
 // 13. PULIDO responsive y táctil (último, para ganar a todo lo anterior)
 @use "layers/polish";

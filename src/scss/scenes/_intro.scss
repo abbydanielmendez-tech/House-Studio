@@ -5,7 +5,7 @@
     position: fixed; inset: 0; margin: 0; padding: 0; border: 0;
     width: 100vw; height: 100dvh; max-width: none; max-height: none;
     overflow: hidden; background: #15100d; color: #fff3dc;
-    font-family: 'Courier New', monospace; z-index: 10000;
+    font-family: var(--font-text); z-index: 10000;
 }
 #studio-intro::backdrop { background: #15100d; }
 #studio-intro:not([open]) { display: none; }
@@ -46,7 +46,7 @@
 #studio-intro .intro-percent { font-size: 5cqw; min-width: 4ch; }
 #studio-intro .intro-enter {
     color: inherit; background: transparent; border: 1px solid #e9ebd780;
-    min-height: 30px; padding: 4px; font: bold 5.6cqw 'Courier New', monospace;
+    min-height: 30px; padding: 4px; font: 400 5.6cqw var(--font-display);
     cursor: pointer; position: relative; z-index: 1; width: 100%;
 }
 #studio-intro .intro-enter:disabled { opacity: .65; cursor: wait; }
@@ -121,8 +121,8 @@
     display: flex; align-items: center; gap: .5cqw;
     box-shadow: inset 0 2px 2px #ffffff22, 0 .5cqw .7cqw #0b07054d;
 }
-#studio-intro .tape-front b { flex: 1; background: #e4d5b6; font: bold .63cqw 'Courier New',monospace; letter-spacing: .015em; white-space: nowrap; padding: .12cqw .2cqw; }
-#studio-intro .tape-front small { color: #f1e6cb; font: .52cqw monospace; }
+#studio-intro .tape-front b { flex: 1; background: #e4d5b6; font: 500 .6cqw var(--font-display); letter-spacing: .015em; white-space: nowrap; padding: .12cqw .2cqw; }
+#studio-intro .tape-front small { color: #f1e6cb; font: .52cqw var(--font-display); }
 #studio-intro .tape-back { transform: rotateY(180deg) translateZ(2.7cqw); }
 #studio-intro .tape-top, #studio-intro .tape-bottom {
     left: 0; width: 10cqw; height: 5.4cqw; background: #292724;
@@ -132,7 +132,7 @@
 #studio-intro .tape-left, #studio-intro .tape-right { top: 0; width: 5.4cqw; height: 1.7cqw; background: #29251f; }
 #studio-intro .tape-left { left: 0; transform-origin: left; transform: translateZ(-2.7cqw) rotateY(-90deg); }
 #studio-intro .tape-right { right: 0; transform-origin: right; transform: translateZ(-2.7cqw) rotateY(90deg); }
-#studio-intro .tape-label { position: absolute; inset: .6cqw; border: 1px solid #141414; background: #d1c5ad; display: grid; place-items: center; font: bold .65cqw monospace; color: #24211b; }
+#studio-intro .tape-label { position: absolute; inset: .6cqw; border: 1px solid #141414; background: #d1c5ad; display: grid; place-items: center; font: 500 .6cqw var(--font-display); color: #24211b; }
 #studio-intro .tape-reels { width: 75%; height: 1.4cqw; border-radius: .3cqw; background: #161615; display: flex; justify-content: space-between; align-items: center; padding: 0 .5cqw; }
 #studio-intro .tape-reels i { width: 1.1cqw; height: 1.1cqw; border: .3cqw dotted #d9d4c7; border-radius: 50%; }
 /* En vertical, acercamos las cintas a la zona visible junto al monitor. */

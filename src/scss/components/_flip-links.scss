@@ -19,7 +19,7 @@
 }
 .flip-link {
     position: relative; display: block; max-width: 100%; overflow: hidden; white-space: nowrap;
-    font: 700 clamp(2.5rem, 9.2vw, 7.5rem) / .92 Arial, Helvetica, sans-serif; letter-spacing: -.055em; text-transform: uppercase;
+    font: 400 clamp(2.2rem, 8vw, 6.75rem) / 1 var(--font-display); letter-spacing: -.01em; text-transform: uppercase;
     color: var(--ink); margin-block: -.07em;   // compensa el margen interno de las capas para que los enlaces queden juntos
     // Sin JavaScript (no hay capas): el enlace sigue siendo un enlace normal que cambia de color.
     &:not([data-flip-ready]):hover { color: var(--blue); }

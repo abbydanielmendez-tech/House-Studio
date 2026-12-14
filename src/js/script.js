@@ -71,10 +71,12 @@
     // 1. Modal reutilizable para historias e imágenes, con foco accesible.
     // Recibe contenido HTML creado por nuestras funciones, ya con textos escapados.
     function openDetail(html) {
-        lastFocused = document.activeElement;
+        // Si ya está abierto (por ejemplo, al pasar al siguiente proyecto) solo se cambia el contenido.
+        if (!dialog.open) lastFocused = document.activeElement;
         $("#dialog-content").innerHTML = html;
         enhanceIconography($("#dialog-content"));
-        dialog.showModal();
+        markImages($("#dialog-content"));
+        if (!dialog.open) dialog.showModal();
         dialog.scrollTop = 0;
         $(".dialog-close").focus();
     }
@@ -94,14 +96,51 @@
                 dialog.close();
         }
     });
-    // Busca el proyecto por su id y arma la historia, las etiquetas y el enlace.
+    // FICHA DEL PROYECTO: número, disciplina, resumen, ficha (disciplina · herramientas · sitio), captura,
+    // el proceso en pasos numerados y, al pie, el enlace al sitio y el paso al siguiente proyecto.
+    // Todo sale de data.js: no se agrega información que no esté en el catálogo.
+    const pad = (n) => String(n).padStart(2, "0");
+    const colorOf = (p) => (/^#[0-9a-f]{6}$/i.test(p.color) ? p.color : "#e1cab0");
+    const hostOf = (url) => { try { return new URL(url).hostname.replace(/^www\./, ""); } catch { return ""; } };
     function projectDetail(id) {
-        const p = projects.find((item) => item.id === id);
+        const index = projects.findIndex((item) => item.id === id);
+        const p = projects[index];
         if (!p) return;
+        const next = projects[(index + 1) % projects.length];
+        const host = hostOf(p.url);
         openDetail(
-            `<p class="eyebrow">EL PROYECTO / ${esc(p.label)}</p><h2>${esc(p.title)}</h2>${tags(p.tech)}${!p.tech.length ? "<p>Ficha técnica por completar.</p>" : ""}${p.story.map((s) => `<h3>${esc(s.title)}</h3><p>${esc(s.text)}</p>`).join("")}<a class="text-link" href="${safeUrl(p.url)}" target="_blank" rel="noopener noreferrer">Visitar sitio ↗</a>`,
+            `<p class="eyebrow">PROYECTO ${pad(index + 1)} / ${pad(projects.length)} · ${esc(p.label)}</p>
+            <h2>${esc(p.title)}</h2>
+            <p class="cs-lead">${esc(p.summary)}</p>
+            <dl class="cs-meta">
+                <div><dt>DISCIPLINA</dt><dd>${esc(p.label)}</dd></div>
+                <div><dt>HERRAMIENTAS</dt><dd>${p.tech.length ? p.tech.map(esc).join(" · ") : "Ficha técnica por completar"}</dd></div>
+                <div><dt>EN LÍNEA</dt><dd>${host ? `<a href="${safeUrl(p.url)}" target="_blank" rel="noopener noreferrer">${esc(host)}</a>` : "—"}</dd></div>
+            </dl>
+            ${p.image ? `<figure class="cs-figure" style="--cs-color:${colorOf(p)}"><img src="${safeUrl(p.image)}" alt="Captura de ${esc(p.title)}" decoding="async"></figure>` : ""}
+            <ol class="cs-steps">${p.story.map((s) => `<li><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></li>`).join("")}</ol>
+            <div class="cs-foot">
+                <a class="hs-button" href="${safeUrl(p.url)}" target="_blank" rel="noopener noreferrer">Visitar sitio ↗</a>
+                ${next && next !== p ? `<button type="button" class="cs-next" data-next-project="${esc(next.id)}"><small>SIGUIENTE PROYECTO</small><span>${esc(next.title)} →</span></button>` : ""}
+            </div>`,
         );
     }
+    // "Siguiente proyecto" dentro de la ventana: cambia el contenido sin cerrarla.
+    $("#dialog-content").addEventListener("click", (event) => {
+        const button = event.target.closest("[data-next-project]");
+        if (button) projectDetail(button.dataset.nextProject);
+    });
+
+    // CARGA DE IMÁGENES: cada imagen aparece con un fundido al terminar de cargar (estilos en layers/_editorial).
+    function markImages(root) {
+        root.querySelectorAll("img").forEach((img) => {
+            if (img.complete && img.naturalWidth) img.classList.add("is-loaded");
+        });
+    }
+    // Las imágenes que cargan después (lazy) avisan con "load"; el evento no burbujea, por eso se escucha en captura.
+    document.addEventListener("load", (event) => { if (event.target.tagName === "IMG") event.target.classList.add("is-loaded"); }, true);
+    // Si una imagen falla, se muestra igual (el navegador indica el error) en lugar de quedar invisible.
+    document.addEventListener("error", (event) => { if (event.target.tagName === "IMG") event.target.classList.add("is-loaded"); }, true);
 
     // 2. Render de proyectos: si no hay captura, se usa una portada conceptual.
     function renderProjects(filter = "all") {
@@ -110,13 +149,14 @@
         // map crea una tarjeta por objeto; join une todas sin comas entre ellas.
         $("#projects").innerHTML = visible
             .map(
-                (p, i) => `<article class="project reveal">
-      <button class="project-cover" style="--cover-color:${/^#[0-9a-f]{6}$/i.test(p.color) ? p.color : "#e1cab0"}" data-project="${esc(p.id)}" aria-label="Leer la historia de ${esc(p.title)}">
-        ${p.image ? `<img src="${safeUrl(p.image)}" alt="Captura de ${esc(p.title)}" loading="lazy">` : `<div class="cover-art cover-${esc(p.cover)}"><small>HOUSE-STUDIO / ${String(i + 1).padStart(2, "0")}</small><strong>${esc(p.coverTitle)}</strong><small class="cover-credit">PORTADA EDITORIAL · ${esc(p.title)}</small></div>`}
-      </button><div class="project-info"><div class="project-meta"><span>${esc(p.label)}</span><span>↗</span></div><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p>${tags(p.tech)}<div class="project-actions"><button class="story-button" data-project="${esc(p.id)}">Detrás del proyecto ↗</button><a href="${safeUrl(p.url)}" target="_blank" rel="noopener noreferrer">Visitar web ↗</a></div></div></article>`,
+                (p, i) => `<article class="project" data-color="${colorOf(p)}" data-title="${esc(p.title)}">
+      <button class="project-cover" style="--cover-color:${colorOf(p)}" data-project="${esc(p.id)}" aria-label="Ver proyecto: ${esc(p.title)}">
+        ${p.image ? `<img src="${safeUrl(p.image)}" alt="Captura de ${esc(p.title)}" loading="lazy" decoding="async">` : `<div class="cover-art cover-${esc(p.cover)}"><small>HOUSE-STUDIO / ${String(i + 1).padStart(2, "0")}</small><strong>${esc(p.coverTitle)}</strong><small class="cover-credit">PORTADA EDITORIAL · ${esc(p.title)}</small></div>`}
+      </button><div class="project-info"><p class="cs-index" aria-hidden="true"><b>${pad(projects.indexOf(p) + 1)}</b> / ${pad(projects.length)}</p><div class="project-meta"><span>${esc(p.label)}</span><span>↗</span></div><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p>${tags(p.tech)}<div class="project-actions"><button type="button" class="story-button" data-project="${esc(p.id)}">Ver proyecto ↗</button><a href="${safeUrl(p.url)}" target="_blank" rel="noopener noreferrer">Visitar web ↗</a></div></div></article>`,
             )
             .join("");
         enhanceIconography($("#projects"));
+        markImages($("#projects"));
     }
     // Delegación de eventos: un listener funciona también con tarjetas recién renderizadas.
     $("#projects").addEventListener("click", (e) => {
@@ -267,6 +307,7 @@
 
     // Normaliza también las flechas del HTML y de los casos de branding.
     enhanceIconography(document.body);
+    markImages(document.body);   // imágenes que ya estaban en caché al dibujar marcas y banner
 
 
     // Año del pie de página: evita actualizarlo a mano cada enero.
@@ -289,7 +330,7 @@
         themeButton?.setAttribute('aria-pressed', String(dark));
         themeButton?.setAttribute('aria-label', dark ? 'Activar modo claro' : 'Activar modo oscuro');
         if (themeButton) themeButton.querySelector('span').textContent = dark ? 'Modo claro' : 'Modo oscuro';
-        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0c1014' : '#eee7da');
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0b0b0c' : '#f3f2ef');
     }
     paintTheme(root.dataset.theme || 'dark');
     themeButton?.addEventListener('click', () => {

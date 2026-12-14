@@ -1,13 +1,16 @@
 // PALETAS. Sass genera variables CSS para permitir el cambio de tema sin recargar.
-// blue es el nombre heredado del acento ámbar; no representa el color de las franjas.
-$night: (cream:#0c1014, paper:#141a20, ink:#FDFDFF, muted:#b4b1ab,
-  line:#30353a, "blue":#e0b37b, "orange":#e0b37b, surface:#181e24,
-  deep:#070c10, glow:#ab75431a, shadow:0 18px 48px -20px #000b, radius:14px);
+// Sistema monocromo: negro, blanco y grises cálidos muy neutros. El color lo ponen los proyectos y las marcas.
+// Los nombres son heredados y se conservan para no romper componentes:
+//   cream = fondo · paper = superficie elevada · surface = tarjeta · deep = fondo más profundo
+//   ink = texto principal · muted = texto secundario · line = divisores
+//   blue / orange = "acento": en este sistema el acento es el propio texto (contraste máximo, sin color extra).
+$night: (cream:#0b0b0c, paper:#121213, ink:#f3f2ef, muted:#9a9893,
+  line:#262628, "blue":#f3f2ef, "orange":#f3f2ef, surface:#161617,
+  deep:#060607, glow:#ffffff08, shadow:0 24px 60px -28px #000000d9, radius:6px);
 
-
-$day: (cream:#eee7da, paper:#e5dccd, ink:#20282b, muted:#5a5c58,
-  line:#c8bead, "blue":#79512b, "orange":#79512b, surface:#f5efe5,
-  deep:#d9d0c0, glow:#ab754314, shadow:0 18px 48px -26px #3b30294d, radius:14px);
+$day: (cream:#f3f2ef, paper:#ebe9e5, ink:#0e0e0f, muted:#5f5d59,
+  line:#d7d5d0, "blue":#0e0e0f, "orange":#0e0e0f, surface:#faf9f7,
+  deep:#e4e2dd, glow:#0000000a, shadow:0 24px 60px -32px #0000004d, radius:6px);
 
 // Reutilizable: transforma cada par nombre/valor en una propiedad --nombre.
 @mixin emit($palette) {

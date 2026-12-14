@@ -52,7 +52,11 @@
     const prevButton = arrow(-1, 'Proyecto anterior'), nextButton = arrow(1, 'Proyecto siguiente');
     const dotsBox = document.createElement('div'); dotsBox.className = 'carousel-dots';
     const status = document.createElement('p'); status.className = 'sr-only'; status.setAttribute('aria-live', 'polite');
+    // Enlace "Siguiente: …": dice qué viene sin depender de los puntos (el número "01 / 11" va en la ficha del proyecto).
+    const upNext = document.createElement('button'); upNext.type = 'button'; upNext.className = 'carousel-next';
     controls.append(prevButton, dotsBox, nextButton, status);
+    controls.after(upNext);
+    upNext.addEventListener('click', () => goTo(idx + 1, true));
 
     const targetX = index => (width - slideWidth) / 2 - index * (slideWidth + gap);
     const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
@@ -107,6 +111,11 @@
         });
         dots.forEach((dot, i) => { if (i === idx) dot.setAttribute('aria-current', 'true'); else dot.removeAttribute('aria-current'); });
         prevButton.disabled = idx === 0; nextButton.disabled = idx === slides.length - 1;
+        const following = slides[idx + 1];
+        upNext.hidden = !following;
+        if (following) upNext.innerHTML = `Siguiente: <strong>${following.dataset.title || ''}</strong> →`;
+        // El color propio del proyecto tiñe muy suavemente el fondo del carrusel (layers/_editorial).
+        wrap.style.setProperty('--project-color', slides[idx]?.dataset.color || 'transparent');
     }
     function goTo(index, byUser = false) {
         if (!slides.length) return;
@@ -207,6 +216,36 @@
     if ('IntersectionObserver' in window) new IntersectionObserver(entries => { visible = entries[0].isIntersecting; }).observe(wrap);
     if ('ResizeObserver' in window) new ResizeObserver(layout).observe(wrap);
     addEventListener('resize', layout, { passive: true });
+
+    /* Cursor del carrusel: un aro sigue al mouse con un leve retraso (interpolación por fotograma) e indica
+       "ARRASTRA" o, sobre la portada activa, "VER PROYECTO". Se oculta sobre enlaces y botones (ahí manda la
+       acción del elemento), con movimiento reducido y en pantallas táctiles. Estilos en layers/_editorial. */
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        const cursor = document.createElement('div');
+        cursor.className = 'drag-cursor'; cursor.setAttribute('aria-hidden', 'true');
+        cursor.innerHTML = '<span class="dc-drag">ARRASTRA</span><span class="dc-view">VER<br>PROYECTO</span>';
+        document.body.append(cursor);
+        let tx = 0, ty = 0, cx = 0, cy = 0, cursorRaf = 0, active = false;
+        const FOLLOW = .22;   // 1 = pegado al mouse; más bajo = más retraso
+        const follow = () => {
+            cx += (tx - cx) * FOLLOW; cy += (ty - cy) * FOLLOW;
+            cursor.style.translate = `${cx.toFixed(1)}px ${cy.toFixed(1)}px`;
+            cursorRaf = (active || Math.abs(tx - cx) + Math.abs(ty - cy) > .3) ? requestAnimationFrame(follow) : 0;
+        };
+        track.addEventListener('pointermove', event => {
+            if (event.pointerType !== 'mouse') return;
+            tx = event.clientX; ty = event.clientY;
+            if (!active) { cx = tx; cy = ty; }   // al entrar aparece donde está el mouse, sin viajar desde otro lado
+            const overAction = event.target.closest('a, button:not(.project-cover)');
+            active = !overAction && !calm();
+            cursor.classList.toggle('is-on', active);
+            cursor.classList.toggle('is-view', !!event.target.closest('.project.is-active .project-cover'));
+            if (!cursorRaf) cursorRaf = requestAnimationFrame(follow);
+        });
+        track.addEventListener('pointerleave', () => { active = false; cursor.classList.remove('is-on', 'is-down', 'is-view'); });
+        track.addEventListener('pointerdown', () => cursor.classList.add('is-down'));
+        addEventListener('pointerup', () => cursor.classList.remove('is-down'));
+    }
 
     rebuild();
 })();

@@ -52,7 +52,7 @@
     &.is-dragging .intro-vcr.is-hot { box-shadow: 0 0 0 3px #fff3dc, 0 0 3.4cqw #ffd89a; background: #ffd89a45; }
     .intro-hint {
         position: absolute; left: 62%; top: 70%; margin: 0; pointer-events: none;
-        font: bold clamp(8px, .72vw, 13px) "Courier New", monospace; letter-spacing: .14em;
+        font: 500 clamp(7px, .66vw, 12px) var(--font-display); letter-spacing: .14em;
         color: #f6e9d2; text-shadow: 0 1px 6px #000a; transition: opacity .5s;
         animation: intro-hint 2.4s ease-in-out infinite;
     }

@@ -35,7 +35,7 @@ No necesitás instalar Gulp globalmente ni usar Live Sass Compiler. Evitá abrir
 | `src/scss/layout/` | Contenedor, cabecera, encabezado de sección y pie. |
 | `src/scss/components/` | Un archivo por componente: proyectos, filtros, pestañas verticales (`_vertical-tabs`), contacto, modal, marquee, branding… `_hover-fx` reúne los hovers y la profundidad 3D. |
 | `src/scss/scenes/` | Intro (`_intro`, `_intro-3d`), hero con video (`_hero`) y hero antiguo (`_hero-legacy*`). |
-| `src/scss/layers/` | Capas que sobrescriben a las anteriores: `_responsive`, `_dark-mode`, `_atmosphere` (**acabado visual vigente**). |
+| `src/scss/layers/` | Capas que sobrescriben a las anteriores: `_responsive`, `_atmosphere` (emite las paletas) y `_editorial` (**acabado visual vigente**). |
 | `src/js/data.js` | Ocho proyectos, tecnologías, historias y piezas de marca. |
 | `src/js/vertical-tabs.js` | Pestañas verticales de los casos de marca: estado, avance automático y pausas (ver abajo). Se carga antes de `script.js`. |
 | `src/js/site-menu.js` | Menú desplegable de la cabecera (abre/cierra y accesibilidad). Se carga antes de `script.js`. |
@@ -44,8 +44,10 @@ No necesitás instalar Gulp globalmente ni usar Live Sass Compiler. Evitá abrir
 | `src/js/hero.js` | Hero: video de fondo (versión liviana en pantallas chicas, pausa fuera de pantalla), entrada con anime.js, tarjeta de proyectos que cambia sola y integración con el scroll. Expone `window.HSMotion` ({ tween, count }) para animar otras partes. |
 | `src/js/projects-carousel.js` | Carrusel de proyectos en 3D ("coverflow"): arrastre con resorte, puntos, flechas, teclado y avance automático (cada 10 s). |
 | `src/js/perf-meter.js` | Medidor de fps (solo con `?fps` en la URL). |
-| `src/js/interactions.js` | Inclinación 3D con brillo en portadas, banner y galerías de marca, y efecto imán en botones. |
-| `src/scss/components/_depth-3d.scss` | Profundidad 3D: inclinación del banner y las galerías, hero en capas y escenas que giran al hacer scroll. |
+| `src/js/interactions.js` | Inclinación 3D con brillo en las portadas de proyectos y la pieza del banner, y efecto imán en botones. |
+| `src/scss/layers/_editorial.scss` | Sistema visual: tipografías, paleta aplicada, ritmo de secciones, cabecera fija, proyectos, casos de estudio, marcas y estados. |
+| `src/fonts/` | Lemon Milk (títulos). El build la publica en `dist/assets/fonts/`. |
+| `src/scss/components/_depth-3d.scss` | Profundidad 3D de la pieza del banner (el carrusel tiene la suya en `projects-carousel.js`). |
 | `src/js/intro.js` | Secuencia de carga, casetes arrastrables, lámpara, polvo y evento que inicia el hero. |
 | `src/images/` | Imágenes originales PNG, JPG, JPEG o WebP, con subcarpetas. |
 | `src/videos/` | Videos opcionales, copiados a `dist/assets/videos/`. |
@@ -55,16 +57,27 @@ No necesitás instalar Gulp globalmente ni usar Live Sass Compiler. Evitá abrir
 
 Los comentarios explican las responsabilidades de cada módulo. La separación conserva el orden CSS del diseño aprobado; los estilos de atmósfera se aplican después de la base. Los archivos `scenes/_hero-legacy*.scss` y `components/_typewriter.scss` conservan reglas del hero y del título antiguos; ya no tienen elementos en el HTML, pero no los borres sin revisar sus selectores y comprobar el resultado.
 
+## Sistema editorial (identidad visual)
+
+Todo el acabado vive en `src/scss/layers/_editorial.scss`, la última capa antes de `_polish`. Si algo se ve distinto de lo esperado, empezá a buscar ahí.
+
+- **Color:** monocromo. Las paletas están en `abstracts/_tokens.scss` (`$night` y `$day`). Los nombres de variables son heredados: `--cream` es el fondo, `--ink` el texto y `--blue` el "acento", que en este sistema es el propio color del texto. El color lo aportan los proyectos (campo `color` de `data.js`, que tiñe muy suave el fondo del carrusel) y las marcas.
+- **Tipografías:** dos familias. Lemon Milk (solo mayúsculas; pesos 300, 400 y 500 en `src/fonts/`, que el build copia a `dist/assets/fonts/`) para títulos, subtítulos, etiquetas y el logo. La fuente del sistema (San Francisco, Segoe UI o Roboto) para leer. Se cambian con `--font-display` y `--font-text`. No hay cursivas: el énfasis (`<em>`) usa el peso Light y el gris secundario.
+- **Licencia de Lemon Milk:** gratis para uso personal. Para uso comercial su autor pide una donación (ver `src/fonts/LEMON-MILK-LICENCIA.txt`).
+- **Ritmo:** cada sección abre con una línea fina, la etiqueta numerada y el título. Separación vertical: `--space-section`.
+- **Cabecera:** fija. Sobre el hero es transparente; al pasarlo toma el fondo del tema, se esconde al bajar y vuelve al subir. La línea inferior muestra el avance de la lectura. El menú marca la sección en pantalla. Lógica en `js/site-menu.js`.
+- **Proyectos:** cada tarjeta muestra su número (`01 / 11`), y debajo del carrusel aparece "Siguiente: …". Con mouse, un cursor circular indica "ARRASTRA" o "VER PROYECTO". El botón "Ver proyecto" abre una ficha con disciplina, herramientas, sitio, captura, proceso en pasos numerados y "Siguiente proyecto", que pasa al próximo sin cerrar la ventana. Todo sale de `data.js` (`projectDetail()` en `script.js`).
+- **Carga de imágenes:** las portadas y galerías aparecen con un fundido al terminar de cargar (clase `.is-loaded`). Sin JavaScript se ven siempre.
+
 ## Interacciones 3D
 
 - **Hero (video):** el fondo es `src/videos/Mono-animacion.mp4` (2560×1440, ~3 MB, sin pista de audio porque el video va silenciado) y su póster es `src/images/heroal.jpeg` (sale como `assets/heroal.webp`). Si el video no puede reproducirse (ahorro de datos, navegador sin soporte), se queda el póster.
 - **Cambiar el video:** exporta tu video sin audio y optimízalo, por ejemplo: `ffmpeg -i tu-video.mp4 -an -c:v libx264 -preset slow -crf 21 -pix_fmt yuv420p -movflags +faststart src/videos/Mono-animacion.mp4`; el póster sale del primer fotograma: `ffmpeg -i src/videos/Mono-animacion.mp4 -frames:v 1 -q:v 2 src/images/heroal.jpeg`. Si cambias el nombre del archivo, actualiza `data-src` y `poster` del `<video>` en `src/index.html`. Más calidad = `-crf` más bajo (18 pesa mucho más); menos peso = `-crf` más alto (24–26). Ojo: `hero.js` frena el video cerca de su inicio, de su mitad y de su final (constantes `RAMP` y `RATE_MIN`); está pensado para un video "ida y vuelta" y, con otro tipo de clip, puede que prefieras desactivarlo.
 - **anime.js:** `npm install` lo instala y `gulpfile.js` lo antepone al paquete único (`dist/js/app.min.js`). Si no estuviera, `hero.js` usa la Web Animations API y todo se ve igual (la consola de `gulp` avisa).
 - **Pantalla de carga:** arrastrá un casete a la ranura de la videograbadora (o hacé clic / tocá / Enter) para cambiar el canal de la tele; la lámpara activa el modo noche; la lluvia, el polvo y el resplandor se mueven con el mouse. El ángulo de inclinación está en el `pointermove` de `intro.js`.
-- **Tarjetas y botones:** inclinación 3D con brillo (`interactions.js`, constante `MAX`) en las portadas de proyectos, el banner y las galerías de marca; tarjetas vecinas atenuadas, aparición con giro al hacer scroll y botones con efecto imán.
+- **Tarjetas y botones:** inclinación 3D con brillo (`interactions.js`, constante `MAX`) en las portadas de proyectos y la pieza del banner; tarjetas vecinas atenuadas, aparición con giro al hacer scroll y botones con efecto imán.
 - **Carrusel 3D ("coverflow"):** los proyectos vecinos giran hacia el centro y se alejan en profundidad; el giro sigue al arrastre. Ajustes en la constante `DEPTH` de `projects-carousel.js`: `angle` (grados por tarjeta), `maxAngle`, `push` (cuánto se alejan; si lo bajas mucho, el borde del vecino puede quedar delante de la tarjeta activa) y `pull` (cuánto se acercan al centro). En celular el efecto se reduce solo.
-- **Hero en capas:** con el mouse, el video y la interfaz se mueven en sentidos opuestos; al bajar, la interfaz se inclina hacia atrás (`hero.js`, función `paint`).
-- **Escenas con el scroll (`_depth-3d.scss`):** los títulos de sección se levantan desde atrás, la pieza del banner gira sobre su eje al cruzar la pantalla, las galerías de marca entran desde un costado y los enlaces del pie se despliegan como persianas. Usa `animation-timeline: view()` (Chrome, Edge y Safari recientes); en navegadores sin soporte el sitio se ve plano, como antes.
+- **3D solo donde suma (`_depth-3d.scss`):** el carrusel de proyectos y la pieza del banner "Diseño que se siente" (se inclina con el mouse y gira suave al cruzar la pantalla, con `animation-timeline: view()`). El resto del sitio se mueve en 2D: fundidos y desplazamientos cortos.
 - Los efectos de mouse no se activan con toque. La intro respeta "reducir movimiento" del sistema; el resto sigue la regla `data-motion="on"` del portafolio (ver `script.js`).
 
 
@@ -86,7 +99,7 @@ Cómo medirlo en tu equipo (no se puede garantizar 60 fps sin medir en tu hardwa
 
 
 - **Vista previa al compartir el enlace (WhatsApp, redes):** las etiquetas `og:*` están en el `<head>` de `src/index.html` y la imagen (1200×630, JPG a propósito) en `src/social/og-image.jpg`; el build la copia a `dist/assets/`. Las redes exigen URL absolutas, así que abre `gulpfile.js` y escribe tu dirección en `SITE_URL` (ej. `'https://tu-dominio.com'`, sin barra final) o compila con la variable de entorno `SITE_URL`. Si queda vacío, el build avisa y no publica `og:url` ni `og:image` (mejor nada que un enlace roto). WhatsApp guarda la vista previa en caché: tras publicar, pruébala con un enlace nuevo o en el depurador de Facebook.
-- **Botón de tema:** ahora es un círculo con solo el ícono (para no tapar contenido); el nombre del modo aparece al pasar el cursor o enfocarlo con teclado. Estilos en `scss/components/_theme-toggle.scss`.
+- **Botón de tema:** es un círculo con solo el ícono (para no tapar contenido); el nombre del modo aparece al pasar el cursor o enfocarlo con teclado. Estilos en `scss/components/_theme-toggle.scss`.
 - **Numeración de las secciones:** 01 Diseño & desarrollo, 02 Identidad visual. Si agregas otra sección, renumera las etiquetas `.eyebrow` de `index.html`.
 - **Buscadores:** el `<head>` incluye datos estructurados (`application/ld+json`, tipo `ProfessionalService`) con tu nombre, ubicación, teléfono y redes. Si cambian, edítalos ahí. Con `SITE_URL` definido también se publica la URL canónica.
 - **Enlaces internos:** `npm run check` falla si algún enlace `#seccion` apunta a una sección que no existe.

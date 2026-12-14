@@ -1,6 +1,5 @@
 // CARRUSEL DE PROYECTOS · js/projects-carousel.js escribe el transform del carril y la escala de
-// cada tarjeta. Va DESPUÉS de las capas heredadas (_responsive, _atmosphere) porque estas aún
-// definen la antigua grilla: aquí se anulan sus reglas .project:first-child / .project-grid.
+// cada tarjeta. Va después de las capas _responsive y _atmosphere para ganarles.
 .projects-carousel {
     position: relative; overflow: hidden; width: 100vw; margin-left: calc(50% - 50vw);
     padding-block: 10px 4px; touch-action: pan-y;
