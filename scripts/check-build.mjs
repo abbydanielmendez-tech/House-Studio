@@ -22,31 +22,9 @@ w.HTMLDialogElement.prototype.close=function(){this.removeAttribute('open');};
 w.eval(js);
 assert.equal(d.querySelector('h1').textContent,'PORTAFOLIO');
 assert.equal(d.querySelectorAll('#projects .project').length,w.STUDIO.projects.length);
-assert.equal(d.querySelectorAll('.brand-case').length,2);
+assert.equal(d.querySelectorAll('.brand-case').length,w.STUDIO.brands.length);
 assert.equal(d.querySelectorAll('.ambient-mascot').length,0);
-// Precios: sección justo después de proyectos, tres paquetes y WhatsApp con el mensaje de cada uno.
-assert.equal(d.querySelector('#proyectos').nextElementSibling.id,'precios');
-assert.equal(d.querySelectorAll('#precios .price-card').length,3);
-const packages=[...d.querySelectorAll('#precios .price-cta')].map(link=>{
- const url=new URL(link.href);assert.equal(url.hostname,'wa.me');
- return decodeURIComponent(url.searchParams.get('text'));
-});
-assert.deepEqual(packages,['Starter','Business','Premium'].map(name=>`Hola, estoy interesado en el paquete ${name} de House-Studio.`));
-assert(css.includes('.price-card'),'Faltan los estilos de precios');
 assert(!html.includes('__SITE_URL__'),'Quedó un __SITE_URL__ sin reemplazar');
-assert.equal(d.querySelectorAll('#precios .price-for').length,3);
-assert.equal(d.querySelectorAll('#precios .pricing-steps li').length,3);
-const toggles=[...d.querySelectorAll('#precios .price-toggle')];
-assert.equal(toggles.length,3);
-toggles.forEach(button=>{
- assert.equal(button.getAttribute('aria-expanded'),'false');
- assert(d.getElementById(button.getAttribute('aria-controls'))?.querySelector('.price-list li'),'El botón no controla una lista de detalles');
-});
-toggles[0].click();
-assert.equal(toggles[0].getAttribute('aria-expanded'),'true');
-assert(toggles[0].closest('.price-card').classList.contains('is-open'));
-toggles[0].click();
-assert.equal(toggles[0].getAttribute('aria-expanded'),'false');
 assert(d.querySelector('meta[property="og:title"]'),'Faltan las etiquetas para compartir');
 // Footer: enlaces "flip" con dos capas de letras (una letra por carácter) y nombre accesible; WhatsApp usa el número del sitio.
 const flips=[...d.querySelectorAll('.footer-links .flip-link')];
@@ -60,7 +38,7 @@ assert.equal(new URL(flips[0].href).hostname,'wa.me');
 assert(d.querySelector('.footer-meta #year'),'Falta el año del pie');
 // Menú desplegable de la cabecera: cerrado al inicio; el botón lo abre y cierra; elegir una opción lo cierra.
 const menu=d.querySelector('[data-site-menu]'),menuButton=menu.querySelector('.menu-button');
-assert.equal(menu.querySelectorAll('.menu-item a').length,5);
+assert.equal(menu.querySelectorAll('.menu-item a').length,3);
 assert.equal(menuButton.getAttribute('aria-expanded'),'false');
 menuButton.click();assert(menu.classList.contains('is-open'));assert.equal(menuButton.getAttribute('aria-expanded'),'true');
 menu.querySelector('.menu-item a').click();assert(!menu.classList.contains('is-open'));
@@ -77,8 +55,10 @@ const projectTotal=d.querySelectorAll('#projects .project').length;
 filterButtons[1].click();const projectFiltered=d.querySelectorAll('#projects .project').length;assert(projectFiltered>0&&projectFiltered<=projectTotal);
 filterButtons[0].click();assert.equal(d.querySelectorAll('#projects .project').length,projectTotal);
 // Secciones retiradas: no deben quedar rastros en el HTML publicado.
-for(const id of ['house-gallery','gallery','film-two','contacto']) assert(!d.getElementById(id),`Quedó la sección #${id}`);
+for(const id of ['house-gallery','gallery','film-two','contacto','precios']) assert(!d.getElementById(id),`Quedó la sección #${id}`);
 assert.equal(new URL(d.querySelector('.nav-contact').href).hostname,'wa.me');
+// Ningún enlace interno puede apuntar a una sección que no existe.
+for(const link of d.querySelectorAll('a[href^="#"]')){const id=link.getAttribute('href').slice(1);if(id)assert(d.getElementById(id),`Enlace roto: #${id}`);}
 d.querySelector('[data-project]').click();assert(d.querySelector('#detail-dialog').open);
 d.querySelector('.dialog-close').click();
 // Casos de marca: cada botón que amplía una pieza (o un pastel) abre el visor.

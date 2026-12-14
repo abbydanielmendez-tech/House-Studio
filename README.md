@@ -42,10 +42,10 @@ No necesitás instalar Gulp globalmente ni usar Live Sass Compiler. Evitá abrir
 | `src/js/flip-links.js` | Prepara las letras de los enlaces grandes del pie (efecto "flip"). Se carga antes de `script.js`. |
 | `src/js/script.js` | Proyectos, casos de marca, filtros, ventanas, tema y efectos generales. |
 | `src/js/hero.js` | Hero: video de fondo (versión liviana en pantallas chicas, pausa fuera de pantalla), entrada con anime.js, tarjeta de proyectos que cambia sola y integración con el scroll. Expone `window.HSMotion` ({ tween, count }) para animar otras partes. |
-| `src/js/projects-carousel.js` | Carrusel de proyectos: arrastre con resorte, puntos, flechas, teclado y avance automático (cada 10 s). |
-| `src/js/pricing.js` | Precios y paquetes: mensaje de WhatsApp por paquete, luz del borde con el cursor y modo táctil de las tarjetas. |
+| `src/js/projects-carousel.js` | Carrusel de proyectos en 3D ("coverflow"): arrastre con resorte, puntos, flechas, teclado y avance automático (cada 10 s). |
 | `src/js/perf-meter.js` | Medidor de fps (solo con `?fps` en la URL). |
-| `src/js/interactions.js` | Inclinación 3D con brillo en tarjetas y efecto imán en botones. |
+| `src/js/interactions.js` | Inclinación 3D con brillo en portadas, banner y galerías de marca, y efecto imán en botones. |
+| `src/scss/components/_depth-3d.scss` | Profundidad 3D: inclinación del banner y las galerías, hero en capas y escenas que giran al hacer scroll. |
 | `src/js/intro.js` | Secuencia de carga, casetes arrastrables, lámpara, polvo y evento que inicia el hero. |
 | `src/images/` | Imágenes originales PNG, JPG, JPEG o WebP, con subcarpetas. |
 | `src/videos/` | Videos opcionales, copiados a `dist/assets/videos/`. |
@@ -61,7 +61,10 @@ Los comentarios explican las responsabilidades de cada módulo. La separación c
 - **Cambiar el video:** exporta tu video sin audio y optimízalo, por ejemplo: `ffmpeg -i tu-video.mp4 -an -c:v libx264 -preset slow -crf 21 -pix_fmt yuv420p -movflags +faststart src/videos/Mono-animacion.mp4`; el póster sale del primer fotograma: `ffmpeg -i src/videos/Mono-animacion.mp4 -frames:v 1 -q:v 2 src/images/heroal.jpeg`. Si cambias el nombre del archivo, actualiza `data-src` y `poster` del `<video>` en `src/index.html`. Más calidad = `-crf` más bajo (18 pesa mucho más); menos peso = `-crf` más alto (24–26). Ojo: `hero.js` frena el video cerca de su inicio, de su mitad y de su final (constantes `RAMP` y `RATE_MIN`); está pensado para un video "ida y vuelta" y, con otro tipo de clip, puede que prefieras desactivarlo.
 - **anime.js:** `npm install` lo instala y `gulpfile.js` lo antepone al paquete único (`dist/js/app.min.js`). Si no estuviera, `hero.js` usa la Web Animations API y todo se ve igual (la consola de `gulp` avisa).
 - **Pantalla de carga:** arrastrá un casete a la ranura de la videograbadora (o hacé clic / tocá / Enter) para cambiar el canal de la tele; la lámpara activa el modo noche; la lluvia, el polvo y el resplandor se mueven con el mouse. El ángulo de inclinación está en el `pointermove` de `intro.js`.
-- **Tarjetas y botones:** inclinación 3D con brillo (`interactions.js`, constante `MAX`), tarjetas vecinas atenuadas, aparición con giro al hacer scroll y botones con efecto imán.
+- **Tarjetas y botones:** inclinación 3D con brillo (`interactions.js`, constante `MAX`) en las portadas de proyectos, el banner y las galerías de marca; tarjetas vecinas atenuadas, aparición con giro al hacer scroll y botones con efecto imán.
+- **Carrusel 3D ("coverflow"):** los proyectos vecinos giran hacia el centro y se alejan en profundidad; el giro sigue al arrastre. Ajustes en la constante `DEPTH` de `projects-carousel.js`: `angle` (grados por tarjeta), `maxAngle`, `push` (cuánto se alejan; si lo bajas mucho, el borde del vecino puede quedar delante de la tarjeta activa) y `pull` (cuánto se acercan al centro). En celular el efecto se reduce solo.
+- **Hero en capas:** con el mouse, el video y la interfaz se mueven en sentidos opuestos; al bajar, la interfaz se inclina hacia atrás (`hero.js`, función `paint`).
+- **Escenas con el scroll (`_depth-3d.scss`):** los títulos de sección se levantan desde atrás, la pieza del banner gira sobre su eje al cruzar la pantalla, las galerías de marca entran desde un costado y los enlaces del pie se despliegan como persianas. Usa `animation-timeline: view()` (Chrome, Edge y Safari recientes); en navegadores sin soporte el sitio se ve plano, como antes.
 - Los efectos de mouse no se activan con toque. La intro respeta "reducir movimiento" del sistema; el resto sigue la regla `data-motion="on"` del portafolio (ver `script.js`).
 
 
@@ -79,13 +82,14 @@ Cómo medirlo en tu equipo (no se puede garantizar 60 fps sin medir en tu hardwa
 2. Para un diagnóstico fino: DevTools → *Rendimiento* → grabá mientras hacés scroll por hero → vistazo → proyectos.
 3. Si algo va a tirones, decime en qué sección y con qué dispositivo.
 
-- **Carrusel de proyectos (`#proyectos`):** `script.js` dibuja las tarjetas y `projects-carousel.js` las mueve. Constantes al inicio del archivo: `AUTO_DELAY` (10 s), `DRAG_BUFFER` (50 px para cambiar de proyecto), `SPRING` (resorte), `SCALE_ACTIVE`/`SCALE_IDLE` (0.95/0.85). El ancho de cada tarjeta se calcula en `layout()`.
+- **Carrusel de proyectos (`#proyectos`):** `script.js` dibuja las tarjetas y `projects-carousel.js` las mueve. Constantes al inicio del archivo: `AUTO_DELAY` (10 s), `DRAG_BUFFER` (50 px para cambiar de proyecto), `SPRING` (resorte), `SCALE_ACTIVE`/`SCALE_IDLE` (0.95/0.85) y `DEPTH` (efecto 3D). El ancho de cada tarjeta se calcula en `layout()`.
 
-- **Precios y paquetes (`#precios`):** va justo después de `#proyectos`. El contenido (textos, precios y listas) está escrito en `src/index.html`; los estilos en `scss/components/_pricing.scss` y la paleta (`--pr-*`) en `abstracts/_tokens.scss`. Es una banda oscura fija: se ve igual en modo oscuro y claro. El efecto "squishy" es CSS puro (curva `$back` y tiempo `$squish` al inicio del parcial); `pricing.js` solo añade el mensaje de WhatsApp (toma el número de la cabecera), la luz del borde y, en pantallas táctiles, activa la tarjeta que cruza el centro. Las formas de cada tarjeta se deforman con `--h1/--h2/--h3` (una transformación por forma). Con "reducir movimiento" del sistema se quitan las escalas y deformaciones, salvo que `<html data-motion="on">` (la regla del portafolio) lo fuerce. Para cambiar un precio, edita el texto de `.price-num` en `index.html`. Cada tarjeta muestra una vista resumida y un botón "Ver detalles del paquete" que despliega su lista (menú deslizable: `.price-details` anima `grid-template-rows`; sin JavaScript la lista queda abierta). Debajo de las tarjetas hay una franja "Cómo trabajamos" (`.pricing-steps`, tres pasos) y cada tarjeta tiene su línea "Ideal para…" (`.price-for`); ambos textos se editan en `index.html`.
 
 - **Vista previa al compartir el enlace (WhatsApp, redes):** las etiquetas `og:*` están en el `<head>` de `src/index.html` y la imagen (1200×630, JPG a propósito) en `src/social/og-image.jpg`; el build la copia a `dist/assets/`. Las redes exigen URL absolutas, así que abre `gulpfile.js` y escribe tu dirección en `SITE_URL` (ej. `'https://tu-dominio.com'`, sin barra final) o compila con la variable de entorno `SITE_URL`. Si queda vacío, el build avisa y no publica `og:url` ni `og:image` (mejor nada que un enlace roto). WhatsApp guarda la vista previa en caché: tras publicar, pruébala con un enlace nuevo o en el depurador de Facebook.
 - **Botón de tema:** ahora es un círculo con solo el ícono (para no tapar contenido); el nombre del modo aparece al pasar el cursor o enfocarlo con teclado. Estilos en `scss/components/_theme-toggle.scss`.
-- **Numeración de las secciones:** 01 Diseño & desarrollo, 02 Servicios & inversión, 03 Identidad visual, 04 Detrás de House-Studio. Si agregas otra sección, renumera las etiquetas `.eyebrow` de `index.html`.
+- **Numeración de las secciones:** 01 Diseño & desarrollo, 02 Identidad visual. Si agregas otra sección, renumera las etiquetas `.eyebrow` de `index.html`.
+- **Buscadores:** el `<head>` incluye datos estructurados (`application/ld+json`, tipo `ProfessionalService`) con tu nombre, ubicación, teléfono y redes. Si cambian, edítalos ahí. Con `SITE_URL` definido también se publica la URL canónica.
+- **Enlaces internos:** `npm run check` falla si algún enlace `#seccion` apunta a una sección que no existe.
 - **Contador de Proyectos en la navegación:** se calcula desde `data.js` (`script.js`); el número del HTML solo es el respaldo sin JavaScript.
 
 ## Casos de marca (Identidad visual → La Cocina de Carmencita y MoonFlower)
@@ -121,7 +125,7 @@ La barra de enlaces fija se reemplazó por un botón **Menú** con un icono de h
 
 ## Pie de página con enlaces "flip"
 
-El pie muestra enlaces tipográficos grandes (WhatsApp, Proyectos, Precios, Identidad) y, debajo, una franja con el logo, tu nombre y ubicación, el año y "Volver arriba". Al pasar el cursor (o enfocar con el teclado) las letras suben una tras otra, como una ola, y dejan ver el mismo texto en el color de acento. Reproduce el componente `RevealLinks / FlipLink` (React + Motion) en CSS y JS nativos, con la misma duración (0,25 s) y la misma pausa entre letras (0,025 s).
+El pie muestra enlaces tipográficos grandes (WhatsApp, Instagram, GitHub, Galería) y, debajo, una franja con el logo, tu nombre y ubicación, el año y "Volver arriba". Al pasar el cursor (o enfocar con el teclado) las letras suben una tras otra, como una ola, y dejan ver el mismo texto en el color de acento. Reproduce el componente `RevealLinks / FlipLink` (React + Motion) en CSS y JS nativos, con la misma duración (0,25 s) y la misma pausa entre letras (0,025 s).
 
 **Cómo funciona.** `js/flip-links.js` parte el texto de cada enlace marcado con `data-flip` en dos capas de letras sueltas (una visible y otra escondida debajo, en color de acento), cada letra con su posición en `--i`. El movimiento es CSS puro (`scss/components/_flip-links.scss`): cada letra tiene una transición con retraso `--i × pausa`. Los enlaces conservan su nombre con `aria-label` (el texto duplicado no se lee dos veces) y, sin JavaScript, siguen siendo enlaces normales.
 

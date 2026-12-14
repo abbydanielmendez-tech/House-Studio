@@ -20,7 +20,7 @@
 @use "components/tags";
 @use "components/project-actions";
 
-// 4. BANNER, CASOS DE MARCA, SOBRE MÍ, PIE
+// 4. BANNER, CASOS DE MARCA, PIE (_about queda de la antigua sección "Sobre mí")
 @use "components/banners";
 @use "components/vertical-tabs";
 @use "components/flip-links";
@@ -60,8 +60,8 @@
 // 12b. CARRUSEL de proyectos (reemplaza la grilla; va después de las capas que aún mencionan .project:first-child)
 @use "components/carousel";
 
-// 12c. PRECIOS Y PAQUETES (#precios, después de proyectos; banda oscura con su propia paleta --pr-*)
-@use "components/pricing";
+// 12c. PROFUNDIDAD 3D: inclinación del banner y galerías, hero en capas y escenas ligadas al scroll
+@use "components/depth-3d";
 
 // 13. PULIDO responsive y táctil (último, para ganar a todo lo anterior)
 @use "layers/polish";

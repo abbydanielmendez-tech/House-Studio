@@ -316,7 +316,7 @@
 
     // Apariciones al hacer scroll; MutationObserver incluye tarjetas nuevas tras filtrar.
     let observer = null;
-    const selectors = '.projects-carousel, .section-head, .film-layout, .about, .pricing-foot';
+    const selectors = '.projects-carousel, .section-head, .film-layout';
     function registerReveals() {
         if (!started || !observer) return;
         document.querySelectorAll(selectors).forEach(element => {

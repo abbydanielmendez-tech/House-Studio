@@ -242,7 +242,13 @@
     function paint() {
         if (bg) bg.style.transform = `translate3d(${(hx * -10).toFixed(1)}px, ${(hy * -6 + out * 90).toFixed(1)}px, 0) scale(${(1 + out * .08).toFixed(4)})`;
         if (dim) dim.style.opacity = (out * .92).toFixed(3);
-        if (ui) { ui.style.translate = `0 ${(out * -40).toFixed(1)}px`; ui.style.opacity = Math.max(0, 1 - out * 1.3).toFixed(3); }
+        if (ui) {
+            // Capas en profundidad: el video va hacia un lado y la interfaz hacia el otro (paralaje),
+            // y al bajar la interfaz se inclina hacia atrás como si se alejara.
+            ui.style.translate = `${(hx * 14).toFixed(1)}px ${(hy * 8 + out * -40).toFixed(1)}px`;
+            ui.style.transform = `perspective(1400px) rotateX(${(out * 14 - hy * 3).toFixed(2)}deg) rotateY(${(hx * 4).toFixed(2)}deg)`;
+            ui.style.opacity = Math.max(0, 1 - out * 1.3).toFixed(3);
+        }
     }
     function follow() {
         raf = 0;

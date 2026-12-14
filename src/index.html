@@ -2,7 +2,7 @@
 <!--
 HOUSE-STUDIO · INDEX.HTML
 Este archivo define la estructura de la página, no sus colores ni interacciones.
-MAPA: cabecera → hero → proyectos → precios → banner → identidad visual → presentación → pie.
+MAPA: cabecera → hero → proyectos → banner → identidad visual → pie.
 Los proyectos y la galería se rellenan desde data.js por medio de script.js.
 Conservá los id y las clases: conectan estas secciones con CSS y JavaScript.
 Fuente: src/index.html. La publicación se genera en dist/.
@@ -13,6 +13,8 @@ Fuente: src/index.html. La publicación se genera en dist/.
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width,initial-scale=1" />
         <meta name="theme-color" content="#0c1014" />
+        <meta name="color-scheme" content="dark light" />
+        <meta name="author" content="Abby Mendez Alvarez" />
         <meta
             name="description"
             content="House-Studio, el portafolio de Abby Mendez Alvarez. Desarrollo web, interfaces e identidad visual desde Costa Rica."
@@ -30,6 +32,7 @@ Fuente: src/index.html. La publicación se genera en dist/.
         />
         <meta name="twitter:card" content="summary_large_image" />
         <!--social-url-->
+        <link rel="canonical" href="__SITE_URL__/" />
         <meta property="og:url" content="__SITE_URL__/" />
         <meta property="og:image" content="__SITE_URL__/assets/og-image.jpg" />
         <meta property="og:image:type" content="image/jpeg" />
@@ -38,6 +41,21 @@ Fuente: src/index.html. La publicación se genera en dist/.
         <meta property="og:image:alt" content="Escritorio de House-Studio de noche, con lámpara, televisor antiguo y la ciudad bajo la lluvia" />
         <meta name="twitter:image" content="__SITE_URL__/assets/og-image.jpg" />
         <!--/social-url-->
+        <!-- Datos estructurados para buscadores (Google): quién es el estudio, dónde está y cómo contactarlo. -->
+        <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "ProfessionalService",
+            "name": "House-Studio",
+            "description": "Diseño y desarrollo web, interfaces e identidad visual.",
+            "founder": { "@type": "Person", "name": "Abby Mendez Alvarez", "jobTitle": "Diseñadora y desarrolladora web" },
+            "areaServed": "CR",
+            "address": { "@type": "PostalAddress", "addressLocality": "La Suiza, Turrialba", "addressCountry": "CR" },
+            "telephone": "+506 6239 5171",
+            "sameAs": ["https://www.instagram.com/housestudiocr/", "https://github.com/housestudiocr"],
+            "knowsAbout": ["Diseño web", "Desarrollo frontend", "Identidad visual", "Branding"]
+        }
+        </script>
         <!-- Salidas generadas por npm run build. Editá src/scss y src/js. -->
         <link rel="stylesheet" href="css/app.min.css?v=__ASSET_VERSION__" />
         <script src="js/app.min.js?v=__ASSET_VERSION__" defer></script>
@@ -130,10 +148,8 @@ Fuente: src/index.html. La publicación se genera en dist/.
                     <nav class="menu-panel" id="site-menu-panel" aria-label="Navegación principal">
                         <ul>
                             <li class="menu-item" style="--i:0"><a href="#proyectos"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></span><span>Proyectos <sup>10</sup></span></a></li>
-                            <li class="menu-item" style="--i:1"><a href="#precios"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></span><span>Precios</span></a></li>
-                            <li class="menu-item" style="--i:2"><a href="#identidad"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span><span>Identidad visual</span></a></li>
-                           
-                            <li class="menu-item menu-item--extra" style="--i:4"><a href="https://wa.me/50662395171" target="_blank" rel="noopener noreferrer"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><span>WhatsApp <em aria-hidden="true">↗</em></span></a></li>
+                            <li class="menu-item" style="--i:1"><a href="#identidad"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span><span>Identidad visual</span></a></li>
+                            <li class="menu-item menu-item--extra" style="--i:2"><a href="https://wa.me/50662395171" target="_blank" rel="noopener noreferrer"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><span>WhatsApp <em aria-hidden="true">↗</em></span></a></li>
                         </ul>
                     </nav>
                 </div>
@@ -211,10 +227,6 @@ Fuente: src/index.html. La publicación se genera en dist/.
                     </p></noscript
                 >
             </section>
-            <!-- 06b. PRECIOS Y PAQUETES: tres paquetes por proyecto (no mensuales).
-                 Estilos: components/_pricing.scss · lógica: js/pricing.js (mensaje de WhatsApp por paquete y modo táctil).
-                 Los botones usan el mismo WhatsApp del resto de la página; si cambia tu número, cámbialo también aquí. -->
-          
             <!-- 07. PRIMER BANNER: preparado para videos; configurables sin tocar este HTML. -->
             <section
                 id="film-one"
@@ -225,7 +237,7 @@ Fuente: src/index.html. La publicación se genera en dist/.
             <section id="identidad" class="section wrap">
                 <div class="section-head">
                     <div>
-                        <p class="eyebrow">03 / IDENTIDAD VISUAL</p>
+                        <p class="eyebrow">02 / IDENTIDAD VISUAL</p>
                         <h2>Un poco de forma.<br />Mucha <em>personalidad.</em></h2>
                     </div>
                     <p>
@@ -242,8 +254,6 @@ Fuente: src/index.html. La publicación se genera en dist/.
                 </nav>
                 <div id="brand-cases"></div>
             </section>
-            <!-- 09. SOBRE MÍ: biografía, formación y habilidades; estos textos se editan aquí. -->
-          
         </main>
         <!-- 12. PIE DE PÁGINA: autor, ubicación y año actualizado desde script.js. -->
         <footer class="wrap footer">

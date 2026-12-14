@@ -1,0 +1,79 @@
+// PROFUNDIDAD 3D · capa que suma volumen a todo el sitio sin librerías.
+// 1. Inclinación con el mouse del banner y de las galerías de marca (los valores --rx/--ry/--gx/--gy
+//    los escribe js/interactions.js, igual que en las portadas de proyectos).
+// 2. Hero: la interfaz se inclina desde su base (js/hero.js escribe el giro).
+// 3. Escenas ligadas al scroll (animation-timeline: view()): los títulos, el banner, las galerías y los
+//    enlaces del pie entran girando en perspectiva mientras pasan por la pantalla.
+//    Usan las propiedades individuales `rotate`/`translate`/`scale`, que se suman al `transform`
+//    de la inclinación con el mouse en lugar de pisarlo. Solo compositor: no repintan ni recalculan layout.
+//    En navegadores sin soporte (Safari antiguo, Firefox) el sitio se ve igual que antes, plano.
+// Movimiento: igual que el resto del portafolio, `data-motion="on"` gana sobre "reducir movimiento".
+
+@mixin motion-allowed {
+    @media (prefers-reduced-motion: no-preference) { html { @content; } }
+    @media (prefers-reduced-motion: reduce) { html[data-motion="on"] { @content; } }
+}
+
+/* 1. Inclinación con el mouse */
+.vframe::after {
+    content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: inherit;
+    opacity: 0; transition: opacity .35s ease;
+    background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), #ffffff26, transparent 55%);
+}
+.vframe { transition: transform .45s cubic-bezier(.2, .8, .2, 1), box-shadow .45s ease; }
+@media (hover: hover) {
+    .film-art.is-tilting, .vframe.is-tilting {
+        transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(18px);
+        box-shadow: calc(var(--sx, 0) * -18px) calc(30px + var(--sy, 0) * -12px) 50px -20px #000000a0;
+    }
+    // La galería es grande: se inclina la mitad para que siga siendo cómoda de mirar.
+    .vframe.is-tilting {
+        transform: perspective(1400px) rotateX(calc(var(--rx, 0deg) * .5)) rotateY(calc(var(--ry, 0deg) * .5)) translateZ(10px);
+    }
+}
+
+/* 2. Hero */
+.hero-ui { transform-origin: 50% 100%; will-change: transform, opacity; }
+
+/* 3. Escenas ligadas al scroll */
+@supports (animation-timeline: view()) {
+    @include motion-allowed {
+        .section-head, .film-layout, .vtabs-media, .footer-links { perspective: 1200px; }
+
+        // Títulos de sección: se levantan desde atrás.
+        .section-head h2 {
+            transform-origin: 50% 100%;
+            animation: d3-rise linear both; animation-timeline: view(); animation-range: entry 0% cover 40%;
+        }
+        // Banner "house studio": la pieza gira sobre su eje mientras cruza la pantalla.
+        .film-art {
+            animation: d3-swing linear both; animation-timeline: view(); animation-range: cover 0% cover 100%;
+        }
+        // Galerías de marca: entran desde un costado, giradas.
+        .vframe {
+            animation: d3-door linear both; animation-timeline: view(); animation-range: entry 0% cover 35%;
+        }
+        // Pie: cada enlace grande se despliega como una persiana.
+        .footer-links .flip-link {
+            display: inline-block; transform-origin: 50% 100%;
+            animation: d3-fold linear both; animation-timeline: view(); animation-range: entry 0% entry 100%;   // termina al entrar completo: el pie está al final y no hay más scroll
+        }
+    }
+}
+@keyframes d3-rise {
+    from { rotate: x 55deg; translate: 0 40px; opacity: 0; }
+    to { rotate: x 0deg; translate: 0 0; opacity: 1; }
+}
+@keyframes d3-swing {
+    from { rotate: y -22deg; scale: .92; }
+    50% { rotate: y 0deg; scale: 1; }
+    to { rotate: y 22deg; scale: .92; }
+}
+@keyframes d3-door {
+    from { rotate: y 18deg; translate: 40px 0; opacity: .2; }
+    to { rotate: y 0deg; translate: 0 0; opacity: 1; }
+}
+@keyframes d3-fold {
+    from { rotate: x 75deg; opacity: 0; }
+    to { rotate: x 0deg; opacity: 1; }
+}
