@@ -50,15 +50,12 @@
 // 10. CAPA DE ATMÓSFERA (acabado visual vigente: paleta, tarjetas, franjas)
 @use "layers/atmosphere";
 
-// 12. PROFUNDIDAD 3D y HOVERS (se cargan al final para sumarse a todo lo anterior)
+// 12. HOVERS (se cargan al final para sumarse a todo lo anterior)
 @use "components/hover-fx";
 @use "components/site-header";
 
 // 12b. CARRUSEL de proyectos
 @use "components/carousel";
-
-// 12c. PROFUNDIDAD 3D: inclinación del banner y galerías, hero en capas y escenas ligadas al scroll
-@use "components/depth-3d";
 
 // 12d. SISTEMA EDITORIAL: tipografías, ritmo, cabecera fija, proyectos, marcas, estados (unifica todo lo anterior)
 @use "layers/editorial";

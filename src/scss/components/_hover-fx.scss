@@ -1,18 +1,4 @@
-// HOVERS Y PROFUNDIDAD · se carga al final para sumarse a lo existente.
-// Los valores --rx/--ry/--sx/--sy/--gx/--gy los escribe js/interactions.js en la tarjeta
-// sobre la que está el mouse (inclinación 3D, desplazamiento de sombra y brillo).
-
-/* 1. Tarjetas con inclinación 3D + brillo (ver también el hover de _depth.scss) */
-.film-art { position: relative; }
-// will-change solo mientras la tarjeta se inclina (promover todas a la vez gasta memoria de GPU).
-.is-tilting { will-change: transform; }
-.project-cover::after, .film-art::after {
-    content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; border-radius: inherit;
-    opacity: 0; transition: opacity .35s ease;
-    background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), #ffffff2e, transparent 55%);
-}
-.is-tilting::after { opacity: 1; }
-.is-tilting { transition: transform .12s ease-out, box-shadow .35s ease !important; }
+// HOVERS · se carga al final para sumarse a lo existente.
 
 /* 2. Al pasar por una tarjeta, las demás se atenúan */
 @media (hover: hover) {

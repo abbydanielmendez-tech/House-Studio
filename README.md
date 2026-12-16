@@ -33,7 +33,7 @@ No necesitás instalar Gulp globalmente ni usar Live Sass Compiler. Evitá abrir
 | `src/scss/abstracts/_tokens.scss` | Mapas Sass de la paleta nocturna y clara. |
 | `src/scss/base/` | Variables originales, reinicio, tipografía y movimiento heredado. |
 | `src/scss/layout/` | Contenedor, cabecera, encabezado de sección y pie. |
-| `src/scss/components/` | Un archivo por componente: proyectos, filtros, pestañas verticales (`_vertical-tabs`), contacto, modal, marquee, branding… `_hover-fx` reúne los hovers y la profundidad 3D. |
+| `src/scss/components/` | Un archivo por componente: proyectos, filtros, pestañas verticales (`_vertical-tabs`), contacto, modal, marquee, branding… `_hover-fx` reúne los hovers. |
 | `src/scss/scenes/` | Intro (`_intro`, `_intro-3d`), hero con video (`_hero`) y hero antiguo (`_hero-legacy*`). |
 | `src/scss/layers/` | Capas que sobrescriben a las anteriores: `_responsive`, `_atmosphere` (emite las paletas) y `_editorial` (**acabado visual vigente**). |
 | `src/js/data.js` | Ocho proyectos, tecnologías, historias y piezas de marca. |
@@ -42,12 +42,11 @@ No necesitás instalar Gulp globalmente ni usar Live Sass Compiler. Evitá abrir
 | `src/js/flip-links.js` | Prepara las letras de los enlaces grandes del pie (efecto "flip"). Se carga antes de `script.js`. |
 | `src/js/script.js` | Proyectos, casos de marca, filtros, ventanas, tema y efectos generales. |
 | `src/js/hero.js` | Hero: video de fondo (versión liviana en pantallas chicas, pausa fuera de pantalla), entrada con anime.js, tarjeta de proyectos que cambia sola y integración con el scroll. Expone `window.HSMotion` ({ tween, count }) para animar otras partes. |
-| `src/js/projects-carousel.js` | Carrusel de proyectos en 3D ("coverflow"): arrastre con resorte, puntos, flechas, teclado y avance automático (cada 10 s). |
+| `src/js/projects-carousel.js` | Carrusel de proyectos: arrastre con resorte, puntos, flechas, teclado y avance automático (cada 10 s). |
 | `src/js/perf-meter.js` | Medidor de fps (solo con `?fps` en la URL). |
-| `src/js/interactions.js` | Inclinación 3D con brillo en las portadas de proyectos y la pieza del banner, y efecto imán en botones. |
+| `src/js/interactions.js` | Efecto imán en los botones principales. |
 | `src/scss/layers/_editorial.scss` | Sistema visual: tipografías, paleta aplicada, ritmo de secciones, cabecera fija, proyectos, casos de estudio, marcas y estados. |
 | `src/fonts/` | Lemon Milk (títulos). El build la publica en `dist/assets/fonts/`. |
-| `src/scss/components/_depth-3d.scss` | Profundidad 3D de la pieza del banner (el carrusel tiene la suya en `projects-carousel.js`). |
 | `src/js/intro.js` | Secuencia de carga, casetes arrastrables, lámpara, polvo y evento que inicia el hero. |
 | `src/images/` | Imágenes originales PNG, JPG, JPEG o WebP, con subcarpetas. |
 | `src/videos/` | Videos opcionales, copiados a `dist/assets/videos/`. |
@@ -69,15 +68,13 @@ Todo el acabado vive en `src/scss/layers/_editorial.scss`, la última capa antes
 - **Proyectos:** cada tarjeta muestra su número (`01 / 11`), y debajo del carrusel aparece "Siguiente: …". Con mouse, un cursor circular indica "ARRASTRA" o "VER PROYECTO". El botón "Ver proyecto" abre una ficha con disciplina, herramientas, sitio, captura, proceso en pasos numerados y "Siguiente proyecto", que pasa al próximo sin cerrar la ventana. Todo sale de `data.js` (`projectDetail()` en `script.js`).
 - **Carga de imágenes:** las portadas y galerías aparecen con un fundido al terminar de cargar (clase `.is-loaded`). Sin JavaScript se ven siempre.
 
-## Interacciones 3D
+## Interacciones
 
 - **Hero (video):** el fondo es `src/videos/Mono-animacion.mp4` (2560×1440, ~3 MB, sin pista de audio porque el video va silenciado) y su póster es `src/images/heroal.jpeg` (sale como `assets/heroal.webp`). Si el video no puede reproducirse (ahorro de datos, navegador sin soporte), se queda el póster.
 - **Cambiar el video:** exporta tu video sin audio y optimízalo, por ejemplo: `ffmpeg -i tu-video.mp4 -an -c:v libx264 -preset slow -crf 21 -pix_fmt yuv420p -movflags +faststart src/videos/Mono-animacion.mp4`; el póster sale del primer fotograma: `ffmpeg -i src/videos/Mono-animacion.mp4 -frames:v 1 -q:v 2 src/images/heroal.jpeg`. Si cambias el nombre del archivo, actualiza `data-src` y `poster` del `<video>` en `src/index.html`. Más calidad = `-crf` más bajo (18 pesa mucho más); menos peso = `-crf` más alto (24–26). Ojo: `hero.js` frena el video cerca de su inicio, de su mitad y de su final (constantes `RAMP` y `RATE_MIN`); está pensado para un video "ida y vuelta" y, con otro tipo de clip, puede que prefieras desactivarlo.
 - **anime.js:** `npm install` lo instala y `gulpfile.js` lo antepone al paquete único (`dist/js/app.min.js`). Si no estuviera, `hero.js` usa la Web Animations API y todo se ve igual (la consola de `gulp` avisa).
 - **Pantalla de carga:** arrastrá un casete a la ranura de la videograbadora (o hacé clic / tocá / Enter) para cambiar el canal de la tele; la lámpara activa el modo noche; la lluvia, el polvo y el resplandor se mueven con el mouse. El ángulo de inclinación está en el `pointermove` de `intro.js`.
-- **Tarjetas y botones:** inclinación 3D con brillo (`interactions.js`, constante `MAX`) en las portadas de proyectos y la pieza del banner; tarjetas vecinas atenuadas, aparición con giro al hacer scroll y botones con efecto imán.
-- **Carrusel 3D ("coverflow"):** los proyectos vecinos giran hacia el centro y se alejan en profundidad; el giro sigue al arrastre. Ajustes en la constante `DEPTH` de `projects-carousel.js`: `angle` (grados por tarjeta), `maxAngle`, `push` (cuánto se alejan; si lo bajas mucho, el borde del vecino puede quedar delante de la tarjeta activa) y `pull` (cuánto se acercan al centro). En celular el efecto se reduce solo.
-- **3D solo donde suma (`_depth-3d.scss`):** el carrusel de proyectos y la pieza del banner "Diseño que se siente" (se inclina con el mouse y gira suave al cruzar la pantalla, con `animation-timeline: view()`). El resto del sitio se mueve en 2D: fundidos y desplazamientos cortos.
+- **Tarjetas y botones:** las portadas de proyectos suben un poco al pasar el mouse, las secciones aparecen con un fundido al hacer scroll y los botones tienen efecto imán (`interactions.js`).
 - Los efectos de mouse no se activan con toque. La intro respeta "reducir movimiento" del sistema; el resto sigue la regla `data-motion="on"` del portafolio (ver `script.js`).
 
 
@@ -95,7 +92,7 @@ Cómo medirlo en tu equipo (no se puede garantizar 60 fps sin medir en tu hardwa
 2. Para un diagnóstico fino: DevTools → *Rendimiento* → grabá mientras hacés scroll por hero → vistazo → proyectos.
 3. Si algo va a tirones, decime en qué sección y con qué dispositivo.
 
-- **Carrusel de proyectos (`#proyectos`):** `script.js` dibuja las tarjetas y `projects-carousel.js` las mueve. Constantes al inicio del archivo: `AUTO_DELAY` (10 s), `DRAG_BUFFER` (50 px para cambiar de proyecto), `SPRING` (resorte), `SCALE_ACTIVE`/`SCALE_IDLE` (0.95/0.85) y `DEPTH` (efecto 3D). El ancho de cada tarjeta se calcula en `layout()`.
+- **Carrusel de proyectos (`#proyectos`):** `script.js` dibuja las tarjetas y `projects-carousel.js` las mueve. Constantes al inicio del archivo: `AUTO_DELAY` (10 s), `DRAG_BUFFER` (50 px para cambiar de proyecto), `SPRING` (resorte), `SCALE_ACTIVE`/`SCALE_IDLE` (0.95/0.85). El ancho de cada tarjeta se calcula en `layout()`.
 
 
 - **Vista previa al compartir el enlace (WhatsApp, redes):** las etiquetas `og:*` están en el `<head>` de `src/index.html` y la imagen (1200×630, JPG a propósito) en `src/social/og-image.jpg`; el build la copia a `dist/assets/`. Las redes exigen URL absolutas, así que abre `gulpfile.js` y escribe tu dirección en `SITE_URL` (ej. `'https://tu-dominio.com'`, sin barra final) o compila con la variable de entorno `SITE_URL`. Si queda vacío, el build avisa y no publica `og:url` ni `og:image` (mejor nada que un enlace roto). WhatsApp guarda la vista previa en caché: tras publicar, pruébala con un enlace nuevo o en el depurador de Facebook.

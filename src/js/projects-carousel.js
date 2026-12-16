@@ -2,8 +2,7 @@
    Adaptación a JavaScript puro del "Swipe Carousel" (React + Framer Motion):
      · se arrastra con mouse o dedo (umbral de 50 px) y salta al siguiente/anterior proyecto
      · movimiento con resorte (masa 3, rigidez 400, amortiguación 50: los valores del original)
-     · el proyecto activo se agranda (0.95) y los vecinos se achican (0.85), giran hacia el centro
-       y se alejan en profundidad (efecto "coverflow" 3D, constantes DEPTH)
+     · el proyecto activo se agranda (0.95) y los vecinos se achican (0.85)
      · puntos de navegación, flechas, teclado (← → Inicio Fin) y avance automático cada 10 s
      · degradados en los bordes
    Las tarjetas las genera script.js (renderProjects) dentro de #projects; este módulo se
@@ -70,23 +69,9 @@
         x.snap(targetX(idx));
         paint();
     }
-    /* Profundidad 3D tipo "coverflow": cada tarjeta gira hacia el centro y se aleja según su distancia
-       al centro (d, en tarjetas). Se calcula con la posición del resorte, así el giro acompaña el arrastre.
-       Sin movimiento (calm) las tarjetas quedan planas. */
-    const DEPTH = { angle: 22, maxAngle: 34, push: 260, pull: .3 };   // push alto: el borde girado del vecino nunca queda delante de la tarjeta activa · pull: cuánto se acercan al centro
     function paint() {
         track.style.transform = `translate3d(${x.v.toFixed(2)}px, 0, 0)`;
-        const flat = calm(), step = slideWidth + gap, narrow = width < 700;
-        slides.forEach((slide, i) => {
-            const scale = scales[i].v.toFixed(4);
-            if (flat) { slide.style.transform = `scale(${scale})`; return; }
-            const d = (x.v + i * step + slideWidth / 2 - width / 2) / step;
-            const angle = clamp(d * DEPTH.angle, -DEPTH.maxAngle, DEPTH.maxAngle) * (narrow ? .6 : 1);
-            const near = Math.min(1.6, Math.abs(d));
-            const z = -near * DEPTH.push * (narrow ? .5 : 1);
-            const pull = -Math.sign(d) * near * step * DEPTH.pull * (narrow ? .4 : 1);   // asoman más los vecinos
-            slide.style.transform = `translate3d(${pull.toFixed(1)}px, 0, ${z.toFixed(1)}px) rotateY(${angle.toFixed(2)}deg) scale(${scale})`;
-        });
+        slides.forEach((slide, i) => { slide.style.transform = `scale(${scales[i].v.toFixed(4)})`; });
     }
     function frame(time) {
         raf = 0;
