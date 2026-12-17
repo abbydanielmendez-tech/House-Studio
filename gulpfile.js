@@ -23,7 +23,7 @@ const IMAGE_ROOT = 'src/images';
 const LOSSLESS_ALPHA_MAX = 300 * 1024;
 // Dirección pública del sitio, sin barra final (ej. 'https://house-studio.com'). Alimenta las etiquetas para
 // compartir (og:url, og:image). También puede venir de la variable de entorno SITE_URL. Vacío = no se publican.
-const SITE_URL = process.env.SITE_URL || '';
+const SITE_URL = process.env.SITE_URL || 'https://house-studio.netlify.app';
 const imageCache = new Map();
 let imageReport = [];
 let missingCaptures = [];
