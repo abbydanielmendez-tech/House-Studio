@@ -240,7 +240,7 @@
     const bg = $('.hero-bg'), dim = $('.hero-dim'), ui = $('.hero-ui');
     let out = 0, outTarget = 0, raf = 0, heroHeight = 1;
     function paint() {
-        if (bg && !reduce.matches) bg.style.scale = (1 + out * .08).toFixed(4);
+        if (bg && !reduce.matches) bg.style.scale = (1 + out * .22).toFixed(4);
         if (dim) dim.style.opacity = (out * .92).toFixed(3);
         if (ui) ui.style.opacity = Math.max(0, 1 - out * 1.3).toFixed(3);
     }

@@ -26,12 +26,23 @@ html[data-theme="light"] .film-glow { opacity: .42; }
 
 /* 4. Margen para que la imagen se deslice dentro de su marco sin mostrar el borde. Sin movimiento, se ve completa. */
 @media (prefers-reduced-motion: no-preference) {
-    .film-art img { scale: 1.12; }
-    .projects-carousel .project-cover > img { scale: 1.07; transform-origin: 50% 0; }   // el borde de arriba (menú de cada sitio) no se recorta
+    .film-art img { scale: 1.16; }
+    .projects-carousel .project-cover > img { scale: 1.1; transform-origin: 50% 0; }   // el borde de arriba (menú de cada sitio) no se recorta
 }
 // En escritorio el marco es más alto para que el personaje entre completo.
-@media (min-width: 1001px) { .film-art { height: 460px; } }
-.film-art img { object-position: 50% 34%; }
+@media (min-width: 601px) { .film-art { height: 380px; } }
+@media (min-width: 1001px) { .film-art { height: 480px; } }
+.film-art img { object-position: 44% 25%; }
+// El carril se desplaza en vertical: el carrusel solo recorta a los lados.
+html .projects-carousel { overflow: visible; overflow-x: clip; }
+
+/* Número gigante en contorno detrás de cada título: es la capa más lejana de la sección. */
+.section-head { position: relative; isolation: isolate; }
+.section-ghost {
+    position: absolute; right: -.04em; top: -.34em; z-index: -1; pointer-events: none; user-select: none;
+    font: 300 clamp(190px, 27vw, 430px) / 1 var(--font-display); letter-spacing: -.04em; color: transparent;
+    -webkit-text-stroke: 1px color-mix(in srgb, var(--ink) 20%, transparent);
+}
 
 /* 5. Uniones limpias: el resplandor del banner respira fuera de su sección (solo se recorta a los lados) y la franja
       de servicios monta 1 px sobre el hero, para que el video no asome como una línea al redondear píxeles. */

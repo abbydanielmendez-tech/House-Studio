@@ -9,6 +9,8 @@
      data-parallax-scene="top"   la escena empieza en reposo arriba de la página (el hero)
      data-parallax-y             recorrido vertical en px, en lugar del de su profundidad
                                  (positivo = se queda atrás, lejos · negativo = se adelanta, cerca)
+     data-parallax-small         recorrido vertical en pantallas de hasta 900 px, donde las columnas se apilan
+                                 (evita que una capa se monte sobre la de al lado; 0 = quieta)
      data-parallax-cursor        px que se mueve de un borde al otro de la pantalla siguiendo el cursor (0 = no reacciona)
      data-parallax-tilt          grados de inclinación con el cursor (necesita `perspective` en el contenedor)
 
@@ -22,25 +24,26 @@
     'use strict';
     /* Profundidades, de lejos a cerca. y = recorrido con el scroll · cursor = respuesta al mouse (px) */
     const DEPTHS = {
-        back:  { y: 160, cursor: 18 },   // 1. fondos: casi quietos
-        deep:  { y: 100, cursor: 32 },   // 2. luz y decoración
-        mid:   { y: 50,  cursor: 36 },   // 3. imágenes y composiciones
-        near:  { y: -56, cursor: 44 },   // 4. primer plano
-        front: { y: -130, cursor: 64 },   // 5. capa interactiva: la más cercana
+        back:  { y: 380, cursor: 44 },   // 1. fondos: casi quietos
+        deep:  { y: 220, cursor: 70 },   // 2. luz y decoración
+        mid:   { y: 110, cursor: 80 },   // 3. imágenes y composiciones
+        near:  { y: -130, cursor: 90 },   // 4. primer plano
+        front: { y: -300, cursor: 110 },   // 5. capa interactiva: la más cercana
     };
     const FOLLOW_SCROLL = 8, FOLLOW_CURSOR = 4.5;   // rapidez del seguimiento (más alto = más pegado)
-    const PHONE = .5, TABLET = .7;                  // cuánta profundidad se conserva en cada pantalla
+    const PHONE = .7, TABLET = .85;                  // cuánta profundidad se conserva en cada pantalla
 
     const reduce = matchMedia('(prefers-reduced-motion: reduce)');
     const phone = matchMedia('(max-width: 700px)');
     const tablet = matchMedia('(max-width: 1100px)');
+    const stacked = matchMedia('(max-width: 900px)');
     const mouse = matchMedia('(hover: hover) and (pointer: fine)');
     const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
     const number = (value, fallback) => (value === undefined || value === '' || Number.isNaN(Number(value)) ? fallback : Number(value));
 
     let scenes = [], live = null;   // live: AbortController de los listeners mientras el sistema está encendido
     let observer = null, resizer = null, raf = 0, measureRaf = 0, previous = 0;
-    let viewport = 1, amount = 1, cursorOn = false;
+    let viewport = 1, amount = 1, small = false, cursorOn = false;
     let mx = 0, my = 0, tx = 0, ty = 0;   // cursor suavizado y destino, de -0.5 a 0.5
 
     // Posición en la página sin transformaciones: las animaciones de entrada no alteran la medida.
@@ -53,6 +56,7 @@
         measureRaf = 0;
         viewport = innerHeight || 1;
         amount = phone.matches ? PHONE : tablet.matches ? TABLET : 1;
+        small = stacked.matches;
         cursorOn = mouse.matches && !phone.matches;
         if (!cursorOn) tx = ty = 0;
         scenes.forEach(scene => { scene.top = pageTop(scene.el); scene.height = scene.el.offsetHeight || 1; });
@@ -68,7 +72,7 @@
     function paint(scene) {
         for (const layer of scene.layers) {
             const x = cursorOn || mx ? -mx * layer.cursor * amount : 0;
-            const y = scene.p * layer.y * amount - my * layer.cursor * .7 * amount;
+            const y = scene.p * (small ? layer.small : layer.y) * amount - my * layer.cursor * .7 * amount;
             const key = `${x.toFixed(1)}px ${y.toFixed(1)}px`;
             if (key === layer.key) continue;
             layer.key = key; layer.el.style.translate = key;
@@ -106,7 +110,8 @@
                 .filter(layer => layer.closest('[data-parallax-scene]') === el)
                 .map(layer => {
                     const depth = DEPTHS[layer.dataset.parallax] || DEPTHS.mid;
-                    return { el: layer, key: '', y: number(layer.dataset.parallaxY, depth.y), cursor: number(layer.dataset.parallaxCursor, depth.cursor), tilt: number(layer.dataset.parallaxTilt, 0) };
+                    const y = number(layer.dataset.parallaxY, depth.y);
+                    return { el: layer, key: '', y, small: number(layer.dataset.parallaxSmall, y), cursor: number(layer.dataset.parallaxCursor, depth.cursor), tilt: number(layer.dataset.parallaxTilt, 0) };
                 }),
         })).filter(scene => scene.layers.length);
     }

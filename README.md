@@ -74,7 +74,7 @@ Un solo motor (`src/js/parallax.js`, sin librerías) mueve las capas con el scro
 
 - `data-parallax-scene` marca una escena (el hero usa `data-parallax-scene="top"`, que empieza en reposo).
 - `data-parallax="back | deep | mid | near | front"` marca una capa y su profundidad. Los valores de cada una están en `DEPTHS`, al inicio de `parallax.js`: `y` es el recorrido con el scroll y `cursor` la respuesta al mouse, en px.
-- Para ajustar una capa suelta: `data-parallax-y`, `data-parallax-cursor` (0 = no reacciona al mouse) y `data-parallax-tilt` (grados).
+- Para ajustar una capa suelta: `data-parallax-y`, `data-parallax-small` (recorrido hasta 900 px, donde las columnas se apilan), `data-parallax-cursor` (0 = no reacciona al mouse) y `data-parallax-tilt` (grados).
 
 | Escena | Capas, de lejos a cerca |
 | --- | --- |
@@ -82,9 +82,9 @@ Un solo motor (`src/js/parallax.js`, sin librerías) mueve las capas con el scro
 | Proyectos | halo del color del proyecto; cada captura se desliza dentro de su marco (`PEEK` en `projects-carousel.js`) |
 | Banner | resplandor (`.film-glow`), marco, imagen interior, título |
 | Marcas | fondo desenfocado y pieza |
-| Títulos de sección | título y texto de apoyo |
+| Títulos de sección | número gigante en contorno (`.section-ghost`), título y texto de apoyo |
 
-- **Pantallas:** tablet conserva el 70 % de la profundidad y celular el 50 % (`TABLET` y `PHONE`). Sin mouse no hay respuesta al cursor.
+- **Pantallas:** tablet conserva el 85 % de la profundidad y celular el 70 % (`TABLET` y `PHONE`). Sin mouse no hay respuesta al cursor.
 - **Movimiento reducido:** si el sistema lo pide, el parallax no arranca, aunque `data-motion="on"` mantenga las demás animaciones.
 - **Para no romper animaciones:** el motor escribe `translate` y `rotate`. No pongas una capa en un elemento que ya use `translate` (`.scroll-reveal`, botones con imán); usá un hijo.
 - **Contenido nuevo:** si agregas escenas con JavaScript, llama a `HSParallax.refresh()`. `HSParallax.destroy()` lo apaga y limpia todo.

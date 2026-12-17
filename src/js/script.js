@@ -225,7 +225,7 @@
             return `<div class="vslide vslide-cakes ${state}" aria-hidden="${hidden}"><span class="vslide-chip">${esc(piece.group)}</span><div class="vcakes">${cakes}</div></div>`;
         }
         const src = safeUrl(piece.image);
-        return `<div class="vslide ${state}" aria-hidden="${hidden}"><img class="vslide-glow" data-parallax="back" data-parallax-y="48" data-parallax-cursor="22" src="${src}" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="vslide-img" data-parallax="mid" data-parallax-y="-22" data-parallax-cursor="26" src="${src}" alt="${esc(piece.title)}" loading="lazy" decoding="async"><span class="vslide-chip">${esc(piece.group)}</span></div>`;
+        return `<div class="vslide ${state}" aria-hidden="${hidden}"><img class="vslide-glow" data-parallax="back" data-parallax-y="50" data-parallax-cursor="36" src="${src}" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="vslide-img" data-parallax="mid" data-parallax-y="-26" data-parallax-cursor="36" src="${src}" alt="${esc(piece.title)}" loading="lazy" decoding="async"><span class="vslide-chip">${esc(piece.group)}</span></div>`;
     }
     function renderBrands() {
         brandCases.innerHTML = brands
@@ -254,7 +254,7 @@
                             <p class="vtabs-intro">${esc(brand.intro)}</p>
                         </header>
                         <div class="vtabs-list" role="tablist" aria-orientation="vertical" aria-label="Piezas de ${esc(brand.name)}">${tabs}</div>
-                        <div class="vtabs-media">
+                        <div class="vtabs-media" data-parallax="near" data-parallax-y="-80" data-parallax-small="0" data-parallax-cursor="0">
                             <div class="vgallery" id="${id}-panel" role="tabpanel" aria-labelledby="${id}-tab-0">
                                 <div class="vframe">
                                     ${slides}
@@ -298,7 +298,7 @@
         if (!section) return;
         section.innerHTML = b.src
             ? `<video controls playsinline preload="metadata" poster="${safeUrl(b.poster)}" aria-label="${esc(b.title)}"><source src="${safeUrl(b.src)}" type="video/mp4">Tu navegador no admite video.</video><div class="video-caption"><h2>${esc(b.title)}</h2><p>${esc(b.caption)}</p></div>`
-            : `<div class="film-layout" data-parallax-scene><div data-parallax="near" data-parallax-y="-60" data-parallax-cursor="0"><p class="eyebrow">${esc(b.eyebrow)}</p><h2>${esc(b.title)}</h2><p>${esc(b.caption)}</p></div><div class="film-stage"><img class="film-glow" data-parallax="back" data-parallax-y="130" data-parallax-cursor="24" src="${safeUrl(b.poster)}" alt="" aria-hidden="true" loading="lazy" decoding="async"><div class="film-art" data-parallax="mid" data-parallax-y="70" data-parallax-cursor="46" data-parallax-tilt="6"><img data-parallax="back" data-parallax-y="20" data-parallax-cursor="-12" src="${safeUrl(b.poster)}" alt="Pieza gráfica de House Studio" loading="lazy"></div></div></div>`;
+            : `<div class="film-layout" data-parallax-scene><div data-parallax="near" data-parallax-y="-150" data-parallax-small="0" data-parallax-cursor="0"><p class="eyebrow">${esc(b.eyebrow)}</p><h2>${esc(b.title)}</h2><p>${esc(b.caption)}</p></div><div class="film-stage"><img class="film-glow" data-parallax="back" data-parallax-y="240" data-parallax-small="90" data-parallax-cursor="60" src="${safeUrl(b.poster)}" alt="" aria-hidden="true" loading="lazy" decoding="async"><div class="film-art" data-parallax="mid" data-parallax-y="150" data-parallax-small="30" data-parallax-cursor="90" data-parallax-tilt="9"><img data-parallax="back" data-parallax-y="32" data-parallax-cursor="-24" src="${safeUrl(b.poster)}" alt="Pieza gráfica de House Studio" loading="lazy"></div></div></div>`;
     });
 
     // 6. Movimiento siempre activo, como configuración de este portafolio.
