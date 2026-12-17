@@ -112,13 +112,13 @@ main { background: var(--cream); }
 // la página es neutra, pero cada caso se siente distinto. js/projects-carousel.js escribe --project-color.
 .projects-carousel {
     --project-color: transparent;
-    &::before {
-        content: ""; position: absolute; inset: -10% 10% 30%; z-index: 0; pointer-events: none; opacity: .16;
+    .carousel-halo {   // se desplaza con data-parallax (js/parallax.js)
+        position: absolute; inset: -10% 10% 30%; z-index: 0; pointer-events: none; opacity: .16;
         background: radial-gradient(ellipse at 50% 40%, var(--project-color), transparent 65%);
         transition: background .9s ease;
     }
 }
-html[data-theme="light"] .projects-carousel::before { opacity: .28; }
+html[data-theme="light"] .carousel-halo { opacity: .28; }
 .projects-carousel .project {
     .project-cover { border: 0; border-radius: var(--radius); box-shadow: var(--shadow); background: var(--surface); }
     .project-info { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 32px; padding: 28px 4px 0; }

@@ -7,8 +7,8 @@
        ascendente) → botón y descripción → tarjeta
      · tarjeta de proyectos: cambia sola cada 6 s (imagen, nombre, contador y barra de progreso);
        la barra se pausa con el mouse encima, con la pestaña oculta y con el hero fuera de pantalla
-     · integración con el scroll: el video se desplaza más lento, crece un poco y se oscurece hasta
-       el negro de la sección siguiente; la interfaz sube y se desvanece
+     · integración con el scroll: el video crece un poco y se oscurece hasta el negro de la sección
+       siguiente, y la interfaz se desvanece. El desplazamiento por capas lo hace parallax.js
    Movimiento: usa anime.js (npm i animejs → gulpfile lo agrega al paquete) y, si no estuviera, cae a
    la Web Animations API del navegador: el hero se ve y funciona igual. Expone window.HSMotion
    ({ tween, count }) para animar otras partes del sitio con la misma capa.
@@ -235,29 +235,23 @@
     }
 
     /* ---------- 6. Integración con el scroll ---------- */
-    // out (0…1) = cuánto se alejó el hero. El video se mueve más lento y crece un poco (profundidad),
-    // se oscurece hasta el negro (.hero-dim) y la interfaz sube y se desvanece.
+    // out (0…1) = cuánto se alejó el hero. El video crece un poco (profundidad), se oscurece hasta el negro
+    // (.hero-dim) y la interfaz se desvanece. Las capas se desplazan con data-parallax (js/parallax.js).
     const bg = $('.hero-bg'), dim = $('.hero-dim'), ui = $('.hero-ui');
-    let tx = 0, ty = 0, hx = 0, hy = 0, out = 0, outTarget = 0, raf = 0, heroHeight = 1;
+    let out = 0, outTarget = 0, raf = 0, heroHeight = 1;
     function paint() {
-        if (bg) bg.style.transform = `translate3d(${(hx * -10).toFixed(1)}px, ${(hy * -6 + out * 90).toFixed(1)}px, 0) scale(${(1 + out * .08).toFixed(4)})`;
+        if (bg && !reduce.matches) bg.style.scale = (1 + out * .08).toFixed(4);
         if (dim) dim.style.opacity = (out * .92).toFixed(3);
-if (ui) { ui.style.translate = `0 ${(out * -40).toFixed(1)}px`; ui.style.opacity = Math.max(0, 1 - out * 1.3).toFixed(3); }
+        if (ui) ui.style.opacity = Math.max(0, 1 - out * 1.3).toFixed(3);
     }
     function follow() {
         raf = 0;
-        hx += (tx - hx) * .08; hy += (ty - hy) * .08; out += (outTarget - out) * .12;
+        out += (outTarget - out) * .12;
         paint();
-        if (visible && (Math.abs(tx - hx) > .0004 || Math.abs(ty - hy) > .0004 || Math.abs(outTarget - out) > .0008)) raf = requestAnimationFrame(follow);
+        if (visible && Math.abs(outTarget - out) > .0008) raf = requestAnimationFrame(follow);
     }
     const kick = () => { if (!raf && visible) raf = requestAnimationFrame(follow); };
     const measure = () => { heroHeight = hero.offsetHeight || 1; outTarget = clamp(scrollY / (heroHeight * .9)); };
-    hero.addEventListener('pointermove', event => {   // parallax suave del video con el mouse
-        if (event.pointerType !== 'mouse' || calm()) return;
-        const bounds = hero.getBoundingClientRect();
-        tx = (event.clientX - bounds.left) / bounds.width - .5; ty = (event.clientY - bounds.top) / bounds.height - .5; kick();
-    });
-    hero.addEventListener('pointerleave', () => { tx = 0; ty = 0; kick(); });
     addEventListener('scroll', () => { outTarget = clamp(scrollY / (heroHeight * .9)); kick(); }, { passive: true });
     addEventListener('resize', measure, { passive: true });
     if ('IntersectionObserver' in window) new IntersectionObserver(entries => { visible = entries[0].isIntersecting; if (visible) kick(); sync(); }).observe(hero);

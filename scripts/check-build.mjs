@@ -96,6 +96,15 @@ for(const el of offer.querySelectorAll('img[src],link[href]')) await fs.access(p
 for(const link of offer.querySelectorAll('a[href*="wa.me"]')) assert(new URL(link.href).searchParams.get('text'),'WhatsApp sin mensaje');
 for(const link of offer.querySelectorAll('a[href^="#"]')) assert(offer.querySelector(link.getAttribute('href')),'Ancla rota en la oferta');
 for(const link of offer.querySelectorAll('a[href^="../#"]')) assert(d.querySelector(link.getAttribute('href').slice(3)),'Ancla rota hacia el portafolio');
+// Parallax: escenas con capas de profundidad conocida; ninguna capa usa un elemento que ya anima `translate`.
+const scenes=[...d.querySelectorAll('[data-parallax-scene]')],depths=Object.keys(w.HSParallax.depths);
+assert.equal(scenes.length,5+w.STUDIO.brands.length,'Cambió la cantidad de escenas de parallax');
+for(const scene of scenes) assert(scene.querySelector('[data-parallax]'),'Escena de parallax sin capas');
+for(const layer of d.querySelectorAll('[data-parallax]')) {
+ assert(depths.includes(layer.dataset.parallax),`Profundidad desconocida: ${layer.dataset.parallax}`);
+ assert(layer.closest('[data-parallax-scene]'),'Capa de parallax fuera de una escena');
+ assert(!layer.matches('.scroll-reveal,.projects-carousel,.section-head,.film-layout,.hero-cta,.hero-cta-arrow'),'Capa sobre un elemento que ya usa translate');
+}
 const report=JSON.parse(await fs.readFile('reports/build.json','utf8'));
 for (const image of report.images) {
  const [before,after]=await Promise.all([sharp(image.source).metadata(),sharp(image.output).metadata()]);

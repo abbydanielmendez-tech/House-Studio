@@ -36,7 +36,7 @@
         snap(value) { this.v = this.t = value; this.vel = 0; }
     }
 
-    let slides = [], scales = [], dots = [], idx = 0, width = 1, slideWidth = 1, gap = 24;
+    let slides = [], covers = [], scales = [], dots = [], idx = 0, width = 1, slideWidth = 1, gap = 24;
     const x = new Spring(0);
     let raf = 0, previous = 0, dragging = false, suppressClick = false, hovering = false, focusing = false;
     let visible = true, autoTimer = 0;
@@ -69,9 +69,20 @@
         x.snap(targetX(idx));
         paint();
     }
+    const PEEK = 2.2;   // % del ancho de la captura
     function paint() {
         track.style.transform = `translate3d(${x.v.toFixed(2)}px, 0, 0)`;
-        slides.forEach((slide, i) => { slide.style.transform = `scale(${scales[i].v.toFixed(4)})`; });
+        const step = slideWidth + gap;
+        slides.forEach((slide, i) => {
+            slide.style.transform = `scale(${scales[i].v.toFixed(4)})`;
+            // Parallax dentro del marco: la captura se mueve más lento que su tarjeta, como vista por una ventana.
+            // El margen lo da `scale` en components/_parallax.scss; PEEK no debe pasar de la mitad de ese margen.
+            const img = covers[i];
+            if (!img) return;
+            const d = clamp((x.v + i * step + slideWidth / 2 - width / 2) / step, -1, 1);
+            const shift = reduce.matches ? '' : `${(-d * PEEK).toFixed(2)}% 0`;
+            if (img.style.translate !== shift) img.style.translate = shift;
+        });
     }
     function frame(time) {
         raf = 0;
@@ -119,6 +130,7 @@
     // Se reconstruye cuando script.js vuelve a dibujar las tarjetas (filtros).
     function rebuild() {
         slides = [...track.querySelectorAll(':scope > .project')];
+        covers = slides.map(slide => slide.querySelector('.project-cover > img'));
         scales = slides.map(() => new Spring(SCALE_IDLE));
         slides.forEach((slide, i) => {
             slide.setAttribute('role', 'group'); slide.setAttribute('aria-roledescription', 'diapositiva');

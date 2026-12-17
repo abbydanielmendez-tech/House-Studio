@@ -68,6 +68,27 @@ Todo el acabado vive en `src/scss/layers/_editorial.scss`, la última capa antes
 - **Proyectos:** cada tarjeta muestra su número (`01 / 11`), y debajo del carrusel aparece "Siguiente: …". Con mouse, un cursor circular indica "ARRASTRA" o "VER PROYECTO". El botón "Ver proyecto" abre una ficha con disciplina, herramientas, sitio, captura, proceso en pasos numerados y "Siguiente proyecto", que pasa al próximo sin cerrar la ventana. Todo sale de `data.js` (`projectDetail()` en `script.js`).
 - **Carga de imágenes:** las portadas y galerías aparecen con un fundido al terminar de cargar (clase `.is-loaded`). Sin JavaScript se ven siempre.
 
+## Parallax por capas
+
+Un solo motor (`src/js/parallax.js`, sin librerías) mueve las capas con el scroll y el cursor. Se configura desde el HTML:
+
+- `data-parallax-scene` marca una escena (el hero usa `data-parallax-scene="top"`, que empieza en reposo).
+- `data-parallax="back | deep | mid | near | front"` marca una capa y su profundidad. Los valores de cada una están en `DEPTHS`, al inicio de `parallax.js`: `y` es el recorrido con el scroll y `cursor` la respuesta al mouse, en px.
+- Para ajustar una capa suelta: `data-parallax-y`, `data-parallax-cursor` (0 = no reacciona al mouse) y `data-parallax-tilt` (grados).
+
+| Escena | Capas, de lejos a cerca |
+| --- | --- |
+| Hero | video, bruma de luz (`.hero-haze`), cifras, botones, tarjeta |
+| Proyectos | halo del color del proyecto; cada captura se desliza dentro de su marco (`PEEK` en `projects-carousel.js`) |
+| Banner | resplandor (`.film-glow`), marco, imagen interior, título |
+| Marcas | fondo desenfocado y pieza |
+| Títulos de sección | título y texto de apoyo |
+
+- **Pantallas:** tablet conserva el 60 % de la profundidad y celular el 35 % (`TABLET` y `PHONE`). Sin mouse no hay respuesta al cursor.
+- **Movimiento reducido:** si el sistema lo pide, el parallax no arranca, aunque `data-motion="on"` mantenga las demás animaciones.
+- **Para no romper animaciones:** el motor escribe `translate` y `rotate`. No pongas una capa en un elemento que ya use `translate` (`.scroll-reveal`, botones con imán); usá un hijo.
+- **Contenido nuevo:** si agregas escenas con JavaScript, llama a `HSParallax.refresh()`. `HSParallax.destroy()` lo apaga y limpia todo.
+
 ## Interacciones
 
 - **Hero (video):** el fondo es `src/videos/Mono-animacion.mp4` (2560×1440, ~3 MB, sin pista de audio porque el video va silenciado) y su póster es `src/images/heroal.jpeg` (sale como `assets/heroal.webp`). Si el video no puede reproducirse (ahorro de datos, navegador sin soporte), se queda el póster.
