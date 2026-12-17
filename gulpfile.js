@@ -63,6 +63,9 @@ export async function styles() {
         css += '\n/*# sourceMappingURL=app.min.css.map */';
     }
     await write('dist/css/app.min.css',css);
+    // Página de oferta /arreglo-web/: hoja aparte para que abra rápido desde WhatsApp.
+    const offer=sass.compile('src/scss/arreglo-web.scss',{style:production?'compressed':'expanded',charset:false});
+    await write('dist/css/arreglo-web.min.css',offer.css);
 }
 
 // 4. Imágenes. Los PNG con transparencia se convierten SIN pérdida, preservando alfa.
@@ -168,21 +171,25 @@ export async function scripts() {
     if (missingCaptures.length) console.warn(`Capturas pendientes (${missingCaptures.length}): se muestran portadas editoriales. Consultá reports/build.json.`);
 }
 
+// 7a. Una página: completa la versión de sus recursos y las etiquetas para compartir.
+async function renderPage(input,destination,hash) {
+    let page=(await fs.readFile(input,'utf8')).replaceAll('__ASSET_VERSION__',hash);
+    // Etiquetas para compartir: necesitan URL absolutas. Sin SITE_URL se quita el bloque (mejor nada que un enlace roto).
+    const site=SITE_URL.trim().replace(/\/+$/,'');
+    if (site) page=page.replaceAll('__SITE_URL__',site).replace(/[ \t]*<!--\/?social-url-->\r?\n/g,'');
+    else page=page.replace(/[ \t]*<!--social-url-->[\s\S]*?<!--\/social-url-->\r?\n/,'');
+    await write(destination,page);
+}
+
 // 7. HTML: versión derivada del contenido para que el navegador actualice CSS y JS.
 export async function html() {
     const css=await fs.readFile('dist/css/app.min.css');
     const js=await fs.readFile('dist/js/app.min.js');
     const hash=createHash('sha256').update(css).update(js).digest('hex').slice(0,12);
-    const source=await fs.readFile('src/index.html','utf8');
-    let page=source.replaceAll('__ASSET_VERSION__',hash);
-    // Etiquetas para compartir: necesitan URL absolutas. Sin SITE_URL se quita el bloque (mejor nada que un enlace roto).
-    const site=SITE_URL.trim().replace(/\/+$/,'');
-    if (site) page=page.replaceAll('__SITE_URL__',site).replace(/[ \t]*<!--\/?social-url-->\r?\n/g,'');
-    else {
-        page=page.replace(/[ \t]*<!--social-url-->[\s\S]*?<!--\/social-url-->\r?\n/,'');
-        console.warn('SITE_URL vacío: la vista previa al compartir saldrá sin imagen. Define SITE_URL en gulpfile.js y recompila.');
-    }
-    await write('dist/index.html',page);
+    const offerHash=createHash('sha256').update(await fs.readFile('dist/css/arreglo-web.min.css')).digest('hex').slice(0,12);
+    await renderPage('src/index.html','dist/index.html',hash);
+    await renderPage('src/arreglo-web.html','dist/arreglo-web/index.html',offerHash);
+    if (!SITE_URL.trim()) console.warn('SITE_URL vacío: la vista previa al compartir saldrá sin imagen. Define SITE_URL en gulpfile.js y recompila.');
     // Caché del navegador (Netlify lee dist/_headers). CSS y JS llevan ?v=<hash>: cambian de URL
     // cuando cambia su contenido, así que pueden cachearse un año. Las imágenes conservan su nombre:
     // un día fresco y hasta una semana mientras se revalida en segundo plano.

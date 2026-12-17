@@ -1,0 +1,189 @@
+<!doctype html>
+<!--
+HOUSE-STUDIO · ARREGLO-WEB.HTML → dist/arreglo-web/index.html
+Página de oferta para enviar por WhatsApp. No carga la intro, el video ni app.min.js: abre directo.
+MAPA: cabecera → propuesta y ejemplo → qué arreglo → precios → cómo trabajo → proyectos → preguntas → cierre.
+Estilos: src/scss/arreglo-web.scss. Los números 1–5 del celular de ejemplo corresponden a la lista #arreglos.
+-->
+<html lang="es" data-theme="dark">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <meta name="theme-color" content="#0b0b0c" />
+        <meta name="description" content="Arreglo tu página web en 72 horas: WhatsApp, precios, Google y versión para celular. ₡60.000 + IVA. House-Studio, Costa Rica." />
+        <title>Arreglo tu página web en 72 horas — House-Studio</title>
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="House-Studio" />
+        <meta property="og:locale" content="es_CR" />
+        <meta property="og:title" content="Arreglo tu página web en 72 horas" />
+        <meta property="og:description" content="Hasta 5 correcciones para que tus clientes te encuentren y te escriban. ₡60.000 + IVA." />
+        <meta name="twitter:card" content="summary_large_image" />
+        <!--social-url-->
+        <meta property="og:url" content="__SITE_URL__/arreglo-web/" />
+        <meta property="og:image" content="__SITE_URL__/assets/og-image.jpg" />
+        <!--/social-url-->
+        <link rel="stylesheet" href="../css/arreglo-web.min.css?v=__ASSET_VERSION__" />
+        <link rel="icon" href="../assets/avatar.webp" />
+        <link rel="preload" as="font" href="../assets/fonts/lemon-milk-400.otf" type="font/otf" crossorigin />
+        <script>
+            // Mismo tema que el portafolio, si la persona ya eligió uno.
+            try { if (localStorage.getItem('house-studio-atmosphere-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}
+        </script>
+    </head>
+    <body>
+        <a class="skip" href="#contenido">Saltar al contenido</a>
+        <header class="top wrap">
+            <a class="wordmark" href="../" aria-label="House-Studio, ir al portafolio">House<span>Studio®</span></a>
+            <nav aria-label="Navegación de la página">
+                <a class="top-link" href="#precios">Precios</a>
+                <a class="top-link" href="#preguntas">Preguntas</a>
+                <a class="top-wa" href="https://wa.me/50662395171?text=Hola%2C%20vi%20la%20p%C3%A1gina%20de%20arreglo%20web%20y%20quiero%20hacer%20una%20consulta." target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            </nav>
+        </header>
+
+        <main id="contenido">
+            <section class="hero wrap">
+                <div class="hero-copy">
+                    <h1>Arreglo tu página web en <em>72 horas.</em></h1>
+                    <p class="lead">Para negocios que ya tienen buenas reseñas, pero cuya página hace difícil ver precios o escribir. Corrijo hasta cinco cosas concretas, sin rehacerla.</p>
+                    <p class="hero-price"><strong>₡60.000</strong> + IVA</p>
+                    <a class="btn btn-main" href="https://wa.me/50662395171?text=Hola%2C%20quiero%20que%20revis%C3%A9s%20mi%20p%C3%A1gina%20web.%20Este%20es%20el%20enlace%3A%20" target="_blank" rel="noopener noreferrer">Mandame el enlace de tu página</a>
+                    <p class="hint">Te respondo qué corregiría antes de que pagués nada.</p>
+                </div>
+
+                <figure class="demo">
+                    <div class="phones" role="img" aria-label="Ejemplo ilustrativo de un negocio de tours. Antes: texto pequeño, sin precios y con un correo como único contacto. Después: tour con precio claro y botón de WhatsApp.">
+                        <div class="phone phone-before" aria-hidden="true">
+                            <b class="tag">Antes</b>
+                            <div class="screen">
+                                <div class="old-bar">Inicio | Nosotros | Servicios | Galería | Contáctenos</div>
+                                <div class="old-title">BIENVENIDOS A NUESTRO SITIO WEB</div>
+                                <div class="old-photo"></div>
+                                <p>Somos una empresa dedicada al turismo con amplia experiencia, comprometida con la calidad y el buen servicio a nuestros clientes nacionales y extranjeros.</p>
+                                <p>Consulte nuestras tarifas por correo electrónico.</p>
+                                <p class="old-link">info@ejemplo.com</p>
+                            </div>
+                        </div>
+                        <div class="phone phone-after" aria-hidden="true">
+                            <b class="tag">Después</b>
+                            <div class="screen">
+                                <div class="new-search"><i class="n">3</i><span>Tour en kayak por el manglar</span><small>Salidas diarias. Reservá por WhatsApp.</small></div>
+                                <div class="new-photo"></div>
+                                <div class="new-title"><i class="n">4</i>Kayak por<br />el manglar</div>
+                                <div class="new-price"><i class="n">2</i><strong>₡25.000</strong> por persona</div>
+                                <div class="new-links"><i class="n">5</i>Google · Instagram</div>
+                                <div class="new-wa"><i class="n">1</i>Reservar por WhatsApp</div>
+                            </div>
+                        </div>
+                    </div>
+                    <figcaption>Ejemplo ilustrativo, no es un cliente real. Los números corresponden a la lista de abajo.</figcaption>
+                </figure>
+            </section>
+
+            <section class="fixes wrap" id="arreglos" aria-labelledby="t-arreglos">
+                <h2 id="t-arreglos">Cinco arreglos que tu cliente nota</h2>
+                <ol>
+                    <li><h3>WhatsApp con el mensaje listo</h3><p>Un botón visible que abre el chat con la consulta ya escrita.</p></li>
+                    <li><h3>Precios a la vista</h3><p>Cuánto cuesta y qué incluye, sin tener que preguntar.</p></li>
+                    <li><h3>Título y descripción para Google</h3><p>El texto que tu página le propone al buscador, claro y con lo que vendés.</p></li>
+                    <li><h3>Versión para celular</h3><p>Letra legible, botones fáciles de tocar y nada cortado.</p></li>
+                    <li><h3>Enlaces de tu perfil</h3><p>Google e Instagram llevan a la página correcta.</p></li>
+                </ol>
+                <p class="note">¿Tu página necesita otra cosa? Cambiamos alguno de estos puntos por otro de tamaño parecido antes de empezar.</p>
+            </section>
+
+            <section class="prices" id="precios" aria-labelledby="t-precios">
+                <div class="wrap">
+                    <h2 id="t-precios">Precios</h2>
+                    <div class="plans">
+                        <article class="plan plan-main">
+                            <h3>Arreglo exprés</h3>
+                            <p class="amount">₡60.000 <small>+ IVA</small></p>
+                            <p>Para la página que ya tenés.</p>
+                            <ul>
+                                <li>Hasta 5 correcciones</li>
+                                <li>Listo en 72 horas desde que recibo todo lo necesario</li>
+                                <li>Trabajo con respaldo de tu página</li>
+                                <li>Te envío el antes y el después</li>
+                                <li>Una ronda de cambios</li>
+                            </ul>
+                            <a class="btn btn-main" href="https://wa.me/50662395171?text=Hola%2C%20me%20interesa%20el%20Arreglo%20expr%C3%A9s.%20Mi%20p%C3%A1gina%20es%3A%20" target="_blank" rel="noopener noreferrer">Pedir el arreglo</a>
+                        </article>
+                        <article class="plan">
+                            <h3>Página de reservas</h3>
+                            <p class="amount">₡145.000 <small>+ IVA</small></p>
+                            <p>Una página nueva para tours o cabinas, en español e inglés.</p>
+                            <ul>
+                                <li>Hasta 6 tours o habitaciones</li>
+                                <li>Reserva por WhatsApp, mapa y reseñas enlazadas</li>
+                                <li>Medición de clics</li>
+                                <li>Entrega en 7 días</li>
+                            </ul>
+                            <a class="btn" href="https://wa.me/50662395171?text=Hola%2C%20me%20interesa%20la%20P%C3%A1gina%20de%20reservas%20para%20mi%20negocio." target="_blank" rel="noopener noreferrer">Pedir la página</a>
+                        </article>
+                        <article class="plan">
+                            <h3>Sitio de reservas</h3>
+                            <p class="amount">₡245.000 <small>+ IVA</small></p>
+                            <p>Todo lo de la página, con espacio para explicar cada tour.</p>
+                            <ul>
+                                <li>Una página por tour, hasta 6</li>
+                                <li>Español e inglés</li>
+                                <li>Entrega en 14 días</li>
+                            </ul>
+                            <a class="btn" href="https://wa.me/50662395171?text=Hola%2C%20me%20interesa%20el%20Sitio%20de%20reservas%20para%20mi%20negocio." target="_blank" rel="noopener noreferrer">Pedir el sitio</a>
+                        </article>
+                    </div>
+                    <div class="price-notes">
+                        <p><strong>Si empezás con el arreglo</strong> y en 30 días pedís la Página de reservas, te descuento ₡30.000.</p>
+                        <p><strong>Mantenimiento opcional:</strong> ₡15.000 + IVA al mes, con hasta 2 cambios pequeños, revisión y respaldo.</p>
+                        <p><strong>No incluido:</strong> dominio, hosting y plataformas. Los pagás vos y quedan a tu nombre.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="steps wrap" aria-labelledby="t-pasos">
+                <h2 id="t-pasos">Cómo trabajo</h2>
+                <ol>
+                    <li><h3>Me mandás el enlace</h3><p>Reviso tu página en el celular y te digo qué corregiría.</p></li>
+                    <li><h3>Acordamos la lista</h3><p>Aprobás los arreglos y pagás el 50% por SINPE o transferencia.</p></li>
+                    <li><h3>Corrijo y te muestro</h3><p>Ves el antes y el después, y pedís una ronda de cambios.</p></li>
+                    <li><h3>Publicamos</h3><p>Pagás el saldo y los arreglos quedan en línea.</p></li>
+                </ol>
+            </section>
+
+            <section class="work wrap" aria-labelledby="t-proyectos">
+                <h2 id="t-proyectos">Así diseño</h2>
+                <p class="work-intro">Son proyectos de concepto: los diseñé y programé para mi portafolio, no por encargo.</p>
+                <div class="work-grid">
+                    <a href="https://brasaelartedelfuego.netlify.app/" target="_blank" rel="noopener noreferrer"><img src="../assets/BRASA.webp" alt="Página de inicio de Brasa Restaurante" loading="lazy" decoding="async" /><span>Brasa Restaurante <small>Concepto</small></span></a>
+                    <a href="https://nebulatte.netlify.app/" target="_blank" rel="noopener noreferrer"><img src="../assets/Nebulatte.webp" alt="Página de inicio de Cafetería Nebulatte" loading="lazy" decoding="async" /><span>Cafetería Nebulatte <small>Concepto</small></span></a>
+                    <a href="https://club-27.netlify.app/" target="_blank" rel="noopener noreferrer"><img src="../assets/Club27.webp" alt="Página de inicio de la barbería Club-27" loading="lazy" decoding="async" /><span>Barbería Club-27 <small>Concepto</small></span></a>
+                </div>
+                <a class="more" href="../#proyectos">Ver todo el portafolio</a>
+            </section>
+
+            <section class="faq wrap" id="preguntas" aria-labelledby="t-preguntas">
+                <h2 id="t-preguntas">Preguntas frecuentes</h2>
+                <div>
+                    <details><summary>¿Qué accesos necesitás?</summary><p>Un usuario para editar la página, creado para mí. No me mandés tu contraseña personal. Al terminar, lo eliminás.</p></details>
+                    <details><summary>¿Y si nadie recuerda cómo entrar a la página?</summary><p>Puedo publicar una página aparte, y vos la enlazás desde Google e Instagram. Lo hablamos antes de cobrar.</p></details>
+                    <details><summary>¿Voy a tener más ventas?</summary><p>No te lo puedo garantizar. Lo que hago es quitar obstáculos: que se vea el precio, que la página se lea bien en el celular y que escribirte tome un toque.</p></details>
+                    <details><summary>¿Cuándo empiezan a contar las 72 horas?</summary><p>Cuando tengo el adelanto, los accesos, los precios y las fotos que vayamos a usar.</p></details>
+                    <details><summary>¿Y si todavía no tengo página?</summary><p>Si tenés tours o cabinas, te sirve la Página de reservas. Para otros negocios, <a href="https://wa.me/50662395171?text=Hola%2C%20todav%C3%ADa%20no%20tengo%20p%C3%A1gina%20web%20y%20quiero%20hacer%20una%20consulta." target="_blank" rel="noopener noreferrer">escribime por WhatsApp</a>.</p></details>
+                </div>
+            </section>
+
+            <section class="close">
+                <div class="wrap">
+                    <h2>Mandame el enlace y te digo qué corregiría.</h2>
+                    <a class="btn btn-main" href="https://wa.me/50662395171?text=Hola%2C%20quiero%20que%20revis%C3%A9s%20mi%20p%C3%A1gina%20web.%20Este%20es%20el%20enlace%3A%20" target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</a>
+                </div>
+            </section>
+        </main>
+
+        <footer class="foot wrap">
+            <p>Abby Mendez Alvarez · House-Studio<br />La Suiza, Turrialba, Costa Rica</p>
+            <a href="../">Ir al portafolio</a>
+        </footer>
+    </body>
+</html>

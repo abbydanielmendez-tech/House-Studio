@@ -38,7 +38,7 @@ assert.equal(new URL(flips[0].href).hostname,'wa.me');
 assert(d.querySelector('.footer-meta #year'),'Falta el año del pie');
 // Menú desplegable de la cabecera: cerrado al inicio; el botón lo abre y cierra; elegir una opción lo cierra.
 const menu=d.querySelector('[data-site-menu]'),menuButton=menu.querySelector('.menu-button');
-assert.equal(menu.querySelectorAll('.menu-item a').length,3);
+assert.equal(menu.querySelectorAll('.menu-item a').length,4);
 assert.equal(menuButton.getAttribute('aria-expanded'),'false');
 menuButton.click();assert(menu.classList.contains('is-open'));assert.equal(menuButton.getAttribute('aria-expanded'),'true');
 menu.querySelector('.menu-item a').click();assert(!menu.classList.contains('is-open'));
@@ -85,6 +85,17 @@ for(const el of d.querySelectorAll('img[src],script[src],link[href]')) {
 }
 assert.equal(d.querySelectorAll('link[rel="stylesheet"]').length,1);
 assert.equal(d.querySelectorAll('script[src]').length,1);
+// Página de oferta: enlazada desde el menú, sin scripts externos, con recursos existentes y WhatsApp con mensaje.
+assert(d.querySelector('.menu-item a[href="arreglo-web/"]'),'Falta el enlace a la oferta en el menú');
+const offerHtml=await fs.readFile('dist/arreglo-web/index.html','utf8');
+assert(!/__ASSET_VERSION__|__SITE_URL__/.test(offerHtml),'Quedó una marca sin reemplazar en la oferta');
+const offer=new JSDOM(offerHtml).window.document;
+assert.equal(offer.querySelectorAll('script[src]').length,0);
+assert.equal(offer.querySelectorAll('.plan').length,3);
+for(const el of offer.querySelectorAll('img[src],link[href]')) await fs.access(path.join('dist/arreglo-web',(el.getAttribute('src')||el.getAttribute('href')).split('?')[0]));
+for(const link of offer.querySelectorAll('a[href*="wa.me"]')) assert(new URL(link.href).searchParams.get('text'),'WhatsApp sin mensaje');
+for(const link of offer.querySelectorAll('a[href^="#"]')) assert(offer.querySelector(link.getAttribute('href')),'Ancla rota en la oferta');
+for(const link of offer.querySelectorAll('a[href^="../#"]')) assert(d.querySelector(link.getAttribute('href').slice(3)),'Ancla rota hacia el portafolio');
 const report=JSON.parse(await fs.readFile('reports/build.json','utf8'));
 for (const image of report.images) {
  const [before,after]=await Promise.all([sharp(image.source).metadata(),sharp(image.output).metadata()]);
