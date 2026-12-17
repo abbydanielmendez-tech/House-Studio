@@ -69,7 +69,7 @@
         x.snap(targetX(idx));
         paint();
     }
-    const PEEK = 2.2;   // % del ancho de la captura
+    const PEEK = 3.4;   // % del ancho de la captura
     function paint() {
         track.style.transform = `translate3d(${x.v.toFixed(2)}px, 0, 0)`;
         const step = slideWidth + gap;

@@ -84,7 +84,7 @@ Un solo motor (`src/js/parallax.js`, sin librerías) mueve las capas con el scro
 | Marcas | fondo desenfocado y pieza |
 | Títulos de sección | título y texto de apoyo |
 
-- **Pantallas:** tablet conserva el 60 % de la profundidad y celular el 35 % (`TABLET` y `PHONE`). Sin mouse no hay respuesta al cursor.
+- **Pantallas:** tablet conserva el 70 % de la profundidad y celular el 50 % (`TABLET` y `PHONE`). Sin mouse no hay respuesta al cursor.
 - **Movimiento reducido:** si el sistema lo pide, el parallax no arranca, aunque `data-motion="on"` mantenga las demás animaciones.
 - **Para no romper animaciones:** el motor escribe `translate` y `rotate`. No pongas una capa en un elemento que ya use `translate` (`.scroll-reveal`, botones con imán); usá un hijo.
 - **Contenido nuevo:** si agregas escenas con JavaScript, llama a `HSParallax.refresh()`. `HSParallax.destroy()` lo apaga y limpia todo.

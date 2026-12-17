@@ -26,12 +26,12 @@ html[data-theme="light"] .film-glow { opacity: .42; }
 
 /* 4. Margen para que la imagen se deslice dentro de su marco sin mostrar el borde. Sin movimiento, se ve completa. */
 @media (prefers-reduced-motion: no-preference) {
-    .film-art img { scale: 1.08; }
-    .projects-carousel .project-cover > img { scale: 1.045; transform-origin: 50% 0; }   // el borde de arriba (menú de cada sitio) no se recorta
+    .film-art img { scale: 1.12; }
+    .projects-carousel .project-cover > img { scale: 1.07; transform-origin: 50% 0; }   // el borde de arriba (menú de cada sitio) no se recorta
 }
 // En escritorio el marco es más alto para que el personaje entre completo.
 @media (min-width: 1001px) { .film-art { height: 460px; } }
-.film-art img { object-position: 50% 42%; }
+.film-art img { object-position: 50% 34%; }
 
 /* 5. Uniones limpias: el resplandor del banner respira fuera de su sección (solo se recorta a los lados) y la franja
       de servicios monta 1 px sobre el hero, para que el video no asome como una línea al redondear píxeles. */

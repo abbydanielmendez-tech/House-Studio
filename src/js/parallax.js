@@ -22,14 +22,14 @@
     'use strict';
     /* Profundidades, de lejos a cerca. y = recorrido con el scroll · cursor = respuesta al mouse (px) */
     const DEPTHS = {
-        back:  { y: 90,  cursor: 8 },    // 1. fondos: casi quietos
-        deep:  { y: 56,  cursor: 14 },   // 2. luz y decoración
-        mid:   { y: 26,  cursor: 18 },   // 3. imágenes y composiciones
-        near:  { y: -26, cursor: 22 },   // 4. primer plano
-        front: { y: -64, cursor: 30 },   // 5. capa interactiva: la más cercana
+        back:  { y: 160, cursor: 18 },   // 1. fondos: casi quietos
+        deep:  { y: 100, cursor: 32 },   // 2. luz y decoración
+        mid:   { y: 50,  cursor: 36 },   // 3. imágenes y composiciones
+        near:  { y: -56, cursor: 44 },   // 4. primer plano
+        front: { y: -130, cursor: 64 },   // 5. capa interactiva: la más cercana
     };
-    const FOLLOW_SCROLL = 11, FOLLOW_CURSOR = 4.5;   // rapidez del seguimiento (más alto = más pegado)
-    const PHONE = .35, TABLET = .6;                  // cuánta profundidad se conserva en cada pantalla
+    const FOLLOW_SCROLL = 8, FOLLOW_CURSOR = 4.5;   // rapidez del seguimiento (más alto = más pegado)
+    const PHONE = .5, TABLET = .7;                  // cuánta profundidad se conserva en cada pantalla
 
     const reduce = matchMedia('(prefers-reduced-motion: reduce)');
     const phone = matchMedia('(max-width: 700px)');
