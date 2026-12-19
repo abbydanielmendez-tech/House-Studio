@@ -16,7 +16,7 @@ import { createHash } from 'node:crypto';
 const { series, parallel, watch } = gulp;
 const server = browserSync.create();
 let production = true;
-const JS_FILES = ['data.js','vertical-tabs.js','site-menu.js','flip-links.js','script.js','interactions.js','projects-carousel.js','parallax.js','hero.js','intro.js','perf-meter.js'];
+const JS_FILES = ['data.js','motion.js','vertical-tabs.js','site-menu.js','flip-links.js','detail-motion.js','script.js','interactions.js','projects-carousel.js','parallax.js','dot-art.js','hero.js','intro.js','perf-meter.js'];
 const IMAGE_ROOT = 'src/images';
 // Imágenes con transparencia: se conservan sin pérdida mientras pesen poco. Si el WebP sin pérdida pasa de este límite
 // (fotos o ilustraciones grandes) el color se guarda con pérdida y la transparencia (los bordes) queda idéntica.

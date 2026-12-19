@@ -9,36 +9,28 @@
 
 /* 3. Aparición al hacer scroll: solo fundido y subida corta (ver _scroll-reveal.scss). */
 
-/* 4. Navegación y enlaces */
-.wordmark { transition: opacity .3s ease; }
-.wordmark:hover { opacity: .7; }
-.nav-contact {
-    translate: var(--mx, 0px) var(--my, 0px);
-    transition: translate .25s ease-out, border-color .3s, background .3s, color .3s, box-shadow .3s;
+/* 4. Navegación y enlaces
+   El imán (js/interactions.js) ya mueve los botones principales hacia el cursor: al pasar por encima solo cambia el color.
+   La respuesta al presionar está en components/_press.scss. */
+.wordmark { transition: opacity .2s ease; }
+.nav-contact { transition: border-color .2s ease, background .2s ease, color .2s ease, scale var(--press); }
+.text-link .icon-arrow, .story-button .icon-arrow, .project-actions a .icon-arrow, .brand-jump a .icon-arrow {
+    display: inline-block; transition: transform .2s var(--ease-out);
 }
-.nav-contact:hover { background: var(--blue); color: var(--cream); box-shadow: 0 8px 22px -10px var(--blue); }
-.nav-contact span, .text-link .icon-arrow, .story-button .icon-arrow, .project-actions a .icon-arrow, .brand-jump a .icon-arrow {
-    display: inline-block; transition: transform .3s cubic-bezier(.2,.8,.2,1);
-}
-.nav-contact:hover span, .text-link:hover .icon-arrow, .story-button:hover .icon-arrow,
-.project-actions a:hover .icon-arrow, .brand-jump a:hover .icon-arrow { transform: translate(3px, -3px); }
-.text-link, .story-button { transition: color .25s, border-color .25s, letter-spacing .3s; }
-.text-link:hover, .story-button:hover { color: var(--blue); letter-spacing: .02em; }
 
 /* 5. Botones y etiquetas */
-.filters button { transition: background .2s, color .2s, border-color .2s, transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s; }
-.filters button:hover { transform: translateY(-3px); box-shadow: 0 10px 18px -10px var(--blue); }
-.filters button:active { transform: translateY(0) scale(.96); }
-.tags span { transition: transform .25s cubic-bezier(.2,.8,.2,1), border-color .25s, color .25s; }
-.tags span:hover { border-color: var(--ink); color: var(--ink); }
-.brand-jump a { transition: background .25s, color .25s, border-color .25s, transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s; }
-.brand-jump a:hover { transform: translateY(-4px); box-shadow: 0 12px 20px -12px var(--blue); }
-.theme-toggle {
-    translate: var(--mx, 0px) var(--my, 0px);
-    transition: translate .25s ease-out, transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s;
-    svg { transition: transform .6s cubic-bezier(.2,.8,.2,1); }
-    &:hover { transform: translateY(-3px); }
-    &:hover svg { transform: rotate(35deg) scale(1.1); }
+.filters button, .brand-jump a { transition: background .2s ease, color .2s ease, border-color .2s ease, scale var(--press); }
+.tags span { transition: border-color .2s ease, color .2s ease; }
+.theme-toggle { transition: scale var(--press); }
+.dialog-close { transition: background .2s ease, scale var(--press); }
+.footer-meta a:not(.wordmark) { transition: color .2s ease; }
+
+@media (hover: hover) and (pointer: fine) {
+    .wordmark:hover { opacity: .7; }
+    .nav-contact:hover { background: var(--blue); color: var(--cream); }
+    .text-link:hover .icon-arrow, .story-button:hover .icon-arrow,
+    .project-actions a:hover .icon-arrow, .brand-jump a:hover .icon-arrow { transform: translate(3px, -3px); }
+    .text-link:hover, .story-button:hover { color: var(--blue); }
+    .tags span:hover { border-color: var(--ink); color: var(--ink); }
+    .footer-meta a:not(.wordmark):hover { color: var(--ink); }
 }
-.dialog-close { transition: transform .3s cubic-bezier(.2,.8,.2,1), background .25s; &:hover { transform: rotate(90deg) scale(1.1); } }
-.footer-meta a:not(.wordmark) { transition: color .25s, transform .25s; &:hover { transform: translateY(-2px); } }

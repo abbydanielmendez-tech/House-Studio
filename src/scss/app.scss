@@ -63,5 +63,9 @@
 // 12e. PARALLAX POR CAPAS: lo que las capas necesitan para moverse sin dejar bordes a la vista
 @use "components/parallax";
 
+// 12f. BANNER: el mono de puntos · RESPUESTA: presionar, teclado y cambio de tema
+@use "components/film-dots";
+@use "components/press";
+
 // 13. PULIDO responsive y táctil (último, para ganar a todo lo anterior)
 @use "layers/polish";

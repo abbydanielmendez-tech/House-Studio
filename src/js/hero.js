@@ -147,59 +147,47 @@
     const counter = $('.hero-card__count'), fill = $('.hero-card__bar i'), status = $('#hero-status');
     const AUTO = 6000;
     const pad = value => String(value).padStart(2, '0');
-    let idx = 0, busy = false, hovering = false, token = 0, progress = null;
+    let idx = 0, hovering = false, token = 0, progress = null;
+    const ready = i => { const img = new Image(); img.src = slides[i % n].image; };   // la siguiente imagen se pide antes de que haga falta
     function fillCard(i) {
-        thumbImg.src = slides[i].image;
         nameEl.textContent = slides[i].title; labelEl.textContent = slides[i].label || '';
         counter.textContent = `${pad(i + 1)}/${pad(n)}`;
     }
-    if (n < 2) { if (card) card.hidden = true; } else fillCard(0);
+    if (n < 2) { if (card) card.hidden = true; } else { thumbImg.src = slides[0].image; fillCard(0); ready(1); }
 
     function stopProgress() { token++; if (progress) progress.stop(); progress = null; if (fill) fill.style.transform = 'scaleX(0)'; }
     function sync() { syncVideo(); if (!progress) return; (hovering || document.hidden || !visible || !started) ? progress.pause() : progress.play(); }
     function startProgress() {
         stopProgress();
         if (n < 2 || calm()) return;
-        const mine = token;
+        const mine = token; ready(idx + 1);
         progress = tween(fill, { scaleX: [0, 1] }, { duration: AUTO, ease: 'linear', onComplete: () => { if (mine === token) goTo((idx + 1) % n); } });
         sync();
     }
+    /* Cada clic cambia el proyecto en el acto: textos y contador al instante, y la imagen nueva entra encima de la
+       anterior. Si llega otro clic antes de terminar, se monta la siguiente; nunca hay que esperar. */
     function goTo(next) {
-        if (busy || n < 2) return;
-        busy = true; stopProgress(); idx = next;
-        const preload = new Image(); preload.src = slides[next].image;      // la imagen está lista antes del cambio
-        const swap = Promise.race([preload.decode ? preload.decode().catch(() => {}) : Promise.resolve(), new Promise(resolve => setTimeout(resolve, 700))]);
-        tween([thumb, nameEl.parentElement], { opacity: [1, 0], y: [0, -8] }, { duration: 240, ease: 'inQuad', onComplete: () => {
-            swap.then(() => {
-                fillCard(next);
-                tween([thumb, nameEl.parentElement], { opacity: [0, 1], y: [10, 0] }, { duration: 480, ease: 'outCubic', stagger: 60 });
-            });
-        } });
-        tween(counter, { opacity: [1, 0], y: [0, -6] }, { duration: 180, ease: 'inQuad', onComplete: () => {
-            counter.textContent = `${pad(next + 1)}/${pad(n)}`;
-            tween(counter, { opacity: [0, 1], y: [6, 0] }, { duration: 320, ease: 'outCubic' });
-        } });
+        if (n < 2) return;
+        idx = next; fillCard(next); startProgress();
+        const layer = new Image(); layer.alt = ''; layer.src = slides[next].image;
+        const settle = () => { while (layer.previousSibling) layer.previousSibling.remove(); };
+        (layer.decode ? layer.decode().catch(() => {}) : Promise.resolve()).then(() => {
+            if (idx !== next) return;   // ya se pidió otro
+            thumb.append(layer);
+            if (calm() || typeof layer.animate !== 'function') { settle(); return; }
+            layer.animate([{ opacity: 0, transform: 'scale(1.04)' }, { opacity: 1, transform: 'none' }], { duration: 280, easing: 'cubic-bezier(.23, 1, .32, 1)' }).finished.then(settle, settle);
+        });
         if (status) status.textContent = `Proyecto en pantalla: ${slides[next].title}`;
-        setTimeout(() => { busy = false; startProgress(); }, 900);
     }
     card && card.addEventListener('click', () => { if (n > 1) goTo((idx + 1) % n); });
     card && card.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') { hovering = true; sync(); } });
     card && card.addEventListener('pointerleave', () => { hovering = false; sync(); });
     document.addEventListener('visibilitychange', sync);
 
-    // Inclinación 3D de la tarjeta (solo mouse).
-    const inner = $('.hero-card__inner');
-    if (card && inner) {
-        card.addEventListener('pointermove', event => {
-            if (event.pointerType !== 'mouse' || calm()) return;
-            const r = card.getBoundingClientRect();
-            const x = (event.clientX - r.left) / r.width - .5, y = (event.clientY - r.top) / r.height - .5;
-            inner.style.transform = `perspective(600px) rotateX(${(-y * 9).toFixed(2)}deg) rotateY(${(x * 11).toFixed(2)}deg) translateZ(8px)`;
-        });
-        card.addEventListener('pointerleave', () => { inner.style.transform = ''; });
-    }
+    // La inclinación 3D de la tarjeta está en js/interactions.js, junto al efecto imán.
 
-    /* ---------- 5. Entrada ---------- */
+    /* ---------- 5. Entrada ----------
+       Una sola ola, guiada por el video. La interfaz ya se puede usar al segundo: el botón principal no espera a nadie. */
     let introDone = false;
     function finishIntro() {
         if (introDone) return;
@@ -208,12 +196,13 @@
     function intro() {
         const header = document.querySelector('header.nav');
         started = true; syncVideo();
-        tween(video, { opacity: [0, 1], scale: [1.12, 1.03] }, { duration: 2200, ease: 'outQuart' });
-        header && tween(header, { opacity: [0, 1], y: [-22, 0] }, { duration: 800, delay: 400 });
-        tween($$('.hero-stats li'), { opacity: [0, 1], y: [26, 0] }, { duration: 900, delay: 700, stagger: 110 });
-        statEls.forEach((el, i) => { if (stats[el.dataset.stat]) count(el, stats[el.dataset.stat], { delay: 700 + i * 110, duration: 1800 }); });
-        tween([$('.hero-cta'), $('.hero-cta-arrow'), $('.hero-desc')], { opacity: [0, 1], y: [22, 0] }, { duration: 900, delay: 1100, stagger: 100 });
-        tween(card, { opacity: [0, 1], y: [30, 0], x: [24, 0] }, { duration: 1000, delay: 1250, onComplete: finishIntro });
+        tween(video, { opacity: [0, 1], scale: [1.1, 1.03] }, { duration: 1800, ease: 'outQuart' });      // 1. la imagen, lo que manda
+        header && tween(header, { opacity: [0, 1] }, { duration: 400, delay: 80, ease: 'outCubic' });     // solo aparece: es marco
+        tween([$('.hero-cta'), $('.hero-cta-arrow')], { opacity: [0, 1], y: [24, 0] }, { duration: 700, delay: 160 });   // 2. la acción
+        $$('.hero-stats li').forEach((el, i) => tween(el, { opacity: [0, 1], y: [18, 0] }, { duration: 650, delay: 240 + [0, 80, 140][i] }));   // 3. las cifras, cada vez más juntas
+        statEls.forEach((el, i) => { if (stats[el.dataset.stat]) count(el, stats[el.dataset.stat], { delay: 240 + i * 70, duration: 900 }); });
+        tween($('.hero-desc'), { opacity: [0, 1] }, { duration: 600, delay: 340, ease: 'outCubic' });
+        tween(card, { opacity: [0, 1], x: [28, 0] }, { duration: 700, delay: 380, onComplete: finishIntro });   // 4. llega de su lado
         setTimeout(finishIntro, 6000);   // seguro: pase lo que pase, la interfaz queda visible
     }
     let began = false;

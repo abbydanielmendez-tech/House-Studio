@@ -1,8 +1,10 @@
 /* HOUSE-STUDIO · CARRUSEL DE PROYECTOS
    Adaptación a JavaScript puro del "Swipe Carousel" (React + Framer Motion):
-     · se arrastra con mouse o dedo (umbral de 50 px) y salta al siguiente/anterior proyecto
-     · movimiento con resorte (masa 3, rigidez 400, amortiguación 50: los valores del original)
-     · el proyecto activo se agranda (0.95) y los vecinos se achican (0.85)
+     · se arrastra con mouse o dedo: mientras se arrastra, el carril sigue al puntero exactamente (1:1)
+     · al soltar sigue con la velocidad de la mano: un gesto corto y rápido alcanza para pasar, y uno fuerte pasa varios
+     · en el primero y el último opone resistencia en vez de frenar en seco, y se puede atrapar mientras se mueve
+     · movimiento con resorte (js/motion.js): rebota apenas cuando se lanza con la mano y nada cuando se usa un botón
+     · el proyecto activo se agranda (0.95) y los vecinos se achican (0.85), según lo lejos que estén del centro
      · puntos de navegación, flechas, teclado (← → Inicio Fin) y avance automático cada 10 s
      · degradados en los bordes
    Las tarjetas las genera script.js (renderProjects) dentro de #projects; este módulo se
@@ -18,27 +20,18 @@
     const root = document.documentElement;
     const reduce = matchMedia('(prefers-reduced-motion: reduce)');
     const calm = () => reduce.matches && root.dataset.motion !== 'on';   // el portafolio fija data-motion="on"
-    const AUTO_DELAY = 10000, DRAG_BUFFER = 50, DRAG_FOLLOW = .6;
-    const SPRING = { mass: 3, stiffness: 400, damping: 50 };
-    const SCALE_ACTIVE = .95, SCALE_IDLE = .85;
+    const { Spring, byKeyboard } = window.HSPhysics;
+    const AUTO_DELAY = 10000;
+    const FLICK = 110;          // px/s a partir de los que soltar cuenta como un lanzamiento, sin importar la distancia
+    const PULL = .25;           // sin velocidad, parte del recorrido que hay que arrastrar para pasar
+    const MOMENTUM = .16;       // segundos de inercia con los que se calcula hasta dónde llega
+    const MOST = 3;             // proyectos que puede pasar un solo lanzamiento
+    const TIME = .42, TIME_AUTO = .8, TIME_THROW = .5, THROW_BOUNCE = .16;
+    const SCALE_ACTIVE = .95, SCALE_IDLE = .85, FADE_IDLE = .5;
 
-    // Resorte amortiguado (integración con subpasos pequeños para que sea estable).
-    class Spring {
-        constructor(value) { this.v = value; this.t = value; this.vel = 0; }
-        step(dt) {
-            const steps = Math.max(1, Math.ceil(dt / .004)), h = dt / steps;
-            for (let i = 0; i < steps; i++) {
-                this.vel += ((SPRING.stiffness * (this.t - this.v) - SPRING.damping * this.vel) / SPRING.mass) * h;
-                this.v += this.vel * h;
-            }
-        }
-        settled(eps) { return Math.abs(this.t - this.v) < eps && Math.abs(this.vel) < eps; }
-        snap(value) { this.v = this.t = value; this.vel = 0; }
-    }
-
-    let slides = [], covers = [], scales = [], dots = [], idx = 0, width = 1, slideWidth = 1, gap = 24;
-    const x = new Spring(0);
-    let raf = 0, previous = 0, dragging = false, suppressClick = false, hovering = false, focusing = false;
+    let slides = [], covers = [], nears = [], dots = [], idx = 0, width = 1, slideWidth = 1, gap = 24;
+    const x = new Spring(0, TIME);
+    let raf = 0, previous = 0, dragging = false, caught = false, suppressClick = false, hovering = false, focusing = false;
     let visible = true, autoTimer = 0;
 
     // Controles: flechas + puntos + región de estado para lectores de pantalla.
@@ -74,12 +67,17 @@
         track.style.transform = `translate3d(${x.v.toFixed(2)}px, 0, 0)`;
         const step = slideWidth + gap;
         slides.forEach((slide, i) => {
-            slide.style.transform = `scale(${scales[i].v.toFixed(4)})`;
+            const d = clamp((x.v + i * step + slideWidth / 2 - width / 2) / step, -1, 1);
+            // Tamaño y opacidad salen de la misma posición que el carril: con la mano o solos, siempre van juntos.
+            const near = (1 - Math.abs(d)).toFixed(4);
+            if (nears[i] === near) return;
+            nears[i] = near;
+            slide.style.transform = `scale(${(SCALE_IDLE + (SCALE_ACTIVE - SCALE_IDLE) * near).toFixed(4)})`;
+            slide.style.opacity = (FADE_IDLE + (1 - FADE_IDLE) * near).toFixed(3);
             // Parallax dentro del marco: la captura se mueve más lento que su tarjeta, como vista por una ventana.
             // El margen lo da `scale` en components/_parallax.scss; PEEK no debe pasar de la mitad de ese margen.
             const img = covers[i];
             if (!img) return;
-            const d = clamp((x.v + i * step + slideWidth / 2 - width / 2) / step, -1, 1);
             const shift = reduce.matches ? '' : `${(-d * PEEK).toFixed(2)}% 0`;
             if (img.style.translate !== shift) img.style.translate = shift;
         });
@@ -87,9 +85,8 @@
     function frame(time) {
         raf = 0;
         const dt = Math.min(.05, (time - previous) / 1000 || .016); previous = time;
-        let moving = dragging;
-        if (!dragging) { x.step(dt); if (!x.settled(.05)) moving = true; else x.snap(x.t); }
-        scales.forEach(spring => { spring.step(dt); if (!spring.settled(.0004)) moving = true; else spring.snap(spring.t); });
+        let moving = false;
+        if (!dragging && !caught) { x.step(dt); if (!x.settled(.05)) moving = true; else x.snap(x.t); }
         paint();
         if (moving) raf = requestAnimationFrame(frame);   // se detiene solo cuando todo se asentó
     }
@@ -113,11 +110,11 @@
         // El color propio del proyecto tiñe muy suavemente el fondo del carrusel (layers/_editorial).
         wrap.style.setProperty('--project-color', slides[idx]?.dataset.color || 'transparent');
     }
-    function goTo(index, byUser = false) {
+    function goTo(index, byUser = false, thrown = false) {
         if (!slides.length) return;
         idx = clamp(index, 0, slides.length - 1);
-        x.t = targetX(idx);
-        scales.forEach((spring, i) => { spring.t = i === idx ? SCALE_ACTIVE : SCALE_IDLE; });
+        x.tune(thrown ? TIME_THROW : byUser ? TIME : TIME_AUTO, thrown ? THROW_BOUNCE : 0);   // el rebote es de la mano: un botón no empuja nada
+        if (byUser && byKeyboard()) x.snap(targetX(idx)); else x.t = targetX(idx);
         markActive();
         if (byUser) {
             const title = slides[idx].querySelector('h3')?.textContent || '';
@@ -131,7 +128,7 @@
     function rebuild() {
         slides = [...track.querySelectorAll(':scope > .project')];
         covers = slides.map(slide => slide.querySelector('.project-cover > img'));
-        scales = slides.map(() => new Spring(SCALE_IDLE));
+        nears = [];
         slides.forEach((slide, i) => {
             slide.setAttribute('role', 'group'); slide.setAttribute('aria-roledescription', 'diapositiva');
             slide.setAttribute('aria-label', `${i + 1} de ${slides.length}`);
@@ -146,37 +143,54 @@
         }));
         dots = [...dotsBox.children];
         idx = 0; width = wrap.clientWidth || 1;
-        scales.forEach((spring, i) => spring.snap(i === 0 ? SCALE_ACTIVE : SCALE_IDLE));
         layout(); markActive(); scheduleAuto();
     }
     new MutationObserver(rebuild).observe(track, { childList: true });
 
     /* Arrastre (mouse y toque). El navegador sigue encargándose del scroll vertical (touch-action: pan-y). */
     let drag = null;
+    // Goma: pasado el borde, cuanto más se tira menos avanza.
+    const resist = over => (1 - 1 / (over * .55 / width + 1)) * width;
+    function stretch(value) {
+        const first = targetX(0), last = targetX(slides.length - 1);
+        return value > first ? first + resist(value - first) : value < last ? last - resist(last - value) : value;
+    }
+    // Velocidad de la mano en los últimos 100 ms (px/s). Si se detuvo antes de soltar, es cero.
+    function speed(now) {
+        const recent = drag.trail.filter(point => now - point.t < 100);
+        if (recent.length < 2) return 0;
+        const a = recent[0], b = recent[recent.length - 1];
+        return b.t > a.t ? clamp((b.x - a.x) / (b.t - a.t) * 1000, -5000, 5000) : 0;
+    }
     track.addEventListener('pointerdown', event => {
-        if (event.button !== 0 || !slides.length) return;
-        drag = { id: event.pointerId, x: event.clientX, y: event.clientY, moved: false, base: x.v };
+        if (event.button !== 0 || !slides.length || drag) return;   // un segundo dedo no cuenta
+        drag = { id: event.pointerId, x: event.clientX, y: event.clientY, moved: false, base: 0, trail: [] };
+        caught = !x.settled(1); if (caught) x.vel = 0;   // si venía moviéndose, se queda en la mano
     });
     track.addEventListener('pointermove', event => {
         if (!drag || event.pointerId !== drag.id) return;
         const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
         if (!drag.moved) {
             if (Math.abs(dx) < 6 || Math.abs(dx) < Math.abs(dy)) return;
-            drag.moved = true; dragging = true; track.classList.add('is-dragging'); track.setPointerCapture?.(event.pointerId);
+            drag.moved = true; dragging = true; drag.base = x.v - dx;   // arranca donde está: sin el brinco del umbral
+            track.classList.add('is-dragging'); track.setPointerCapture?.(event.pointerId);
         }
-        // Como en el original, el contenido sigue al dedo con resistencia (elástico).
-        x.v = drag.base + dx * DRAG_FOLLOW; x.vel = 0; kick();
+        drag.trail.push({ t: event.timeStamp, x: event.clientX }); if (drag.trail.length > 24) drag.trail.shift();
+        x.v = stretch(drag.base + dx); x.vel = 0; kick();
     });
     function endDrag(event, allowSwitch) {
         if (!drag || event.pointerId !== drag.id) return;
-        const { moved, x: startX } = drag; drag = null;
-        if (!moved) return;
-        const dx = event.clientX - startX;
+        const moved = drag.moved, velocity = moved && allowSwitch ? speed(event.timeStamp) : 0;
+        drag = null; caught = false;
+        if (!moved) { kick(); return; }   // solo se tocó: si venía moviéndose, termina su camino
         dragging = false; track.classList.remove('is-dragging'); track.releasePointerCapture?.(event.pointerId);
         suppressClick = true; setTimeout(() => { suppressClick = false; }, 0);   // el clic que sigue al arrastre no cuenta
-        if (allowSwitch && dx <= -DRAG_BUFFER && idx < slides.length - 1) goTo(idx + 1, true);
-        else if (allowSwitch && dx >= DRAG_BUFFER && idx > 0) goTo(idx - 1, true);
-        else goTo(idx, true);   // vuelve a su sitio con el resorte
+        const step = slideWidth + gap, pulled = x.v - targetX(idx), fast = Math.abs(velocity) > FLICK;
+        const back = fast && Math.sign(velocity) !== Math.sign(pulled);   // se arrepintió: lo devolvió antes de soltar
+        let jump = back ? 0 : Math.round(-(pulled + velocity * MOMENTUM) / step);
+        if (!jump && !back && (fast || Math.abs(pulled) > step * PULL)) jump = -Math.sign(pulled);
+        x.vel = velocity;
+        goTo(idx + (allowSwitch ? clamp(jump, -MOST, MOST) : 0), true, true);
     }
     track.addEventListener('pointerup', event => endDrag(event, true));
     track.addEventListener('pointercancel', event => endDrag(event, false));
@@ -202,7 +216,7 @@
         clearTimeout(autoTimer);
         if (calm() || slides.length < 2) return;
         autoTimer = setTimeout(() => {
-            if (!dragging && !hovering && !focusing && visible && !document.hidden) goTo(idx === slides.length - 1 ? 0 : idx + 1);
+            if (!drag && !hovering && !focusing && visible && !document.hidden && !document.querySelector('dialog[open]')) goTo(idx === slides.length - 1 ? 0 : idx + 1);
             scheduleAuto();
         }, AUTO_DELAY);
     }
@@ -223,9 +237,11 @@
         cursor.innerHTML = '<span class="dc-drag">ARRASTRA</span><span class="dc-view">VER<br>PROYECTO</span>';
         document.body.append(cursor);
         let tx = 0, ty = 0, cx = 0, cy = 0, cursorRaf = 0, active = false;
-        const FOLLOW = .22;   // 1 = pegado al mouse; más bajo = más retraso
-        const follow = () => {
-            cx += (tx - cx) * FOLLOW; cy += (ty - cy) * FOLLOW;
+        const FOLLOW = 15;   // rapidez (más alto = más pegado al mouse); igual en pantallas de 60 y de 120 Hz
+        let last = 0;
+        const follow = now => {
+            const part = 1 - Math.exp(-Math.min(.05, (now - last) / 1000 || .016) * FOLLOW); last = now;
+            cx += (tx - cx) * part; cy += (ty - cy) * part;
             cursor.style.translate = `${cx.toFixed(1)}px ${cy.toFixed(1)}px`;
             cursorRaf = (active || Math.abs(tx - cx) + Math.abs(ty - cy) > .3) ? requestAnimationFrame(follow) : 0;
         };
@@ -237,12 +253,20 @@
             active = !overAction && !calm();
             cursor.classList.toggle('is-on', active);
             cursor.classList.toggle('is-view', !!event.target.closest('.project.is-active .project-cover'));
-            if (!cursorRaf) cursorRaf = requestAnimationFrame(follow);
+            if (!cursorRaf) { last = performance.now(); cursorRaf = requestAnimationFrame(follow); }
         });
         track.addEventListener('pointerleave', () => { active = false; cursor.classList.remove('is-on', 'is-down', 'is-view'); });
         track.addEventListener('pointerdown', () => cursor.classList.add('is-down'));
         addEventListener('pointerup', () => cursor.classList.remove('is-down'));
     }
 
+    // La ficha pasa de proyecto con la ventana abierta: el carrusel la acompaña por detrás, sin moverse a la vista.
+    window.HSCarousel = {
+        show(id) {
+            const index = slides.findIndex(slide => slide.querySelector('.project-cover')?.dataset.project === id);
+            if (index < 0) return;
+            idx = index; x.snap(targetX(idx)); markActive(); paint(); scheduleAuto();
+        },
+    };
     rebuild();
 })();

@@ -33,18 +33,21 @@ No necesitás instalar Gulp globalmente ni usar Live Sass Compiler. Evitá abrir
 | `src/scss/abstracts/_tokens.scss` | Mapas Sass de la paleta nocturna y clara. |
 | `src/scss/base/` | Variables originales, reinicio, tipografía y movimiento heredado. |
 | `src/scss/layout/` | Contenedor, cabecera, encabezado de sección y pie. |
-| `src/scss/components/` | Un archivo por componente: proyectos, filtros, pestañas verticales (`_vertical-tabs`), contacto, modal, marquee, branding… `_hover-fx` reúne los hovers. |
+| `src/scss/components/` | Un archivo por componente: proyectos, filtros, pestañas verticales (`_vertical-tabs`), contacto, modal, marquee, branding… `_hover-fx` reúne los hovers, `_press` la respuesta al presionar y `_film-dots` el banner del mono. |
 | `src/scss/scenes/` | Intro (`_intro`, `_intro-3d`), hero con video (`_hero`) y hero antiguo (`_hero-legacy*`). |
 | `src/scss/layers/` | Capas que sobrescriben a las anteriores: `_responsive`, `_atmosphere` (emite las paletas) y `_editorial` (**acabado visual vigente**). |
 | `src/js/data.js` | Proyectos, tecnologías, historias y piezas de marca. |
+| `src/js/motion.js` | Base de movimiento: el resorte que comparten el carrusel, el imán y la tarjeta del hero, y `<html data-input>` (teclado o puntero). Se carga primero. |
+| `src/js/detail-motion.js` | Movimiento de la ficha: la portada viaja del carrusel a la ventana y vuelve, y el paso a "Siguiente proyecto". |
+| `src/js/dot-art.js` | El mono de puntos del banner (WebGL). |
 | `src/js/vertical-tabs.js` | Pestañas verticales de los casos de marca: estado, avance automático y pausas (ver abajo). Se carga antes de `script.js`. |
 | `src/js/site-menu.js` | Menú desplegable de la cabecera (abre/cierra y accesibilidad). Se carga antes de `script.js`. |
 | `src/js/flip-links.js` | Prepara las letras de los enlaces grandes del pie (efecto "flip"). Se carga antes de `script.js`. |
 | `src/js/script.js` | Proyectos, casos de marca, filtros, ventanas, tema y efectos generales. |
 | `src/js/hero.js` | Hero: video de fondo (versión liviana en pantallas chicas, pausa fuera de pantalla), entrada con anime.js, tarjeta de proyectos que cambia sola y integración con el scroll. Expone `window.HSMotion` ({ tween, count }) para animar otras partes. |
-| `src/js/projects-carousel.js` | Carrusel de proyectos: arrastre con resorte, puntos, flechas, teclado y avance automático (cada 10 s). |
+| `src/js/projects-carousel.js` | Carrusel de proyectos: arrastre 1:1 con inercia, puntos, flechas, teclado y avance automático (cada 10 s). |
 | `src/js/perf-meter.js` | Medidor de fps (solo con `?fps` en la URL). |
-| `src/js/interactions.js` | Efecto imán en los botones principales. |
+| `src/js/interactions.js` | Efecto imán en los botones principales e inclinación de la tarjeta del hero, los dos con resortes. |
 | `src/scss/layers/_editorial.scss` | Sistema visual: tipografías, paleta aplicada, ritmo de secciones, cabecera fija, proyectos, casos de estudio, marcas y estados. |
 | `src/fonts/` | Lemon Milk (títulos). El build la publica en `dist/assets/fonts/`. |
 | `src/js/intro.js` | Secuencia de carga, casetes arrastrables, lámpara, polvo y evento que inicia el hero. |
@@ -95,7 +98,19 @@ Un solo motor (`src/js/parallax.js`, sin librerías) mueve las capas con el scro
 - **Cambiar el video:** exporta tu video sin audio y optimízalo, por ejemplo: `ffmpeg -i tu-video.mp4 -an -c:v libx264 -preset slow -crf 21 -pix_fmt yuv420p -movflags +faststart src/videos/Mono-animacion.mp4`; el póster sale del primer fotograma: `ffmpeg -i src/videos/Mono-animacion.mp4 -frames:v 1 -q:v 2 src/images/heroal.jpeg`. Si cambias el nombre del archivo, actualiza `data-src` y `poster` del `<video>` en `src/index.html`. Más calidad = `-crf` más bajo (18 pesa mucho más); menos peso = `-crf` más alto (24–26). Ojo: `hero.js` frena el video cerca de su inicio, de su mitad y de su final (constantes `RAMP` y `RATE_MIN`); está pensado para un video "ida y vuelta" y, con otro tipo de clip, puede que prefieras desactivarlo.
 - **anime.js:** `npm install` lo instala y `gulpfile.js` lo antepone al paquete único (`dist/js/app.min.js`). Si no estuviera, `hero.js` usa la Web Animations API y todo se ve igual (la consola de `gulp` avisa).
 - **Pantalla de carga:** arrastrá un casete a la ranura de la videograbadora (o hacé clic / tocá / Enter) para cambiar el canal de la tele; la lámpara activa el modo noche; la lluvia, el polvo y el resplandor se mueven con el mouse. El ángulo de inclinación está en el `pointermove` de `intro.js`.
-- **Tarjetas y botones:** las portadas de proyectos suben un poco al pasar el mouse, las secciones aparecen con un fundido al hacer scroll y los botones tienen efecto imán (`interactions.js`).
+- **El mono de puntos (banner):** el personaje está impreso con unos cuatro mil puntos que cuelgan de resortes. El cursor o el dedo los aparta, un clic o un toque suelta una onda, y la primera vez que se ve se llena de abajo hacia arriba. En `data.js` → `banners`: `dots` es el mapa (blanco = punto, negro = vacío; `src/images/mono-puntos.png`) y `paper` el papel sin el mono (`src/images/wanted-fondo.png`). Para otro personaje cambiá esas dos imágenes; si borrás las dos líneas, queda la imagen fija. Constantes al inicio de `dot-art.js`: `COLUMNS` (cantidad de puntos), `REACH` y `PUSH` (alcance y fuerza del cursor), `INK` (color).
+- **Ficha de proyecto:** la portada que se toca viaja hasta la ventana y al cerrar vuelve a su tarjeta. "Siguiente proyecto" mueve también el carrusel por detrás, para que la imagen vuelva siempre al lugar correcto.
+- **Tema:** el nuevo se abre en círculo desde el botón (`switchTheme()` en `script.js`, View Transitions). Donde no existe, cambia al instante.
+- **Botones:** los principales tienen efecto imán (`interactions.js`) y todos ceden un 3 % al presionarlos (`_press.scss`).
+
+### Reglas de movimiento
+
+Para que lo nuevo se sienta parte de lo mismo:
+- **Responder rápido:** presionar, 160 ms; menús, 180 ms; ventanas, 280 ms, y salir siempre más rápido que entrar. Las curvas están en `_editorial.scss` (`--ease-out`, `--press`).
+- **Poder cambiar de idea:** lo que se abre, se cierra o se arrastra usa transiciones o resortes, nunca `@keyframes`, y ningún clic espera a que termine una animación.
+- **Teclado sin animación:** lo que se abre o cambia con el teclado es instantáneo (`html[data-input="keyboard"]`).
+- **Solo `transform`, `opacity` y `clip-path`.** Para presionar se usa `scale`, porque el imán ya escribe `translate`.
+- **Una sola entrada por bloque:** si aparece el panel, su contenido ya viene puesto.
 - Los efectos de mouse no se activan con toque. La intro respeta "reducir movimiento" del sistema; el resto sigue la regla `data-motion="on"` del portafolio (ver `script.js`).
 
 
@@ -103,6 +118,7 @@ Un solo motor (`src/js/parallax.js`, sin librerías) mueve las capas con el scro
 
 Qué se hizo y por qué:
 - **Solo compositor al moverse:** las capas del hero, las tarjetas, las capturas del vistazo y la lluvia de la intro se animan con `transform`/`translate`/`opacity`, que no repintan ni recalculan el layout.
+- **Mono de puntos:** WebGL dibuja todos los puntos en una sola llamada, y en reposo, fuera de pantalla o con la pestaña oculta no dibuja nada. El mismo efecto en un lienzo 2D costaba unas seis veces más.
 - **Hero ligero:** sin canvas: un video de 1,4 MB (385 KB en celular) que se pausa fuera de pantalla, capas CSS con transform y opacity, y una sola librería de movimiento (anime.js, ~25 KB).
 - **Sin trabajo inútil:** el vistazo mide el layout una vez (no en cada fotograma), el hero y su presentación se pausan fuera de pantalla, con la pestaña oculta y con el mouse sobre la tarjeta, y se quitaron `mix-blend-mode`, `filter: blur` y `backdrop-filter` en las animaciones (muy caros en GPU).
 - **Carga:** la imagen de la intro se precarga con prioridad, las demás son `lazy`, y el build genera `dist/_headers` con caché de un año para CSS/JS (llevan `?v=hash`) y de un día + revalidación para las imágenes.
@@ -113,7 +129,7 @@ Cómo medirlo en tu equipo (no se puede garantizar 60 fps sin medir en tu hardwa
 2. Para un diagnóstico fino: DevTools → *Rendimiento* → grabá mientras hacés scroll por hero → vistazo → proyectos.
 3. Si algo va a tirones, decime en qué sección y con qué dispositivo.
 
-- **Carrusel de proyectos (`#proyectos`):** `script.js` dibuja las tarjetas y `projects-carousel.js` las mueve. Constantes al inicio del archivo: `AUTO_DELAY` (10 s), `DRAG_BUFFER` (50 px para cambiar de proyecto), `SPRING` (resorte), `SCALE_ACTIVE`/`SCALE_IDLE` (0.95/0.85). El ancho de cada tarjeta se calcula en `layout()`.
+- **Carrusel de proyectos (`#proyectos`):** `script.js` dibuja las tarjetas y `projects-carousel.js` las mueve. Constantes al inicio del archivo: `AUTO_DELAY` (10 s), `FLICK` (velocidad a partir de la que un gesto corto alcanza para pasar), `PULL` (cuánto hay que arrastrar sin velocidad), `MOST` (proyectos que puede pasar un solo lanzamiento), `TIME` y `THROW_BOUNCE` (duración y rebote del resorte), `SCALE_ACTIVE`/`SCALE_IDLE` (0.95/0.85). El ancho de cada tarjeta se calcula en `layout()`.
 
 
 - **Página de oferta (`/arreglo-web/`):** página aparte para enviar por WhatsApp; no carga la intro, el video ni `app.min.js`. Textos y precios en `src/arreglo-web.html`, estilos en `src/scss/arreglo-web.scss` (hoja propia, `dist/css/arreglo-web.min.css`). Comparte la paleta de `abstracts/_tokens.scss` y las tipografías del portafolio.
@@ -130,14 +146,14 @@ Cada marca de `STUDIO.brands` (en `data.js`) es un componente de **pestañas ver
 
 **Qué hace**
 - Cada elemento de `brand.pieces` es una pestaña numerada (`/01`, `/02`…) y a la vez una diapositiva. La pestaña activa muestra su descripción desplegada y una **barra de progreso** que se llena en 5 s; al llenarse pasa sola a la siguiente pieza.
-- Al cambiar de pieza, la imagen nueva entra **desde arriba** y la anterior sale **hacia abajo** (0,34 s). Las flechas ‹ › cambian de pieza, el clic en la imagen avanza, y "Ampliar" abre la pieza en el visor de siempre.
+- Al cambiar de pieza, la imagen nueva empuja a la anterior en el sentido de la lista (0,34 s): al avanzar entra **desde abajo**, al retroceder **desde arriba**. Las flechas ‹ › cambian de pieza, el clic en la imagen avanza, y "Ampliar" abre la pieza en el visor de siempre.
 - El mouse sobre la galería **pausa** el avance (la barra vuelve a 0 y reinicia al salir). También se pausa con el teclado dentro del componente, con la galería fuera de pantalla y con la pestaña del navegador oculta.
 - Una pieza con `mascots: true` (en Carmencita, "Pasteles con personalidad") muestra los pasteles de `brand.mascots` en lugar de una imagen; cada pastel se abre por separado.
 
 **Cómo está repartido**
 - `script.js` → `renderBrands()` dibuja el HTML de cada marca y llama a `VerticalTabs.mount()`.
 - `scss/components/_vertical-tabs.scss` → todo lo visual **y todo el movimiento** (deslizamiento, barra, despliegue): son transiciones y animaciones CSS, solo con `transform` y `opacity`.
-- `js/vertical-tabs.js` → solo decide el estado con clases y atributos: qué pestaña está activa, qué diapositiva está `is-active`, `is-leaving` (saliendo hacia abajo) o `is-parked` (esperando arriba), y cuándo corre el avance (`data-autoplay` = `on`, `off` o `static`). El avance lo marca la propia barra: al terminar su animación (`animationend`) se pasa a la siguiente.
+- `js/vertical-tabs.js` → solo decide el estado con clases y atributos: qué pestaña está activa, qué diapositiva está `is-active`, `is-leaving` (la que acaba de salir) y de qué lado espera cada una (`data-side`), y cuándo corre el avance (`data-autoplay` = `on`, `off` o `static`). El avance lo marca la propia barra: al terminar su animación (`animationend`) se pasa a la siguiente.
 
 **Qué puedes ajustar** (al inicio de `_vertical-tabs.scss`, en `.vtabs`): `--vtabs-delay` (5 s por pieza), `--vslide-time` (.34 s de deslizamiento), `--vframe-ratio` / `--vframe-wide` (proporción del marco; Carmencita usa 4 / 3 en escritorio). Para agregar una pieza, añade un objeto a `pieces` con `id`, `title`, `group`, `image` y `description`: la lista, las diapositivas y la numeración se ajustan solas. Las imágenes se ven **completas** (sin recortar logos ni láminas) sobre una copia desenfocada de sí mismas que rellena el marco.
 
@@ -149,9 +165,9 @@ Cada marca de `STUDIO.brands` (en `data.js`) es un componente de **pestañas ver
 
 La barra de enlaces fija se reemplazó por un botón **Menú** con un icono de hamburguesa que se transforma en una X y abre un panel desplegable. Funciona igual en escritorio y en móvil. A la derecha del logo quedan solo "Hablemos ↗" (se oculta en móvil: su función la cumple la opción *Contacto*) y el botón del menú. WhatsApp pasó del encabezado a una opción al final del menú.
 
-**Animación** (reproduce el componente `StaggeredDropDown` de React + Motion, en CSS y JS nativos): al abrir, el panel se despliega desde arriba y *después* entran las opciones una tras otra (opacidad + desplazamiento), cada icono aparece creciendo con un pequeño rebote. Al cerrar, primero salen las opciones y al final se pliega el panel. Todo el movimiento es CSS (`scss/components/_site-header.scss`); `js/site-menu.js` solo cambia la clase `.is-open` y `aria-expanded`.
+**Animación:** el panel nace del botón (crece apenas desde su esquina, 180 ms) con las opciones ya puestas, y se cierra en 120 ms. Es navegación: quien abre el menú quiere tocar una opción, no verlas llegar una por una. Todo el movimiento es CSS (`scss/components/_site-header.scss`); `js/site-menu.js` solo cambia la clase `.is-open` y `aria-expanded`.
 
-**Qué puedes ajustar** (variables en `.site-menu`, al inicio de `_site-header.scss`): `--enter` (lo que tarda el panel en desplegarse), `--stagger` (pausa entre opciones al abrir) y `--stagger-out` (al cerrar). Para agregar o quitar una opción, edita la lista `<ul>` dentro de `header.nav` en `src/index.html`: copia un `<li class="menu-item" style="--i:N">` y numera `--i` en orden (el JS ajusta solo el cierre escalonado).
+**Qué puedes ajustar:** para agregar o quitar una opción, edita la lista `<ul>` dentro de `header.nav` en `src/index.html`: copia un `<li class="menu-item">`.
 
 **Cierre y accesibilidad.** Se cierra al elegir una opción, al tocar fuera, con Escape (devuelve el foco al botón) y cuando el foco sale del menú con Tab. Cerrado, sus enlaces no reciben foco ni los lee un lector de pantalla. Respeta la regla del sitio: `data-motion="on"` gana sobre "reducir movimiento" del sistema. En pantallas táctiles el botón y las opciones miden al menos 44 px.
 

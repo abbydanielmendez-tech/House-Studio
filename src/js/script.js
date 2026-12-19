@@ -65,24 +65,38 @@
         });
     }
     const dialog = $("#detail-dialog");
-    // Guardamos qué botón abrió el modal para devolverle el foco al cerrarlo.
+    // Guardamos qué botón abrió el modal para devolverle el foco al cerrarlo, y qué proyecto muestra la ficha.
     let lastFocused = null;
+    let openProject = "";
+    // La portada del carrusel que corresponde a la ficha abierta: de ahí sale y ahí vuelve la imagen (js/detail-motion.js).
+    const coverOf = (id) => [...document.querySelectorAll("#projects .project-cover")].find((cover) => cover.dataset.project === id) || null;
 
     // 1. Modal reutilizable para historias e imágenes, con foco accesible.
     // Recibe contenido HTML creado por nuestras funciones, ya con textos escapados.
-    function openDetail(html) {
+    function openDetail(html, project = "") {
+        const fill = () => {
+            $("#dialog-content").innerHTML = html;
+            enhanceIconography($("#dialog-content"));
+            markImages($("#dialog-content"));
+            dialog.scrollTop = 0;
+        };
+        openProject = project;
         // Si ya está abierto (por ejemplo, al pasar al siguiente proyecto) solo se cambia el contenido.
-        if (!dialog.open) lastFocused = document.activeElement;
-        $("#dialog-content").innerHTML = html;
-        enhanceIconography($("#dialog-content"));
-        markImages($("#dialog-content"));
-        if (!dialog.open) dialog.showModal();
-        dialog.scrollTop = 0;
-        $(".dialog-close").focus();
+        if (dialog.open) window.HSDetail.swap(fill);
+        else {
+            lastFocused = document.activeElement;
+            fill();
+            window.HSDetail.open(coverOf(project), () => dialog.showModal());
+        }
+        $(".dialog-close").focus({ preventScroll: true });
     }
+    const closeDetail = () => window.HSDetail.close(coverOf(openProject), () => dialog.close());
     // Botón de cierre. Escape lo maneja el elemento dialog del navegador.
-    $(".dialog-close").addEventListener("click", () => dialog.close());
-    dialog.addEventListener("close", () => lastFocused?.focus());
+    $(".dialog-close").addEventListener("click", closeDetail);
+    dialog.addEventListener("close", () => {
+        // Si adentro se pasó a otro proyecto, el foco vuelve a la tarjeta que quedó al centro.
+        (lastFocused?.matches?.('[tabindex="-1"]') ? coverOf(openProject) : lastFocused)?.focus({ preventScroll: true });
+    });
     // Un clic fuera del rectángulo del modal también lo cierra.
     dialog.addEventListener("click", (event) => {
         if (event.target === dialog) {
@@ -93,7 +107,7 @@
                 event.clientY < rect.top ||
                 event.clientY > rect.bottom
             )
-                dialog.close();
+                closeDetail();
         }
     });
     // FICHA DEL PROYECTO: número, disciplina, resumen, ficha (disciplina · herramientas · sitio), captura,
@@ -108,8 +122,11 @@
         if (!p) return;
         const next = projects[(index + 1) % projects.length];
         const host = hostOf(p.url);
+        // La imagen va primero: es lo que se tocó. La del siguiente proyecto se pide desde ya para que esté lista al pasar.
+        if (next?.image) { const img = new Image(); img.src = safeUrl(next.image); img.decode?.().catch(() => {}); }
         openDetail(
-            `<p class="eyebrow">PROYECTO ${pad(index + 1)} / ${pad(projects.length)} · ${esc(p.label)}</p>
+            `${p.image ? `<figure class="cs-figure" style="--cs-color:${colorOf(p)}"><img src="${safeUrl(p.image)}" alt="Captura de ${esc(p.title)}" decoding="async"></figure>` : ""}
+            <p class="eyebrow">PROYECTO ${pad(index + 1)} / ${pad(projects.length)} · ${esc(p.label)}</p>
             <h2>${esc(p.title)}</h2>
             <p class="cs-lead">${esc(p.summary)}</p>
             <dl class="cs-meta">
@@ -117,18 +134,21 @@
                 <div><dt>HERRAMIENTAS</dt><dd>${p.tech.length ? p.tech.map(esc).join(" · ") : "Ficha técnica por completar"}</dd></div>
                 <div><dt>EN LÍNEA</dt><dd>${host ? `<a href="${safeUrl(p.url)}" target="_blank" rel="noopener noreferrer">${esc(host)}</a>` : "—"}</dd></div>
             </dl>
-            ${p.image ? `<figure class="cs-figure" style="--cs-color:${colorOf(p)}"><img src="${safeUrl(p.image)}" alt="Captura de ${esc(p.title)}" decoding="async"></figure>` : ""}
             <ol class="cs-steps">${p.story.map((s) => `<li><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></li>`).join("")}</ol>
             <div class="cs-foot">
                 ${host ? `<a class="hs-button" href="${safeUrl(p.url)}" target="_blank" rel="noopener noreferrer">Visitar sitio ↗</a>` : ""}
                 ${next && next !== p ? `<button type="button" class="cs-next" data-next-project="${esc(next.id)}"><small>SIGUIENTE PROYECTO</small><span>${esc(next.title)} →</span></button>` : ""}
             </div>`,
+            p.id,
         );
     }
-    // "Siguiente proyecto" dentro de la ventana: cambia el contenido sin cerrarla.
+    // "Siguiente proyecto" dentro de la ventana: cambia el contenido sin cerrarla. Detrás, el carrusel la acompaña,
+    // para que al cerrar la imagen vuelva a la tarjeta correcta.
     $("#dialog-content").addEventListener("click", (event) => {
         const button = event.target.closest("[data-next-project]");
-        if (button) projectDetail(button.dataset.nextProject);
+        if (!button) return;
+        projectDetail(button.dataset.nextProject);
+        window.HSCarousel?.show(button.dataset.nextProject);
     });
 
     // CARGA DE IMÁGENES: cada imagen aparece con un fundido al terminar de cargar (estilos en layers/_editorial).
@@ -213,7 +233,7 @@
     const CHEVRON_L = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg>';
     const CHEVRON_R = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>';
     function brandSlide(brand, piece, i) {
-        const state = i === 0 ? "is-active" : "is-parked"; // la primera se ve; las demás esperan "aparcadas" arriba
+        const state = i === 0 ? "is-active" : ""; // la primera se ve; las demás esperan ocultas debajo
         const hidden = i === 0 ? "false" : "true";
         if (piece.mascots) {
             const cakes = brand.mascots
@@ -298,7 +318,7 @@
         if (!section) return;
         section.innerHTML = b.src
             ? `<video controls playsinline preload="metadata" poster="${safeUrl(b.poster)}" aria-label="${esc(b.title)}"><source src="${safeUrl(b.src)}" type="video/mp4">Tu navegador no admite video.</video><div class="video-caption"><h2>${esc(b.title)}</h2><p>${esc(b.caption)}</p></div>`
-            : `<div class="film-layout" data-parallax-scene><div data-parallax="near" data-parallax-y="-150" data-parallax-small="0" data-parallax-cursor="0"><p class="eyebrow">${esc(b.eyebrow)}</p><h2>${esc(b.title)}</h2><p>${esc(b.caption)}</p></div><div class="film-stage"><img class="film-glow" data-parallax="back" data-parallax-y="240" data-parallax-small="90" data-parallax-cursor="60" src="${safeUrl(b.poster)}" alt="" aria-hidden="true" loading="lazy" decoding="async"><div class="film-art" data-parallax="mid" data-parallax-y="150" data-parallax-small="30" data-parallax-cursor="90" data-parallax-tilt="9"><img data-parallax="back" data-parallax-y="32" data-parallax-cursor="-24" src="${safeUrl(b.poster)}" alt="Pieza gráfica de House Studio" loading="lazy"></div></div></div>`;
+            : `<div class="film-layout" data-parallax-scene><div data-parallax="near" data-parallax-y="-150" data-parallax-small="0" data-parallax-cursor="0"><p class="eyebrow">${esc(b.eyebrow)}</p><h2>${esc(b.title)}</h2><p>${esc(b.caption)}</p></div><div class="film-stage"><img class="film-glow" data-parallax="back" data-parallax-y="240" data-parallax-small="90" data-parallax-cursor="60" src="${safeUrl(b.poster)}" alt="" aria-hidden="true" loading="lazy" decoding="async"><div class="film-piece" data-parallax="mid" data-parallax-y="150" data-parallax-small="30" data-parallax-cursor="90" data-parallax-tilt="9"><div class="film-art"><div class="film-paper" data-parallax="back" data-parallax-y="32" data-parallax-cursor="-24"><img src="${safeUrl(b.poster)}" alt="Pieza gráfica de House Studio: el mono con su té de burbujas" loading="lazy">${b.dots && b.paper ? `<img class="film-blank" data-src="${safeUrl(b.paper)}" alt="" aria-hidden="true">` : ""}</div></div>${b.dots && b.paper ? `<canvas class="film-dots" data-src="${safeUrl(b.dots)}" aria-hidden="true"></canvas><p class="film-hint" aria-hidden="true"><span class="for-mouse">Pasá el cursor por el mono</span><span class="for-touch">Tocá el mono</span></p>` : ""}</div></div></div>`;
     });
 
     // 6. Movimiento siempre activo, como configuración de este portafolio.
@@ -333,9 +353,29 @@
         document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0b0b0c' : '#f3f2ef');
     }
     paintTheme(root.dataset.theme || 'dark');
+    /* El tema nuevo se abre como un círculo desde el botón: se ve qué lo cambió y la pantalla no pega un salto de luz.
+       Con teclado cambia al instante; con "reducir movimiento" o sin View Transitions, también. Si se toca de nuevo a
+       mitad de camino, el primer cambio se completa y empieza el segundo: el último clic siempre gana. */
+    let themeShift = null;
+    function switchTheme(theme) {
+        themeShift?.skipTransition(); themeShift = null;
+        const still = matchMedia('(prefers-reduced-motion: reduce)').matches || window.HSPhysics?.byKeyboard();
+        if (still || !document.startViewTransition || !root.animate) { paintTheme(theme); return; }
+        const r = themeButton.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+        const reach = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+        // Mientras dura el círculo, los colores de la página cambian de golpe: si también se animaran debajo, habría que
+        // repintar todo en cada fotograma (y dentro del círculo se vería el tema a medias).
+        root.classList.add('theme-shift');
+        const shift = themeShift = document.startViewTransition(() => paintTheme(theme));
+        shift.ready.then(() => root.animate(
+            { clipPath: [`circle(${r.height / 2}px at ${x}px ${y}px)`, `circle(${reach}px at ${x}px ${y}px)`] },
+            { duration: 520, easing: 'cubic-bezier(.77, 0, .175, 1)', pseudoElement: '::view-transition-new(root)' },
+        )).catch(() => {});
+        shift.finished.finally(() => { if (themeShift === shift) { themeShift = null; root.classList.remove('theme-shift'); } });
+    }
     themeButton?.addEventListener('click', () => {
         const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-        explicitTheme = true; paintTheme(theme);
+        explicitTheme = true; switchTheme(theme);
         try { localStorage.setItem('house-studio-atmosphere-theme', theme); } catch {}
     });
     // El jardín abre en modo oscuro; el botón conserva la elección manual del visitante.
@@ -357,7 +397,8 @@
 
     // Apariciones al hacer scroll; MutationObserver incluye tarjetas nuevas tras filtrar.
     let observer = null;
-    const selectors = '.projects-carousel, .section-head, .film-layout';
+    // Solo los encabezados: el carrusel y el banner ya tienen su propio movimiento y no hace falta retrasarlos.
+    const selectors = '.section-head';
     function registerReveals() {
         if (!started || !observer) return;
         document.querySelectorAll(selectors).forEach(element => {

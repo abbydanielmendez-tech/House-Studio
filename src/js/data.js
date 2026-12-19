@@ -376,6 +376,9 @@ window.STUDIO = {
             id: "film-one",
             src: "",
             poster: "assets/wanted.webp",
+            // El mono de puntos (js/dot-art.js): mapa de la trama y papel sin el mono. Sin estas dos líneas queda la imagen fija.
+            dots: "assets/mono-puntos.webp",
+            paper: "assets/wanted-fondo.webp",
             eyebrow: "Diseño que se siente.",
             title: "house studio",
             caption: "Diseño que se siente. Ideas que funcionan.",

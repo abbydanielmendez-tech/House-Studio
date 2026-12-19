@@ -1,7 +1,7 @@
-// Aparición al hacer scroll.
-/* IntersectionObserver activa cada bloque solo al entrar en la pantalla. */
-.scroll-reveal { transition: opacity .75s ease, translate .75s cubic-bezier(.2,.7,.2,1); }
-.scroll-reveal:not(.is-visible) { opacity: 0; translate: 0 24px; }
+// Aparición de los encabezados de sección al hacer scroll (script.js: solo .section-head).
+// El carrusel y el banner no esperan: ya tienen movimiento propio y retrasarlos solo deja huecos al bajar rápido.
+.scroll-reveal { transition: opacity .5s var(--ease-out), translate .5s var(--ease-out); }
+.scroll-reveal:not(.is-visible) { opacity: 0; translate: 0 14px; }
 .scroll-reveal.is-visible { opacity: 1; translate: 0 0; }
 /* Si recibe foco con Tab, el contenido se muestra inmediatamente. */
 .scroll-reveal:focus-within { opacity: 1; translate: 0 0; }

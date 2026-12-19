@@ -2,18 +2,12 @@
 // Vive sobre el hero, que siempre es oscuro, por eso sus colores no dependen del tema.
 // Se escribe con prefijo header.nav para ganar a las reglas antiguas de _atmosphere / _responsive.
 //
-// EL MENÚ (referencia: componente "StaggeredDropDown" de React + Motion, en CSS y JS nativos):
+// EL MENÚ:
 //   · El botón muestra "Menú" y un icono de hamburguesa que se transforma en una X al abrir.
-//   · Al abrir, el panel se despliega desde arriba (scaleY 0 → 1) y DESPUÉS entran las opciones una tras otra
-//     (opacidad + desplazamiento desde arriba); cada icono aparece creciendo (scale 0 → 1), un instante después.
-//   · Al cerrar ocurre al revés: primero salen las opciones y al final se pliega el panel.
+//   · El panel nace del botón (crece apenas desde su esquina) y las opciones ya vienen puestas: un solo movimiento de
+//     180 ms. Es navegación: quien abre el menú quiere tocar una opción, no verlas llegar una por una.
+//   · Al cerrar es más rápido (120 ms) y mientras sale ya no tapa los clics de la página.
 //   js/site-menu.js solo cambia la clase .is-open y el atributo aria-expanded; todo el movimiento es CSS.
-//
-// VARIABLES (en .site-menu): --enter = lo que tarda el panel en desplegarse · --stagger = pausa entre opciones al
-// abrir · --stagger-out = pausa entre opciones al cerrar · --n = cantidad de opciones (el JS la ajusta sola).
-
-$spring: cubic-bezier(.2, .8, .2, 1);       // curva suave del sitio
-$pop: cubic-bezier(.34, 1.56, .64, 1);      // con un pequeño rebote, para los iconos
 
 header.nav {
     position: absolute; top: 0; left: 0; right: 0; z-index: 30; height: auto; padding-block: clamp(14px, 2.6vh, 26px);
@@ -29,12 +23,12 @@ header.nav {
 }
 
 /* 1. El contenedor y el botón */
-.site-menu { --enter: .3s; --stagger: .1s; --stagger-out: .05s; --n: 6; position: relative; }
+.site-menu { position: relative; }
 header.nav .menu-button {
     display: inline-flex; align-items: center; gap: 12px; margin: 0; padding: 11px 18px 11px 20px; cursor: pointer;
     border: 1px solid rgba(255, 255, 255, .12); border-radius: 999px; color: #fff; font: 600 13px/1 var(--font-text);
     background: rgba(20, 24, 28, .58); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
-    transition: background .25s ease, border-color .25s ease;
+    transition: background .2s ease, border-color .2s ease, scale var(--press);
     &:hover { background: rgba(255, 255, 255, .14); border-color: rgba(255, 255, 255, .3); }
     &:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 }
@@ -43,42 +37,32 @@ header.nav .menu-button {
 // Hamburguesa: dos líneas de distinto largo que, al abrir, se cruzan y forman una X.
 .menu-icon {
     position: relative; flex: none; width: 18px; height: 12px;
-    i { position: absolute; left: 0; height: 2px; border-radius: 2px; background: currentColor; transition: transform .38s $spring, width .38s $spring, top .38s $spring; }
-    i:nth-child(1) { top: 1px; width: 18px; }
-    i:nth-child(2) { top: 9px; width: 11px; }
+    i { position: absolute; left: 0; top: 5px; width: 18px; height: 2px; border-radius: 2px; background: currentColor; transition: transform .2s var(--ease-out); }
+    i:nth-child(1) { transform: translate(0, -4px) rotate(0) scaleX(1); }
+    i:nth-child(2) { transform: translate(-3.5px, 4px) rotate(0) scaleX(.61); }
 }
 .site-menu.is-open .menu-icon i {
-    top: 5px; width: 18px;
-    &:nth-child(1) { transform: rotate(45deg); }
-    &:nth-child(2) { transform: rotate(-45deg); }
+    &:nth-child(1) { transform: translate(0, 0) rotate(45deg) scaleX(1); }
+    &:nth-child(2) { transform: translate(0, 0) rotate(-45deg) scaleX(1); }
 }
 
-/* 2. El panel: cerrado = aplastado desde arriba e invisible; abierto = se despliega */
+/* 2. El panel: nace de la esquina del botón */
 header.nav .menu-panel {
     position: absolute; top: calc(100% + 12px); right: 0; z-index: 2; box-sizing: border-box;
     width: min(17rem, calc(100vw - 2rem)); margin: 0; padding: 8px; border-radius: 20px;
     background: rgba(13, 15, 18, .9); border: 1px solid rgba(255, 255, 255, .12);
     box-shadow: 0 34px 70px -28px rgba(0, 0, 0, .9); -webkit-backdrop-filter: blur(22px) saturate(1.2); backdrop-filter: blur(22px) saturate(1.2);
     display: block; font-size: 14px; color: #fff;
-    transform-origin: top; transform: scaleY(0); visibility: hidden;
-    // Al CERRAR: espera a que las opciones salgan (afterChildren) y entonces se pliega; visibility se oculta al final.
-    transition: transform .28s $spring calc(.26s + var(--n) * var(--stagger-out)), visibility 0s calc(.54s + var(--n) * var(--stagger-out));
+    transform-origin: calc(100% - 48px) -12px; transform: scale(.96); opacity: 0; visibility: hidden; pointer-events: none;
+    transition: transform .12s var(--ease-out), opacity .12s var(--ease-out), visibility 0s .12s;   // al CERRAR
     ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 2px; }
 }
 .site-menu.is-open .menu-panel {
-    transform: scaleY(1); visibility: visible;
-    transition: transform var(--enter) $spring, visibility 0s;   // al ABRIR: el panel va primero (beforeChildren)
+    transform: none; opacity: 1; visibility: visible; pointer-events: auto;
+    transition: transform .18s var(--ease-out), opacity .18s var(--ease-out), visibility 0s;         // al ABRIR
 }
 
-/* 3. Las opciones: cada una entra desde arriba con su retraso (--i = posición) */
-.menu-item {
-    opacity: 0; transform: translateY(-15px);
-    transition: opacity .25s ease calc(var(--i) * var(--stagger-out)), transform .25s ease calc(var(--i) * var(--stagger-out));
-}
-.site-menu.is-open .menu-item {
-    opacity: 1; transform: none;
-    transition-delay: calc(var(--enter) * .85 + var(--i) * var(--stagger));
-}
+/* 3. Las opciones: vienen con el panel, sin entrada propia */
 .menu-item--extra { margin-top: 6px; padding-top: 6px; border-top: 1px solid rgba(255, 255, 255, .1); }   // WhatsApp, separado del resto
 
 header.nav .menu-panel a {
@@ -93,14 +77,11 @@ header.nav .menu-panel a {
     @media (hover: hover) { &:hover { background: rgba(255, 255, 255, .1); color: #fff; } }
     &:active { background: rgba(255, 255, 255, .14); }
 }
-// El icono aparece creciendo (scale 0 → 1) y bajando un poco, justo después de que entra su opción.
 .menu-ico {
     display: inline-flex; flex: none; color: rgba(255, 255, 255, .6);
-    transform: scale(0) translateY(-7px);
-    transition: transform .3s $pop calc(var(--i) * var(--stagger-out)), color .2s ease;
+    transition: color .2s ease;
     svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 }
-.site-menu.is-open .menu-ico { transform: none; transition-delay: calc(var(--enter) * .85 + var(--i) * var(--stagger) + .12s), 0s; }
 header.nav .menu-panel a:focus-visible .menu-ico { color: #fff; }
 @media (hover: hover) { header.nav .menu-panel a:hover .menu-ico { color: #fff; } }
 
@@ -119,6 +100,6 @@ header.nav .menu-panel a:focus-visible .menu-ico { color: #fff; }
       (lo fija script.js). */
 @media (prefers-reduced-motion: reduce) {
     html:not([data-motion="on"]) {
-        .menu-button, .menu-icon i, .menu-panel, .menu-item, .menu-ico, .menu-panel a { transition-duration: .01ms !important; transition-delay: 0s !important; }
+        .menu-button, .menu-icon i, .menu-panel, .menu-ico, .menu-panel a { transition-duration: .01ms !important; transition-delay: 0s !important; }
     }
 }

@@ -16,15 +16,7 @@
     box-shadow:
         0 3px 5px #3024180a,
         0 16px 30px -14px #30241842;
-    transition:
-        transform 0.4s ease,
-        box-shadow 0.4s ease;
-}
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    html .project-cover:hover {
-        /* Elevación plana: la portada sube un poco y la sombra se abre. */
-        transform: translateY(-4px);
-        box-shadow: 0 6px 10px #3024180a, 0 26px 40px -14px #30241866;
-    }
+    /* El cursor «VER PROYECTO» ya anuncia el clic; la portada responde al presionarla (components/_press.scss). */
+    transition: scale var(--press);
 }
 

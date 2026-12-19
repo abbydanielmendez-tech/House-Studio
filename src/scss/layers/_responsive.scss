@@ -97,7 +97,7 @@
     dialog {
         padding: 27px;
     }
-    #dialog-content h2 {
+    :is(#dialog-content, .detail-copy) h2 {
         font-size: 31px;
     }
     .film {

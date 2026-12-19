@@ -1,0 +1,20 @@
+// PRESIONAR · la misma respuesta en todo lo que se toca: cede un 3 % en 160 ms. Confirma que la página escuchó.
+// Usa la propiedad `scale`, que se suma al `translate` del imán y al `transform` de las animaciones de entrada.
+// Cada componente incluye `scale var(--press)` en su propia lista de transiciones (--press está en layers/_editorial).
+
+:is(.nav-contact, .hero-cta, .hero-cta-arrow, .hero-card, .theme-toggle, .filters button, .brand-jump a, .project-cover, .carousel-next, .cs-next, .story-button, .hs-button, .vexpand):active { scale: .97; }
+// Las piezas pequeñas necesitan un poco más para que se note.
+:is(.menu-button, .carousel-arrow:not(:disabled), .vbtn, .dialog-close):active { scale: .94; }
+// Presionar la flecha de la tarjeta del hero o el carrusel mientras se arrastra no debe encoger la portada.
+.carousel-track.is-dragging .project-cover { scale: none; }
+
+// TECLADO · lo que se abre o cambia con el teclado es instantáneo (js/motion.js escribe data-input en <html>).
+html[data-input="keyboard"] {
+    .menu-panel, .menu-icon i, .vslide, .vtab, .vtab-more, #detail-dialog, #detail-dialog::backdrop { transition: none; }
+}
+
+// CAMBIO DE TEMA · el tema nuevo se abre en círculo desde su botón (script.js → switchTheme). El navegador no debe
+// sumar su propio fundido, y los clics pasan a la página aunque el círculo no haya terminado.
+html.theme-shift :is(*, *::before, *::after) { transition: none !important; }
+::view-transition { pointer-events: none; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }

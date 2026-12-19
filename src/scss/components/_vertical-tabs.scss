@@ -14,9 +14,9 @@
 //
 // ESTADOS que pone el JS y que este archivo dibuja:
 //   .vtab.is-active ........ pestaña activa (descripción abierta, barra de progreso)
-//   .vslide.is-parked ...... diapositiva esperando ARRIBA (invisible)
+//   .vslide ................ diapositiva oculta, arriba o abajo del marco según data-side
 //   .vslide.is-active ...... diapositiva visible
-//   .vslide.is-leaving ..... diapositiva saliendo hacia ABAJO
+//   .vslide.is-leaving ..... la que acaba de salir: hacia arriba al avanzar, hacia abajo al retroceder
 //   .vtabs[data-autoplay] .. "on" (avanza solo) | "off" (en pausa) | "static" (sin movimiento)
 
 $slide: cubic-bezier(.32, .72, 0, 1);   // deslizamiento de la galería (0,34 s, igual que el original)
@@ -116,11 +116,10 @@ $open: cubic-bezier(.23, 1, .32, 1);    // despliegue de la descripción (0,3 s)
 // Diapositivas: cada una ocupa todo el marco y se mueve con transform (ver "estados" arriba).
 .vslide {
     position: absolute; inset: 0; overflow: hidden; border-radius: inherit; cursor: pointer;
-    transform: translateY(-100%); visibility: hidden;                  // por defecto: aparcada arriba
+    transform: translateY(100%); visibility: hidden;                   // por defecto: espera abajo, como la siguiente de la lista
     transition: transform var(--vslide-time) $slide, visibility 0s var(--vslide-time);   // visibility se oculta al FINAL de la salida
     &.is-active { transform: none; visibility: visible; transition: transform var(--vslide-time) $slide, visibility 0s; }
-    &.is-leaving { transform: translateY(100%); }                      // sale hacia abajo
-    &.is-parked { transition: none; }                                  // vuelve arriba de golpe, sin animar
+    &[data-side="above"]:not(.is-active) { transform: translateY(-100%); }
 }
 // La imagen se ve COMPLETA (contain): son logos y láminas que no deben recortarse. Detrás, una copia desenfocada
 // de la misma imagen rellena el marco con sus propios colores (así nunca quedan franjas vacías).
@@ -155,8 +154,7 @@ $open: cubic-bezier(.23, 1, .32, 1);    // despliegue de la descripción (0,3 s)
     display: inline-flex; align-items: center; justify-content: center; margin: 0; padding: 0; cursor: pointer;
     border: 1px solid color-mix(in srgb, var(--line) 85%, transparent); color: var(--ink);
     background: color-mix(in srgb, var(--paper) 80%, transparent); backdrop-filter: blur(12px);
-    transition: background-color .2s ease, transform .15s ease;
-    &:active { transform: scale(.9); }
+    transition: background-color .2s ease, scale var(--press);
     @media (hover: hover) { &:hover { background: var(--paper); } }
     &:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 }

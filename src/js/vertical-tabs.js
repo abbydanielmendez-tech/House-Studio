@@ -4,8 +4,8 @@
 
    · A la izquierda, una lista de pestañas numeradas (/01, /02…). La activa muestra su descripción desplegada y una
      barra de progreso que se llena en 5 s; al llenarse, pasa sola a la siguiente (avance automático).
-   · A la derecha, una galería: al cambiar de pieza, la imagen nueva entra deslizándose desde ARRIBA mientras la anterior
-     sale hacia ABAJO (0,34 s). Los botones ‹ › cambian de pieza; hacer clic en la imagen avanza a la siguiente.
+   · A la derecha, una galería: al cambiar de pieza, la imagen nueva empuja a la anterior en el sentido de la lista: al avanzar
+     entra desde abajo, al retroceder desde arriba (0,34 s). Los botones ‹ › cambian de pieza; hacer clic en la imagen avanza a la siguiente.
    · Al pasar el mouse sobre la galería se pausa el avance (la barra vuelve a 0 y reinicia al salir).
 
    Quién hace qué (para no perderse):
@@ -16,9 +16,9 @@
                       avance automático. Lo expresa con clases y atributos que el CSS ya sabe dibujar.
 
    Cómo se mueve la galería (idea clave): cada diapositiva está siempre en uno de tres estados:
-        is-parked  → "aparcada" ARRIBA (translateY(-100%)), invisible, esperando su turno
+        (ninguno)  → oculta, arriba o abajo del marco según data-side, esperando su turno
         is-active  → visible en su sitio (translateY(0)); es la que se ve
-        is-leaving → saliendo hacia ABAJO (translateY(100%)); al terminar vuelve a is-parked (salto instantáneo)
+        is-leaving → la que acaba de salir, hacia el lado contrario al que entra la nueva
    Cambiar de pieza es solo cambiar esas clases; el CSS hace la transición. Si se hace clic muy rápido, la diapositiva
    que va a medio camino se re-dirige desde donde esté (comportamiento natural de las transiciones CSS).
 
@@ -39,7 +39,6 @@
     const media = query => (typeof matchMedia === 'function' ? matchMedia(query) : { matches: false });
     const reduce = media('(prefers-reduced-motion: reduce)');
     const calm = () => reduce.matches && html.dataset.motion !== 'on';   // misma regla que el resto del sitio
-    const PARK_FALLBACK = 700;   // ms: red de seguridad por si una transición no llega a emitir transitionend
 
     function mount(root) {
         if (!root || root.dataset.vtabsReady) return;
@@ -65,17 +64,22 @@
         }
 
         /* 2. Cambiar de pieza: solo clases y atributos (el CSS anima). */
-        function park(slide) {
-            if (slide.classList.contains('is-leaving')) { slide.classList.remove('is-leaving'); slide.classList.add('is-parked'); }
-        }
-        function select(next) {
+        // La lista va de arriba hacia abajo, y la galería la acompaña: avanzar empuja hacia arriba, retroceder hacia abajo.
+        function select(next, forward = next > index) {
             if (next === index) return;
             const leaving = slides[index], entering = slides[next];
+            // Si está oculta se coloca de su lado sin que se vea; si todavía iba saliendo, vuelve desde donde esté.
+            if (getComputedStyle(entering).visibility === 'hidden') {
+                entering.style.transition = 'none';
+                entering.dataset.side = forward ? 'below' : 'above';
+                void entering.offsetHeight;
+                entering.style.transition = '';
+            }
+            slides.forEach(slide => slide.classList.remove('is-leaving'));
             leaving.classList.remove('is-active');
             leaving.classList.add('is-leaving');
+            leaving.dataset.side = forward ? 'above' : 'below';
             leaving.setAttribute('aria-hidden', 'true');
-            setTimeout(() => park(leaving), PARK_FALLBACK);
-            entering.classList.remove('is-parked', 'is-leaving');
             entering.classList.add('is-active');
             entering.setAttribute('aria-hidden', 'false');
             tabs.forEach((tab, i) => {
@@ -92,12 +96,8 @@
                 expand.hidden = tabs[next].dataset.expand === '0';   // los pasteles se amplían uno por uno, no en conjunto
             }
         }
-        const step = delta => select((index + delta + count) % count);
+        const step = delta => select((index + delta + count) % count, delta > 0);
 
-        // Cuando la diapositiva termina de salir, vuelve arriba sin animación (queda lista para su próximo turno).
-        slides.forEach(slide => slide.addEventListener('transitionend', event => {
-            if (event.target === slide && event.propertyName === 'transform') park(slide);
-        }));
         // La barra de progreso de la pestaña activa terminó de llenarse → siguiente pieza.
         root.addEventListener('animationend', event => {
             if (event.animationName === 'vtab-fill' && event.target.closest('.vtab') === tabs[index]) step(1);

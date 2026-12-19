@@ -133,7 +133,11 @@ d.querySelector('#dialog-content .cs-next').click();
 assert(dialogBox.open,'El siguiente caso cerró la ventana');
 assert.equal(d.querySelector('#dialog-content h2').textContent,w.STUDIO.projects[1].title);
 assert.notEqual(firstTitle,w.STUDIO.projects[1].title);
+// Detrás de la ficha, el carrusel la acompaña: al cerrar, la imagen vuelve a la tarjeta del proyecto que se estaba viendo.
+assert.equal(d.querySelector('#projects .project.is-active .project-cover').dataset.project,w.STUDIO.projects[1].id);
 d.querySelector('.dialog-close').click();
+assert(!dialogBox.open,'La ficha no se cerró en el acto');
+d.querySelector('.carousel-dot').click();
 // Un proyecto sin dirección pública no muestra enlaces vacíos, ni en la tarjeta ni en su ficha.
 // Las fichas se recorren con "Siguiente proyecto": un clic en una tarjeta que no está al centro solo mueve el carrusel.
 d.querySelector('#projects .story-button').click();
@@ -145,6 +149,11 @@ for (const project of w.STUDIO.projects) {
  d.querySelector('#dialog-content .cs-next').click();
 }
 d.querySelector('.dialog-close').click();
+// El mono de puntos: lienzo, mapa y papel, con la pieza original debajo por si algo falla.
+const dots=d.querySelector('#film-one .film-dots');
+assert(dots,'Falta el lienzo del mono');assert.equal(dots.getAttribute('aria-hidden'),'true');
+for(const file of [dots.dataset.src,d.querySelector('#film-one .film-blank').dataset.src]) await fs.access(path.join('dist',file));
+assert(d.querySelector('#film-one .film-paper img').alt,'La pieza original perdió su descripción');
 // Cada tarjeta del carrusel lleva su número y su color para el halo.
 assert.equal(d.querySelectorAll('#projects .project .cs-index').length,w.STUDIO.projects.length);
 for (const card of d.querySelectorAll('#projects .project')) assert(/^#[0-9a-f]{6}$/i.test(card.dataset.color));
