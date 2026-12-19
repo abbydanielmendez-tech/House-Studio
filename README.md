@@ -36,7 +36,7 @@ No necesitás instalar Gulp globalmente ni usar Live Sass Compiler. Evitá abrir
 | `src/scss/components/` | Un archivo por componente: proyectos, filtros, pestañas verticales (`_vertical-tabs`), contacto, modal, marquee, branding… `_hover-fx` reúne los hovers. |
 | `src/scss/scenes/` | Intro (`_intro`, `_intro-3d`), hero con video (`_hero`) y hero antiguo (`_hero-legacy*`). |
 | `src/scss/layers/` | Capas que sobrescriben a las anteriores: `_responsive`, `_atmosphere` (emite las paletas) y `_editorial` (**acabado visual vigente**). |
-| `src/js/data.js` | Ocho proyectos, tecnologías, historias y piezas de marca. |
+| `src/js/data.js` | Proyectos, tecnologías, historias y piezas de marca. |
 | `src/js/vertical-tabs.js` | Pestañas verticales de los casos de marca: estado, avance automático y pausas (ver abajo). Se carga antes de `script.js`. |
 | `src/js/site-menu.js` | Menú desplegable de la cabecera (abre/cierra y accesibilidad). Se carga antes de `script.js`. |
 | `src/js/flip-links.js` | Prepara las letras de los enlaces grandes del pie (efecto "flip"). Se carga antes de `script.js`. |
@@ -65,7 +65,7 @@ Todo el acabado vive en `src/scss/layers/_editorial.scss`, la última capa antes
 - **Licencia de Lemon Milk:** gratis para uso personal. Para uso comercial su autor pide una donación (ver `src/fonts/LEMON-MILK-LICENCIA.txt`).
 - **Ritmo:** cada sección abre con una línea fina, la etiqueta numerada y el título. Separación vertical: `--space-section`.
 - **Cabecera:** fija. Sobre el hero es transparente; al pasarlo toma el fondo del tema, se esconde al bajar y vuelve al subir. La línea inferior muestra el avance de la lectura. El menú marca la sección en pantalla. Lógica en `js/site-menu.js`.
-- **Proyectos:** cada tarjeta muestra su número (`01 / 11`), y debajo del carrusel aparece "Siguiente: …". Con mouse, un cursor circular indica "ARRASTRA" o "VER PROYECTO". El botón "Ver proyecto" abre una ficha con disciplina, herramientas, sitio, captura, proceso en pasos numerados y "Siguiente proyecto", que pasa al próximo sin cerrar la ventana. Todo sale de `data.js` (`projectDetail()` en `script.js`).
+- **Proyectos:** cada tarjeta muestra su número (`01 / 13`), y debajo del carrusel aparece "Siguiente: …". Con mouse, un cursor circular indica "ARRASTRA" o "VER PROYECTO". El botón "Ver proyecto" abre una ficha con disciplina, herramientas, sitio, captura, proceso en pasos numerados y "Siguiente proyecto", que pasa al próximo sin cerrar la ventana. Todo sale de `data.js` (`projectDetail()` en `script.js`).
 - **Carga de imágenes:** las portadas y galerías aparecen con un fundido al terminar de cargar (clase `.is-loaded`). Sin JavaScript se ven siempre.
 
 ## Parallax por capas
@@ -180,7 +180,7 @@ Las imágenes transparentes se convierten a WebP sin pérdida y conservan su can
 
 ### Capturas de los proyectos
 
-Las ocho capturas (`ProyectoMusica.png`, `FrontEnd.png`, `BlogCafe.png`, `BienesRaices.png`, `PizzeriaAbbytos.png`, `EpicBurguer.png`, `Nebulatte.png`, `Carmencita.png`) viven en `src/images/` y `data.js` ya apunta a su versión `.webp`. Si falta alguna, la compilación muestra una portada editorial y lo avisa en `reports/build.json`.
+Cada proyecto tiene su captura en `src/images/` (unos 1890 × 1078 px) y `data.js` apunta a su versión `.webp`. Si un proyecto todavía no está en línea, dejá su `url` vacía: la tarjeta y la ficha no muestran enlaces, y la cifra de proyectos publicados no lo cuenta. Si falta alguna, la compilación muestra una portada editorial y lo avisa en `reports/build.json`.
 
 ### Cambiar el fondo de carga
 

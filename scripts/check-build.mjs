@@ -134,6 +134,17 @@ assert(dialogBox.open,'El siguiente caso cerró la ventana');
 assert.equal(d.querySelector('#dialog-content h2').textContent,w.STUDIO.projects[1].title);
 assert.notEqual(firstTitle,w.STUDIO.projects[1].title);
 d.querySelector('.dialog-close').click();
+// Un proyecto sin dirección pública no muestra enlaces vacíos, ni en la tarjeta ni en su ficha.
+// Las fichas se recorren con "Siguiente proyecto": un clic en una tarjeta que no está al centro solo mueve el carrusel.
+d.querySelector('#projects .story-button').click();
+for (const project of w.STUDIO.projects) {
+ const card=d.querySelector(`#projects .story-button[data-project="${project.id}"]`).parentElement,links=project.url?1:0;
+ assert.equal(card.querySelectorAll('a').length,links,`Enlace de la tarjeta: ${project.id}`);
+ assert.equal(d.querySelector('#dialog-content h2').textContent,project.title);
+ assert.equal(d.querySelectorAll('#dialog-content .cs-foot a').length,links,`Enlace de la ficha: ${project.id}`);
+ d.querySelector('#dialog-content .cs-next').click();
+}
+d.querySelector('.dialog-close').click();
 // Cada tarjeta del carrusel lleva su número y su color para el halo.
 assert.equal(d.querySelectorAll('#projects .project .cs-index').length,w.STUDIO.projects.length);
 for (const card of d.querySelectorAll('#projects .project')) assert(/^#[0-9a-f]{6}$/i.test(card.dataset.color));

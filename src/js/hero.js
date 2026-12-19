@@ -105,7 +105,7 @@
     /* ---------- 2. Cifras desde data.js ---------- */
     const data = window.STUDIO || {};
     const techSet = new Set((data.projects || []).flatMap(project => project.tech || []).map(tech => tech.toLowerCase().replace(/^html5$/, 'html')));
-    const stats = { projects: (data.projects || []).length, brands: (data.brands || []).length, tech: techSet.size };
+    const stats = { projects: (data.projects || []).filter(project => project.url).length, brands: (data.brands || []).length, tech: techSet.size };
     const statEls = $$('[data-stat]');
     statEls.forEach(el => { if (stats[el.dataset.stat]) el.textContent = `${stats[el.dataset.stat]}+`; });
 

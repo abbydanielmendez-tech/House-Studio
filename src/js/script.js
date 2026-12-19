@@ -120,7 +120,7 @@
             ${p.image ? `<figure class="cs-figure" style="--cs-color:${colorOf(p)}"><img src="${safeUrl(p.image)}" alt="Captura de ${esc(p.title)}" decoding="async"></figure>` : ""}
             <ol class="cs-steps">${p.story.map((s) => `<li><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></li>`).join("")}</ol>
             <div class="cs-foot">
-                <a class="hs-button" href="${safeUrl(p.url)}" target="_blank" rel="noopener noreferrer">Visitar sitio ↗</a>
+                ${host ? `<a class="hs-button" href="${safeUrl(p.url)}" target="_blank" rel="noopener noreferrer">Visitar sitio ↗</a>` : ""}
                 ${next && next !== p ? `<button type="button" class="cs-next" data-next-project="${esc(next.id)}"><small>SIGUIENTE PROYECTO</small><span>${esc(next.title)} →</span></button>` : ""}
             </div>`,
         );
@@ -152,7 +152,7 @@
                 (p, i) => `<article class="project" data-color="${colorOf(p)}" data-title="${esc(p.title)}">
       <button class="project-cover" style="--cover-color:${colorOf(p)}" data-project="${esc(p.id)}" aria-label="Ver proyecto: ${esc(p.title)}">
         ${p.image ? `<img src="${safeUrl(p.image)}" alt="Captura de ${esc(p.title)}" loading="lazy" decoding="async">` : `<div class="cover-art cover-${esc(p.cover)}"><small>HOUSE-STUDIO / ${String(i + 1).padStart(2, "0")}</small><strong>${esc(p.coverTitle)}</strong><small class="cover-credit">PORTADA EDITORIAL · ${esc(p.title)}</small></div>`}
-      </button><div class="project-info"><p class="cs-index" aria-hidden="true"><b>${pad(projects.indexOf(p) + 1)}</b> / ${pad(projects.length)}</p><div class="project-meta"><span>${esc(p.label)}</span><span>↗</span></div><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p>${tags(p.tech)}<div class="project-actions"><button type="button" class="story-button" data-project="${esc(p.id)}">Ver proyecto ↗</button><a href="${safeUrl(p.url)}" target="_blank" rel="noopener noreferrer">Visitar web ↗</a></div></div></article>`,
+      </button><div class="project-info"><p class="cs-index" aria-hidden="true"><b>${pad(projects.indexOf(p) + 1)}</b> / ${pad(projects.length)}</p><div class="project-meta"><span>${esc(p.label)}</span><span>↗</span></div><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p>${tags(p.tech)}<div class="project-actions"><button type="button" class="story-button" data-project="${esc(p.id)}">Ver proyecto ↗</button>${hostOf(p.url) ? `<a href="${safeUrl(p.url)}" target="_blank" rel="noopener noreferrer">Visitar web ↗</a>` : ""}</div></div></article>`,
             )
             .join("");
         enhanceIconography($("#projects"));

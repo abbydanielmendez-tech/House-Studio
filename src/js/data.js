@@ -21,7 +21,7 @@ window.STUDIO = {
     // cover: clase de portada editorial ('festival', 'store', 'cafe', etc.).
     // coverTitle: título de esa portada; \n introduce un salto de línea.
     // color: color hexadecimal de respaldo. image: captura real o '' si no hay.
-    // url: enlace público del proyecto. tech: herramientas verificadas.
+    // url: enlace público del proyecto, o '' si todavía no está en línea (no se muestran enlaces). tech: herramientas verificadas.
     // summary: resumen de la tarjeta. story: pasos mostrados en el modal.
     // tech vacío significa que la ficha técnica está pendiente de completar.
     projects: [
@@ -310,8 +310,60 @@ window.STUDIO = {
                     text: "Una web de restaurante con un diseño limpio y funcional.",
                 },
             ],
-        }
-         
+        },
+        // PROYECTO: Lumus Pizzería.
+        {
+            id: "lumus",
+            title: "Lumus Pizzería",
+            label: "Gastronomía",
+            category: "web",
+            cover: "lumus",
+            coverTitle: "ENCENDÉ\nEL ANTOJO.",
+            color: "#c5112f",
+            image: "assets/Lumus.webp",
+            url: "https://lumuspizzeria.netlify.app/",
+            tech: ["HTML", "CSS", "JavaScript", "Vite", "GSAP"],
+            summary: "Una pizzería de Turrialba donde cada pizza tiene su propio color.",
+            story: [
+                { title: "La idea", text: "Llevar a la web a LUMUS, una pizzería de La Suiza de Turrialba." },
+                {
+                    title: "La construcción",
+                    text: "Trabajé con HTML, CSS y JavaScript sobre Vite, con GSAP y Lenis para las animaciones que siguen el scroll.",
+                },
+                {
+                    title: "El proyecto",
+                    text: "Una carta animada, un espacio para armar tu pizza y los combos, con pedidos por WhatsApp.",
+                },
+            ],
+        },
+        // PROYECTO: AUREN. Al publicarla, poné su dirección en url y aparecen los enlaces.
+        {
+            id: "auren",
+            title: "AUREN",
+            label: "Perfumería & tienda en línea",
+            category: "web",
+            cover: "auren",
+            coverTitle: "CADA PERFUME\nES UN MUNDO.",
+            color: "#c6aa78",
+            image: "assets/Auren.webp",
+            url: "",
+            tech: ["Astro", "TypeScript", "Express", "PostgreSQL", "GSAP"],
+            summary: "Una tienda de perfumes donde cada fragancia es un mundo.",
+            story: [
+                {
+                    title: "La idea",
+                    text: "Crear una tienda de perfumes para Costa Rica donde cada frasco flota en su propio color, rodeado de sus ingredientes.",
+                },
+                {
+                    title: "La construcción",
+                    text: "Utilicé Astro y TypeScript para las páginas, Express y PostgreSQL para el servidor y los datos, y GSAP para el movimiento.",
+                },
+                {
+                    title: "El proyecto",
+                    text: "Catálogo, buscador, cuentas, bolsa, pedidos, inventario y panel de administración. Los precios y las existencias son de demostración.",
+                },
+            ],
+        },
     ],
     // 02. BANNERS ENTRE SECCIONES.
     // id debe coincidir con el id del contenedor en index.html.
