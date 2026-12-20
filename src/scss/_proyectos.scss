@@ -8,6 +8,7 @@
 .fila__mas { overflow: clip; }
 .fila__caja { display: grid; grid-template-columns: 58% 1fr; gap: 3vw; padding: clamp(18px, 2.3vw, 46px) var(--m) clamp(50px, 6vw, 120px); figure { aspect-ratio: 16 / 9; overflow: clip; background: #111; align-self: start; img { width: 100%; height: 100%; object-fit: cover; object-position: top; } } }
 .fila__txt { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; dl { display: grid; gap: 14px; } dt { color: var(--gris); font-size: 14px; } dd { font-weight: 400; text-wrap: pretty; } }
+.fila__botones { display: flex; flex-wrap: wrap; gap: 12px; }
 .fila__frase { font-size: clamp(24px, 2.22vw, 46px); line-height: 1.16; letter-spacing: -.025em; text-wrap: balance; } .fila__tec, .fila__pronto { color: var(--gris); }
 .marcas-lista { padding: clamp(80px, 9vw, 180px) 0 clamp(60px, 6vw, 120px); > .titulo { margin-inline: var(--m); } }
 .marca-caso { padding-top: clamp(50px, 6vw, 120px); scroll-margin-top: 20px; header { display: grid; grid-template-columns: 1.3fr 1.6fr auto; gap: 24px 40px; align-items: start; padding: 22px var(--m) 30px; border-top: 1px solid var(--linea-clara); } h3 { font-size: var(--t-fila); line-height: 1.1; letter-spacing: -.035em; } p { font-weight: 400; color: var(--gris-claro); max-width: 36em; text-wrap: pretty; } }

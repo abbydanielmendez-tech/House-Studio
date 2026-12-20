@@ -16,7 +16,7 @@ import { createHash } from 'node:crypto';
 const { series, parallel, watch } = gulp;
 const server = browserSync.create();
 let production = true;
-const JS_FILES = ['base.js','cabecera.js','cursor.js','viaje.js','marcos.js','tablas.js','proceso.js','voces.js','preguntas.js','piezas.js','pie.js'];
+const JS_FILES = ['base.js','cabecera.js','cursor.js','viaje.js','marcos.js','tablas.js','proceso.js','voces.js','preguntas.js','piezas.js','caso.js','pie.js'];
 // Librerías de movimiento: GSAP (licencia gratuita de GSAP) y Lenis (MIT). Van antes del código propio.
 const VENDOR = ['node_modules/gsap/dist/gsap.min.js','node_modules/lenis/dist/lenis.min.js'];
 // WhatsApp del estudio: se escribe una sola vez y llega a todas las páginas.
@@ -193,7 +193,7 @@ const plantillas={
                         <summary data-foto="../${chica(esc(p.image))}"><b>${esc(p.title)}</b><span>${esc(p.label)}</span><em>${esc(p.tech.slice(0,3).join(', ')||'Contenido y SEO')}</em></summary>
                         <div class="fila__mas"><div class="fila__caja">
                             <figure><img src="../${chica(esc(p.image))}" srcset="../${chica(esc(p.image))} 800w, ../${esc(p.image)} 1896w" sizes="(max-width:800px) 100vw, 56vw" width="1896" height="1078" alt="Captura de ${esc(p.title)}" loading="lazy" decoding="async" /></figure>
-                            <div class="fila__txt"><p class="fila__frase">${esc(p.summary)}</p><dl>${p.story.map(s=>`<div><dt>${esc(s.title)}</dt><dd>${esc(s.text)}</dd></div>`).join('')}</dl>${p.tech.length?`<p class="fila__tec">${p.tech.map(esc).join(', ')}</p>`:''}${p.url?`<a class="boton" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Visitar el sitio</a>`:'<p class="fila__pronto">Todavía no está en línea.</p>'}</div>
+                            <div class="fila__txt"><p class="fila__frase">${esc(p.summary)}</p><dl>${p.story.map(s=>`<div><dt>${esc(s.title)}</dt><dd>${esc(s.text)}</dd></div>`).join('')}</dl>${p.tech.length?`<p class="fila__tec">${p.tech.map(esc).join(', ')}</p>`:''}${p.url?`<p class="fila__botones"><a class="boton" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Visitar el sitio</a>${p.caso?`<a class="boton boton--linea" href="__BASE__${esc(p.caso)}">Ver el backend</a>`:''}</p>`:'<p class="fila__pronto">Todavía no está en línea.</p>'}</div>
                         </div></div>
                     </details></article>`).join(''),
     marcas:d=>d.brands.map(b=>`
@@ -234,6 +234,7 @@ export async function html() {
     for (const file of await fs.readdir('src/partes')) partes[path.basename(file,'.html')]=(await fs.readFile(path.join('src/partes',file),'utf8')).trim();
     await renderPage('src/index.html','dist/index.html',hash,datos);
     await renderPage('src/proyectos.html','dist/proyectos/index.html',hash,datos);
+    await renderPage('src/auren.html','dist/proyectos/auren/index.html',hash,datos);
     await renderPage('src/arreglo-web.html','dist/arreglo-web/index.html',offerHash,datos);
     if (!SITE_URL.trim()) console.warn('SITE_URL vacío: la vista previa al compartir saldrá sin imagen. Define SITE_URL en gulpfile.js y recompila.');
     // Caché del navegador (Netlify lee dist/_headers). CSS y JS llevan ?v=<hash>: cambian de URL

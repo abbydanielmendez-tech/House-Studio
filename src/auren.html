@@ -1,0 +1,279 @@
+<!doctype html>
+<!-- HOUSE STUDIO · AUREN POR DENTRO (src/auren.html → dist/proyectos/auren/index.html). El backend de la tienda: cifras y fragmentos del código real,
+     fotos del panel con datos de prueba y una consola que consulta la API publicada (src/js/caso.js). -->
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <meta name="theme-color" content="#000000" />
+        <meta name="color-scheme" content="dark" />
+        <meta name="description" content="Cómo funciona por dentro AUREN, la tienda de perfumes de House Studio: API con Express, PostgreSQL, pedidos, inventario, panel de administración, seguridad y pruebas automáticas." />
+        <title>AUREN por dentro — House Studio</title>
+        <meta property="og:type" content="article" />
+        <meta property="og:site_name" content="House Studio" />
+        <meta property="og:locale" content="es_CR" />
+        <meta property="og:title" content="AUREN por dentro — House Studio" />
+        <meta property="og:description" content="El backend de una tienda en línea: API, base de datos, panel y pruebas." />
+        <meta name="twitter:card" content="summary_large_image" />
+        <!--social-url-->
+        <link rel="canonical" href="__SITE_URL__/proyectos/auren/" />
+        <meta property="og:url" content="__SITE_URL__/proyectos/auren/" />
+        <meta property="og:image" content="__SITE_URL__/assets/og-image.jpg" />
+        <!--/social-url-->
+        <script>document.documentElement.classList.add('js')</script>
+        <link rel="preload" as="font" href="../../assets/fonts/mona-sans.woff2" type="font/woff2" crossorigin />
+        <link rel="stylesheet" href="../../css/app.min.css?v=__ASSET_VERSION__" />
+        <link rel="icon" href="../../assets/icono.svg" type="image/svg+xml" />
+        <script src="../../js/app.min.js?v=__ASSET_VERSION__" defer></script>
+    </head>
+    <body class="pagina">
+        <!--parte:sprite-->
+        <!--parte:cabecera-->
+        <main id="contenido">
+            <section class="caso-portada">
+                <nav class="caso__migas" aria-label="Estás en"><a href="../">Proyectos</a><span aria-hidden="true">/</span><a href="../#auren">AUREN</a></nav>
+                <h1 class="gigante" data-sube>AUREN<br>por dentro</h1>
+                <div class="caso-portada__pie">
+                    <p class="caso__intro">Detrás de la tienda de perfumes hay un servidor propio: una API, una base de datos, cuentas, pedidos, inventario y un panel de administración. Acá está cómo funciona, con el código real y una consola que le habla a la tienda publicada.</p>
+                    <div class="caso__botones"><a class="boton" href="#api">Probar la API</a><a class="boton boton--linea" href="https://auren-3fcx.onrender.com/" target="_blank" rel="noopener noreferrer">Visitar la tienda</a></div>
+                </div>
+                <dl class="cifras">
+                    <div><dt>rutas en la API</dt><dd>82</dd></div>
+                    <div><dt>tablas en PostgreSQL</dt><dd>25</dd></div>
+                    <div><dt>pruebas automáticas</dt><dd>42</dd></div>
+                    <div><dt>pantallas de administración</dt><dd>18</dd></div>
+                </dl>
+            </section>
+
+            <section class="caso-sec mapa" aria-labelledby="t-mapa">
+                <header class="caso__cab"><h2 class="titulo" id="t-mapa" data-sube>Cómo está<br>armada</h2><p class="caso__nota">Un solo programa de Node.js arma las páginas y atiende la API. Así cabe en el servidor gratuito de 512 MB donde está publicada.</p></header>
+                <div class="mapa__plano" data-mapa>
+                    <div class="nodo" style="--n:0"><small>01</small><b>Navegador</b><p>Recibe cada página ya armada y un poco de JavaScript para la bolsa, los filtros y el buscador.</p></div>
+                    <i class="mapa__flecha" style="--n:1" aria-hidden="true"></i>
+                    <div class="nodo" style="--n:1"><small>02</small><b>Cloudflare y Render</b><p>Conexión segura, compresión y el servidor, en Virginia, Estados Unidos.</p></div>
+                    <i class="mapa__flecha" style="--n:2" aria-hidden="true"></i>
+                    <div class="nodo nodo--centro" style="--n:2"><small>03</small><b>Node.js</b><ul><li><b>Astro</b> arma cada página en el servidor.</li><li><b>Express</b> atiende <code>/api/v1</code>: 82 rutas.</li><li><b>Tareas</b> envían los correos y borran datos vencidos.</li></ul></div>
+                    <i class="mapa__flecha" style="--n:3" aria-hidden="true"></i>
+                    <div class="nodo" style="--n:3"><small>04</small><b>PostgreSQL</b><p>25 tablas, con Drizzle ORM y migraciones versionadas.</p></div>
+                </div>
+                <ul class="mapa__lados">
+                    <li><b>Fotos.</b> En el disco del servidor o en un almacenamiento compatible con S3. Cambiar de uno a otro es una variable.</li>
+                    <li><b>Correo.</b> Por SMTP, con cola y reintentos. Sin proveedor, quedan anotados y se reenvían desde el panel.</li>
+                    <li><b>Pagos.</b> SINPE Móvil y transferencia, confirmados desde el panel. La pasarela de tarjeta tiene su lugar listo.</li>
+                </ul>
+            </section>
+
+            <section class="caso-sec compra claro" aria-labelledby="t-compra">
+                <header class="caso__cab"><h2 class="titulo" id="t-compra" data-sube>Una compra,<br>de principio a fin</h2><p class="caso__nota">Lo que hace el servidor cuando alguien toca «Hacer el pedido». Son fragmentos del código real; los puntos suspensivos marcan lo que se omitió.</p></header>
+                <ol class="compra__pasos">
+                <li class="compra__paso">
+                    <div class="compra__txt"><small>01</small><h3>La misma compra no se cobra dos veces</h3><p>Cada compra llega con una clave única en la cabecera <code>Idempotency-Key</code>. Si la persona toca dos veces o se le cae la conexión, el servidor devuelve el pedido que ya existe en vez de crear otro. Si dos envíos llegan al mismo tiempo, la base rechaza el repetido y los dos reciben el mismo pedido.</p></div>
+                    <div class="compra__codigo"><figure class="codigo"><figcaption>server/servicios/pedidos.ts</figcaption><pre tabindex="0"><code><span class="pc">export</span> <span class="pc">async</span> <span class="pc">function</span> crearPedido(
+  ctx: Contexto, d: DatosPedido, clave: string,
+): Promise&lt;…&gt; {
+  <span class="pc">const</span> repetido = <span class="pc">async</span> () =&gt; {
+    <span class="pc">const</span> [p] = <span class="pc">await</span> bd.select().from(pedidos)
+      .where(eq(pedidos.claveIdempotencia, clave));
+    …
+  };
+  <span class="pc">const</span> previo = <span class="pc">await</span> repetido();
+  <span class="pc">if</span> (previo) <span class="pc">return</span> previo;
+  <span class="pc">try</span> {
+    <span class="pc">return</span> {
+      pedido: <span class="pc">await</span> bd.transaction((tx) =&gt; guardar(tx, ctx, d, clave)),
+      nuevo: true,
+    };
+  } <span class="pc">catch</span> (e: any) {
+    <span class="co">// Dos envíos simultáneos de la misma compra:</span>
+    <span class="co">// gana el primero y ambos reciben ese pedido.</span>
+    <span class="pc">if</span> ((e?.cause?.code ?? e?.code) === <span class="tx">'23505'</span> || e?.codigo === <span class="tx">'BOLSA_VACIA'</span>) {
+      <span class="pc">const</span> otro = <span class="pc">await</span> repetido();
+      <span class="pc">if</span> (otro) <span class="pc">return</span> otro;
+    }
+    <span class="pc">throw</span> e;
+  }
+}</code></pre></figure></div>
+                </li>
+                <li class="compra__paso">
+                    <div class="compra__txt"><small>02</small><h3>Todo o nada, sin bloqueos cruzados</h3><p>El pedido se guarda en una sola transacción de PostgreSQL: o queda completo o no queda nada. Antes de tocar las existencias se bloquean las presentaciones compradas, siempre en el mismo orden. Así dos personas no se venden la última unidad ni se traban entre sí.</p></div>
+                    <div class="compra__codigo"><figure class="codigo"><figcaption>server/servicios/pedidos.ts</figcaption><pre tabindex="0"><code><span class="pc">async</span> <span class="pc">function</span> guardar(
+  tx: Transaccion, ctx: Contexto, d: DatosPedido, clave: string,
+): Promise&lt;…&gt; {
+  <span class="pc">const</span> bolsa = <span class="pc">await</span> bolsaDe(tx, ctx);
+  …
+  <span class="co">// Siempre en el mismo orden, para que dos compras cruzadas no se bloqueen entre sí.</span>
+  <span class="pc">await</span> tx.select({ id: variantes.id }).from(variantes)
+    .where(inArray(variantes.id, ids)).orderBy(asc(variantes.id)).<span class="pc">for</span>(<span class="tx">'update'</span>);
+  <span class="pc">const</span> lineas = <span class="pc">await</span> lineasDe(tx, bolsa.id);</code></pre></figure></div>
+                </li>
+                <li class="compra__paso">
+                    <div class="compra__txt"><small>03</small><h3>El precio lo decide el servidor</h3><p>Existencias, precios, envío y forma de pago se vuelven a leer de la base. El total que manda el navegador solo sirve para avisar: si cambió mientras la persona compraba, ve el nuevo antes de confirmar.</p></div>
+                    <div class="compra__codigo"><figure class="codigo"><figcaption>server/servicios/pedidos.ts</figcaption><pre tabindex="0"><code>  <span class="pc">if</span> (problemas.length) <span class="pc">throw</span> conflicto(<span class="tx">'SIN_EXISTENCIAS'</span>,
+    <span class="tx">`${problemas.join(' ')} Revisa tu bolsa.`</span>, { detalles: problemas });
+
+  <span class="pc">const</span> aPagar = lineas.reduce((s, l) =&gt; s + l.precio * l.cantidad, 0);
+  <span class="pc">const</span> entrega = (<span class="pc">await</span> opcionesEnvio(d.provincia, d.canton, aPagar, tx))
+    .find((o) =&gt; o.id === d.entrega);
+  …
+  <span class="pc">const</span> total = aPagar + entrega.costo;
+  <span class="pc">if</span> (total !== d.totalVisto) <span class="pc">throw</span> conflicto(<span class="tx">'PRECIO_CAMBIO'</span>,
+    <span class="tx">'El total cambió mientras comprabas. Revisa el nuevo total y vuelve a confirmar.'</span>,
+    { detalles: { total } });</code></pre></figure><figure class="codigo"><figcaption>server/validaciones/tienda.ts</figcaption><pre tabindex="0"><code>  <span class="co">/**
+   * Lo que la persona vio en pantalla.
+   * Solo sirve para avisarle si cambió: nunca fija el precio.
+   */</span>
+  totalVisto: z.number({ error: <span class="tx">'Falta el total.'</span> }).int().nonnegative(),</code></pre></figure></div>
+                </li>
+                <li class="compra__paso">
+                    <div class="compra__txt"><small>04</small><h3>Cada unidad queda anotada</h3><p>El pedido, sus líneas, su pago y cada salida de inventario se escriben juntos. El libro de inventario y el registro de cambios solo aceptan filas nuevas: un disparador de PostgreSQL rechaza cualquier edición o borrado, venga de donde venga.</p></div>
+                    <div class="compra__codigo"><figure class="codigo"><figcaption>server/servicios/pedidos.ts</figcaption><pre tabindex="0"><code>  <span class="pc">const</span> [p] = <span class="pc">await</span> tx.insert(pedidos)
+    .values({ numero: numeroPedido(), …, total, … }).returning();
+  <span class="pc">await</span> tx.insert(pedidoLineas).values(lineas.map((l) =&gt; ({ pedidoId: p.id, … })));
+  <span class="pc">for</span> (<span class="pc">const</span> l <span class="pc">of</span> lineas) <span class="pc">await</span> mover(tx, l.v.id, -l.cantidad, {
+    tipo: <span class="tx">'VENTA'</span>, motivo: <span class="tx">`Pedido ${p.numero}`</span>,
+    pedidoId: p.id, usuarioId: ctx.usuario?.id,
+  });
+  <span class="pc">await</span> tx.insert(pedidoEstados).values({
+    pedidoId: p.id, estado: <span class="tx">'PENDIENTE'</span>, nota: <span class="tx">'Pedido recibido'</span>,
+    usuarioId: ctx.usuario?.id,
+  });
+  <span class="pc">await</span> tx.insert(pagos).values({
+    pedidoId: p.id, metodo: pago.codigo, adaptador: pago.adaptador, monto: total,
+  });
+  <span class="pc">await</span> tx.delete(carritoLineas).where(eq(carritoLineas.carritoId, bolsa.id));</code></pre></figure><figure class="codigo"><figcaption>server/db/migraciones/0001_registros_inalterables.sql</figcaption><pre tabindex="0"><code><span class="co">-- El libro de inventario y la auditoría solo admiten filas nuevas.</span>
+<span class="pc">CREATE</span> <span class="pc">TRIGGER</span> movimientos_inalterables
+  <span class="pc">BEFORE</span> <span class="pc">UPDATE</span> <span class="pc">OR</span> <span class="pc">DELETE</span> <span class="pc">ON</span> movimientos_inventario
+  <span class="pc">FOR</span> <span class="pc">EACH</span> <span class="pc">ROW</span> <span class="pc">EXECUTE</span> <span class="pc">FUNCTION</span> impedir_cambios();</code></pre></figure></div>
+                </li>
+                <li class="compra__paso">
+                    <div class="compra__txt"><small>05</small><h3>Los correos nunca se pierden</h3><p>El correo de confirmación no se manda en medio de la compra: se anota en la misma transacción. Una tarea lo envía cada 15 segundos y, si el proveedor falla, lo reintenta a los 1, 5, 30, 120 y 720 minutos. Desde el panel se ve cada envío y se puede reintentar a mano.</p></div>
+                    <div class="compra__codigo"><figure class="codigo"><figcaption>server/notificaciones/cola.ts</figcaption><pre tabindex="0"><code><span class="pc">const</span> ESPERAS = [1, 5, 30, 120, 720]; <span class="co">// minutos entre reintentos</span>
+
+<span class="co">/**
+ * Se anota en la misma transacción que el cambio:
+ * si el pedido no se guarda, el aviso tampoco.
+ */</span>
+<span class="pc">export</span> <span class="pc">async</span> <span class="pc">function</span> encolar&lt;E extends Evento&gt;(
+  tx: Ejecutor, evento: E, destinatario: string, datos: DatosEvento[E], canal = <span class="tx">'correo'</span>,
+) {
+  <span class="pc">await</span> tx.insert(notificaciones).values({ evento, canal, destinatario, datos, estado: … });
+}</code></pre></figure><figure class="codigo"><figcaption>server/servicios/pedidos.ts</figcaption><pre tabindex="0"><code>  <span class="pc">await</span> encolar(tx, <span class="tx">'PEDIDO_CREADO'</span>, p.correo, { pedido });</code></pre></figure></div>
+                </li>
+                </ol>
+            </section>
+
+            <section class="caso-sec consola-sec" id="api" aria-labelledby="t-api">
+                <header class="caso__cab"><h2 class="titulo" id="t-api" data-sube>Probala<br>en vivo</h2><p class="caso__nota">Cada botón hace una consulta real al servidor de AUREN. Está en un plan gratis que se duerme tras 15 minutos sin visitas: la primera respuesta puede tardar hasta un minuto.</p></header>
+                <div class="consola" data-consola data-api="https://auren-3fcx.onrender.com/api/v1">
+                    <ul class="consola__lista" aria-label="Consultas">
+                    <li><button class="consola__pedido" type="button" data-ruta="/salud" aria-pressed="false"><b>GET</b><code>/api/v1/salud</code><span>¿Está despierto el servidor?</span></button></li>
+                    <li><button class="consola__pedido" type="button" data-ruta="/productos?aroma=dulce&amp;porPagina=2" aria-pressed="false"><b>GET</b><code>/api/v1/productos?aroma=dulce&amp;porPagina=2</code><span>Dos perfumes dulces, con precio y existencias</span></button></li>
+                    <li><button class="consola__pedido" type="button" data-ruta="/productos/lattafa-khamrah/disponibilidad" aria-pressed="false"><b>GET</b><code>/api/v1/productos/lattafa-khamrah/disponibilidad</code><span>Cuántas unidades de Khamrah se pueden comprar</span></button></li>
+                    <li><button class="consola__pedido" type="button" data-ruta="/recomendaciones?genero=mujer&amp;aroma=floral&amp;ocasion=noche&amp;presupuesto=60000" aria-pressed="false"><b>GET</b><code>/api/v1/recomendaciones?genero=mujer&amp;aroma=floral&amp;ocasion=noche&amp;presupuesto=60000</code><span>El recomendador: floral, de noche, hasta ₡60 000</span></button></li>
+                    <li><button class="consola__pedido" type="button" data-ruta="/envios?provincia=Cartago&amp;canton=Turrialba" aria-pressed="false"><b>GET</b><code>/api/v1/envios?provincia=Cartago&amp;canton=Turrialba</code><span>Las formas de envío a Turrialba</span></button></li>
+                    <li><button class="consola__pedido" type="button" data-ruta="/admin/resumen" aria-pressed="false"><b>GET</b><code>/api/v1/admin/resumen</code><span>El panel sin iniciar sesión: debe responder 401</span></button></li>
+                    </ul>
+                    <div class="consola__pantalla">
+                        <p class="consola__barra"><span>auren-3fcx.onrender.com</span><span class="consola__estado" data-estado="nada" role="status"><i></i><span>Sin consultar</span></span></p>
+                        <p class="consola__linea">Elegí una consulta.</p>
+                        <p class="consola__meta" aria-live="polite"></p>
+                        <pre class="consola__json" tabindex="0" aria-label="Respuesta del servidor"></pre>
+                        <a class="consola__abrir" href="https://auren-3fcx.onrender.com/api/v1/salud" target="_blank" rel="noopener noreferrer">Abrir la respuesta en otra pestaña <svg aria-hidden="true"><use href="#flecha"/></svg></a>
+                    </div>
+                </div>
+                <noscript><p class="caso__sinjs">La consola necesita JavaScript. También podés <a href="https://auren-3fcx.onrender.com/api/v1/productos?porPagina=2" target="_blank" rel="noopener noreferrer">abrir la API en otra pestaña</a>.</p></noscript>
+            </section>
+
+            <section class="caso-sec caso-panel claro" aria-labelledby="t-panel">
+                <header class="caso__cab"><h2 class="titulo" id="t-panel" data-sube>El panel de<br>administración</h2><p class="caso__nota">Pedidos, pagos, inventario, envíos, correos y ajustes, todo desde el navegador. Las capturas son de una copia de la tienda con pedidos de prueba.</p></header>
+                <div class="tira" tabindex="0" role="region" aria-label="Pantallas del panel de AUREN"><figure><img src="../../assets/auren-panel/ventas.webp" srcset="../../assets/chicas/auren-panel/ventas.webp 800w, ../../assets/auren-panel/ventas.webp 1800w" sizes="(max-width: 860px) 70vw, 44vw" alt="Resumen del panel de AUREN: gráfica de ventas y cifras del día, con pedidos de prueba" loading="lazy" decoding="async" /><figcaption><b>Resumen</b><span>Ventas, pedidos del día y lo que falta para abrir la tienda.</span></figcaption></figure><figure><img src="../../assets/auren-panel/pedidos.webp" srcset="../../assets/chicas/auren-panel/pedidos.webp 800w, ../../assets/auren-panel/pedidos.webp 1800w" sizes="(max-width: 860px) 70vw, 44vw" alt="Lista de pedidos del panel de AUREN, con pedidos de prueba" loading="lazy" decoding="async" /><figcaption><b>Pedidos</b><span>Búsqueda y filtro por estado, con el pago de cada pedido.</span></figcaption></figure><figure><img src="../../assets/auren-panel/pedido.webp" srcset="../../assets/chicas/auren-panel/pedido.webp 800w, ../../assets/auren-panel/pedido.webp 1800w" sizes="(max-width: 860px) 70vw, 44vw" alt="Detalle de un pedido de prueba en el panel de AUREN" loading="lazy" decoding="async" /><figcaption><b>Un pedido</b><span>Cambio de estado, pago registrado y datos de entrega.</span></figcaption></figure><figure><img src="../../assets/auren-panel/movimientos.webp" srcset="../../assets/chicas/auren-panel/movimientos.webp 800w, ../../assets/auren-panel/movimientos.webp 1800w" sizes="(max-width: 860px) 70vw, 44vw" alt="Libro de movimientos de inventario del panel de AUREN" loading="lazy" decoding="async" /><figcaption><b>Movimientos de inventario</b><span>Cada venta, cancelación y ajuste queda en el libro, con su motivo.</span></figcaption></figure><figure><img src="../../assets/auren-panel/producto.webp" srcset="../../assets/chicas/auren-panel/producto.webp 800w, ../../assets/auren-panel/producto.webp 1800w" sizes="(max-width: 860px) 70vw, 44vw" alt="Edición de un perfume en el panel de AUREN" loading="lazy" decoding="async" /><figcaption><b>Un producto</b><span>Datos, presentaciones, precios y fotos, editables desde el navegador.</span></figcaption></figure><figure><img src="../../assets/auren-panel/registro.webp" srcset="../../assets/chicas/auren-panel/registro.webp 800w, ../../assets/auren-panel/registro.webp 1800w" sizes="(max-width: 860px) 70vw, 44vw" alt="Registro de cambios del panel de AUREN" loading="lazy" decoding="async" /><figcaption><b>Registro de cambios</b><span>Quién hizo cada cambio y cuándo. Nadie puede editarlo ni borrarlo.</span></figcaption></figure></div>
+            </section>
+
+            <section class="caso-sec defensas-sec" aria-labelledby="t-defensas">
+                <header class="caso__cab"><h2 class="titulo" id="t-defensas" data-sube>Lo que<br>la protege</h2><p class="caso__nota">Una tienda guarda claves, direcciones y pagos. Esto es lo que hace el servidor para cuidarlos.</p></header>
+                <ul class="defensas">
+                <li><b>Claves</b><p>Se guardan con argon2id, con los mínimos que recomienda OWASP. Nunca quedan escritas tal cual.</p></li>
+                <li><b>Sesiones</b><p>Viajan en una cookie que JavaScript no puede leer, solo por https y con el prefijo <code>__Host-</code>. Otros sitios no la envían.</p></li>
+                <li><b>Pedidos de otros sitios</b><p>Todo cambio tiene que venir de la propia tienda: se revisa el origen de cada petición. Lo público se puede leer desde afuera, sin cookies. Así funciona la consola de esta página.</p></li>
+                <li><b>Límites por conexión</b><p>300 peticiones por minuto, 30 intentos de acceso cada 15 minutos y 15 pedidos cada 10 minutos.</p></li>
+                <li><b>Datos de entrada</b><p>Cada petición pasa por un esquema de Zod antes de llegar a la base: tipos, largos, teléfonos y los 84 cantones de Costa Rica.</p></li>
+                <li><b>Registros que no se borran</b><p>El libro de inventario y el registro de cambios solo admiten filas nuevas, y cada tabla tiene seguridad por filas activa.</p></li>
+                <li><b>Pagos</b><p>SINPE Móvil y transferencia se confirman desde el panel. Para una pasarela de tarjeta ya está el adaptador: solo acepta avisos firmados con HMAC-SHA256 y de menos de cinco minutos.</p></li>
+                <li><b>Cabeceras</b><p>Política de contenido con la huella de cada script, HSTS, nada de marcos ajenos y ninguna pista de con qué está hecho el servidor.</p></li>
+                </ul>
+            </section>
+
+            <section class="caso-sec pruebas-sec" aria-labelledby="t-pruebas">
+                <header class="caso__cab"><h2 class="titulo" id="t-pruebas" data-sube>Cómo sé<br>que funciona</h2><p class="caso__nota">Antes de cada cambio, 42 pruebas encienden una tienda completa en la computadora, con PostgreSQL, un servidor de correo y la API, y la recorren como lo haría una persona.</p></header>
+                <figure class="terminal"><figcaption><span>npm test</span><span>Salida real, sin editar</span></figcaption><pre tabindex="0" aria-label="Resultado de las pruebas"><code><span class="grupo">▶ Catálogo</span>
+<span>  <span class="ok">✔</span> pagina y devuelve precios y disponibilidad del servidor <span class="ms">(32 ms)</span></span>
+<span>  <span class="ok">✔</span> busca sin tildes, filtra y ordena <span class="ms">(43 ms)</span></span>
+<span>  <span class="ok">✔</span> tiene destacados, relacionados, recomendaciones, marcas y categorías <span class="ms">(151 ms)</span></span>
+<span>  <span class="ok">✔</span> responde con el código correcto a lo que no existe o está mal <span class="ms">(18 ms)</span></span>
+<span><span class="ok">✔</span> Catálogo <span class="ms">(8940 ms)</span></span>
+<span class="grupo">▶ Cuentas</span>
+<span>  <span class="ok">✔</span> registra, guarda la clave cifrada y no admite correos repetidos ni claves débiles <span class="ms">(33 ms)</span></span>
+<span>  <span class="ok">✔</span> no deja elegir el rol al registrarse ni al editar el perfil <span class="ms">(21 ms)</span></span>
+<span>  <span class="ok">✔</span> la sesión vive en una cookie HttpOnly y se cierra de verdad <span class="ms">(39 ms)</span></span>
+<span>  <span class="ok">✔</span> frena la fuerza bruta sin revelar si la cuenta existe <span class="ms">(200 ms)</span></span>
+<span>  <span class="ok">✔</span> recupera la contraseña con un enlace de un solo uso <span class="ms">(264 ms)</span></span>
+<span>  <span class="ok">✔</span> guarda direcciones y nadie puede tocar las de otra persona <span class="ms">(26 ms)</span></span>
+<span><span class="ok">✔</span> Cuentas <span class="ms">(584 ms)</span></span>
+<span class="grupo">▶ Bolsa</span>
+<span>  <span class="ok">✔</span> rechaza cantidades negativas, decimales, excesivas y precios enviados <span class="ms">(32 ms)</span></span>
+<span>  <span class="ok">✔</span> agrega, cambia, quita y calcula el total en el servidor <span class="ms">(60 ms)</span></span>
+<span>  <span class="ok">✔</span> pasa la bolsa de visitante a la cuenta al entrar <span class="ms">(95 ms)</span></span>
+<span><span class="ok">✔</span> Bolsa <span class="ms">(187 ms)</span></span>
+<span class="grupo">▶ Pedidos</span>
+<span>  <span class="ok">✔</span> crea el pedido completo: copia precios, descuenta inventario y avisa <span class="ms">(912 ms)</span></span>
+<span>  <span class="ok">✔</span> no acepta un total o un precio manipulado <span class="ms">(46 ms)</span></span>
+<span>  <span class="ok">✔</span> rechaza pedidos incompletos, vacíos o con una entrega que no cubre la zona <span class="ms">(51 ms)</span></span>
+<span>  <span class="ok">✔</span> un doble clic crea un solo pedido <span class="ms">(78 ms)</span></span>
+<span>  <span class="ok">✔</span> compras simultáneas nunca venden más de lo que hay <span class="ms">(241 ms)</span></span>
+<span>  <span class="ok">✔</span> nadie ve ni cancela el pedido de otra persona <span class="ms">(90 ms)</span></span>
+<span>  <span class="ok">✔</span> al cancelar, las unidades vuelven al inventario una sola vez <span class="ms">(73 ms)</span></span>
+<span>  <span class="ok">✔</span> el pedido de visitante pasa a la cuenta creada en el mismo navegador <span class="ms">(67 ms)</span></span>
+<span><span class="ok">✔</span> Pedidos <span class="ms">(1558 ms)</span></span>
+<span class="grupo">▶ Administración</span>
+<span>  <span class="ok">✔</span> todas las rutas exigen rol de administración <span class="ms">(179 ms)</span></span>
+<span>  <span class="ok">✔</span> crea, publica, cambia el precio y borra un producto, y deja constancia <span class="ms">(272 ms)</span></span>
+<span>  <span class="ok">✔</span> las fotos iniciales compiladas se sirven aunque el disco esté vacío, y siempre con la misma dirección <span class="ms">(42 ms)</span></span>
+<span>  <span class="ok">✔</span> la primera cuenta de administración no se repite ni acepta datos inválidos <span class="ms">(8 ms)</span></span>
+<span>  <span class="ok">✔</span> mueve el inventario con motivo y sin saldos negativos <span class="ms">(41 ms)</span></span>
+<span>  <span class="ok">✔</span> lleva el pedido por sus estados, con historial, pago y seguimiento <span class="ms">(2548 ms)</span></span>
+<span>  <span class="ok">✔</span> los indicadores salen de los pedidos pagados <span class="ms">(27 ms)</span></span>
+<span>  <span class="ok">✔</span> bloquea clientes y cierra sus sesiones <span class="ms">(84 ms)</span></span>
+<span>  <span class="ok">✔</span> configura envíos, pagos y ajustes, y no abre la tienda con datos de demostración <span class="ms">(51 ms)</span></span>
+<span><span class="ok">✔</span> Administración <span class="ms">(3253 ms)</span></span>
+<span class="grupo">▶ Pasarela de pago</span>
+<span>  <span class="ok">✔</span> solo aplica avisos firmados, del monto exacto y una única vez <span class="ms">(126 ms)</span></span>
+<span><span class="ok">✔</span> Pasarela de pago <span class="ms">(132 ms)</span></span>
+<span class="grupo">▶ Protección</span>
+<span>  <span class="ok">✔</span> rechaza cambios que vienen de otro sitio y no abre CORS <span class="ms">(5 ms)</span></span>
+<span>  <span class="ok">✔</span> deja leer lo público desde otro sitio, pero sin cookies <span class="ms">(10 ms)</span></span>
+<span>  <span class="ok">✔</span> envía cabeceras de seguridad y no se delata <span class="ms">(9 ms)</span></span>
+<span>  <span class="ok">✔</span> limita las peticiones por conexión <span class="ms">(13 ms)</span></span>
+<span><span class="ok">✔</span> Protección <span class="ms">(38 ms)</span></span>
+<span><span class="ok">✔</span> catálogo: datos completos, equilibrado y con fotos <span class="ms">(5 ms)</span></span>
+<span><span class="ok">✔</span> precios y teléfonos: formato <span class="ms">(0 ms)</span></span>
+<span><span class="ok">✔</span> volver: solo acepta rutas propias <span class="ms">(0 ms)</span></span>
+<span><span class="ok">✔</span> parecidos: nunca se repite ni se incluye a sí mismo <span class="ms">(1 ms)</span></span>
+<span><span class="ok">✔</span> filtros: tildes, combinaciones y dirección web <span class="ms">(1 ms)</span></span>
+<span><span class="ok">✔</span> recomendador: siempre da tres opciones, con motivos y sin cruzar géneros <span class="ms">(4 ms)</span></span>
+<span><span class="ok">✔</span> cantones: 7 provincias y 84 cantones <span class="ms">(0 ms)</span></span>
+<span class="resumen">ℹ tests 42</span>
+<span class="resumen">ℹ suites 7</span>
+<span class="resumen">ℹ pass 42</span>
+<span class="resumen">ℹ fail 0</span>
+<span class="resumen">ℹ duración 15,4 s</span></code></pre></figure>
+            </section>
+
+            <section class="caso-sec caso-fin" aria-labelledby="t-fin">
+                <h2 class="oculto" id="t-fin">Hecho con</h2>
+                <p class="pila"><span>Hecho con</span> Node.js, TypeScript, Express, Astro, PostgreSQL, Drizzle, Zod, argon2 y Render.</p>
+                <div class="caso__botones"><a class="boton" href="https://auren-3fcx.onrender.com/" target="_blank" rel="noopener noreferrer">Visitar la tienda</a><a class="boton boton--linea" href="../">Ver todos los proyectos</a></div>
+            </section>
+        </main>
+        <!--parte:pie-->
+    </body>
+</html>

@@ -8,7 +8,7 @@ window.STUDIO = {
     // 01. PROYECTOS. Salen en /proyectos/, en este orden de abajo hacia arriba: el último es el primero.
     // title: nombre visible. label: tipo. image: captura (assets/…webp; el original va en src/images).
     // url: enlace público, o "" si todavía no está en línea. tech: solo lo que de verdad se usó.
-    // summary: una frase. story: los tres pasos de la ficha.
+    // summary: una frase. story: los tres pasos de la ficha. caso: página propia del proyecto (opcional), desde la raíz del sitio.
     projects: [
         {
             id: "festival",
@@ -184,6 +184,7 @@ window.STUDIO = {
             label: "Perfumería & tienda en línea",
             image: "assets/Auren.webp",
             url: "https://auren-3fcx.onrender.com/",
+            caso: "proyectos/auren/",
             tech: ["Astro", "TypeScript", "Express", "PostgreSQL", "GSAP"],
             summary: "Una tienda de perfumes donde cada fragancia es un mundo.",
             story: [

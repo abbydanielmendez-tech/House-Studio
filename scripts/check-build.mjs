@@ -6,7 +6,7 @@ import vm from 'node:vm';
 import sharp from 'sharp';
 import { JSDOM, VirtualConsole } from 'jsdom';
 
-const PAGINAS=['index.html','proyectos/index.html','arreglo-web/index.html'];
+const PAGINAS=['index.html','proyectos/index.html','proyectos/auren/index.html','arreglo-web/index.html'];
 const leer=f=>fs.readFile(path.join('dist',f),'utf8');
 const existe=async(f,quien)=>fs.access(path.join('dist',f)).catch(()=>assert.fail(`Falta ${f} (lo pide ${quien})`));
 const caja={window:{}}; vm.runInNewContext(await fs.readFile('src/js/data.js','utf8'),caja); const datos=caja.window.STUDIO;
@@ -47,12 +47,17 @@ assert.equal(inicio.querySelectorAll('.mundo').length,datos.mundos.length); asse
 assert.equal(inicio.querySelectorAll('.voz').length,datos.voces.length); for (const t of inicio.querySelectorAll('[role="tab"]')) assert(inicio.getElementById(t.getAttribute('aria-controls')),'Pestaña sin panel');
 assert.equal(inicio.querySelectorAll('.piezas__lista li').length,datos.piezas.length+1);
 assert.equal(indice.querySelectorAll('.fila').length,datos.projects.length); assert.equal(indice.querySelectorAll('.marca-caso').length,datos.brands.length);
-for (const p of datos.projects) { const f=indice.getElementById(p.id); assert(f,`Falta la ficha de ${p.title}`); assert.equal(f.querySelectorAll('a[href]').length,p.url?1:0,`Enlace de la ficha: ${p.id}`); assert.equal(f.querySelectorAll('dl > div').length,p.story.length); }
+for (const p of datos.projects) { const f=indice.getElementById(p.id); assert(f,`Falta la ficha de ${p.title}`); assert.equal(f.querySelectorAll('a[href]').length,(p.url?1:0)+(p.url&&p.caso?1:0),`Enlace de la ficha: ${p.id}`); if (p.caso) assert(paginas.has(`${p.caso}index.html`),`La ficha de ${p.id} lleva a una página que no existe`); assert.equal(f.querySelectorAll('dl > div').length,p.story.length); }
 for (const b of datos.brands) {
     const caso=indice.getElementById(`marca-${b.id}`); assert.equal(caso.querySelectorAll('figure').length,b.pieces.length);
     for (const p of b.pieces) assert(caso.textContent.includes(p.title),`Falta la pieza ${p.title}`);
     for (const m of b.mascots||[]) assert(caso.querySelector(`img[alt="${m.name}"]`),`Falta el personaje ${m.name}`);
 }
+// La página de AUREN: sus consultas van a la API publicada y sus capturas del panel existen.
+const caso=paginas.get('proyectos/auren/index.html').d, consola=caso.querySelector('[data-consola]');
+assert(/^https:\/\/[^/]+\/api\/v1$/.test(consola.dataset.api),'La consola no apunta a una API https'); assert.equal(consola.querySelectorAll('button[data-ruta^="/"]').length,6);
+assert.equal(caso.querySelectorAll('.compra__paso').length,5); assert.equal(caso.querySelectorAll('.caso-panel .tira figure img').length,6);
+assert.equal(caso.querySelector('.cifras').textContent.match(/\d+/g)[2],caso.querySelector('.terminal').textContent.match(/ℹ tests (\d+)/)[1],'Las cifras y la salida de las pruebas no cuentan lo mismo');
 assert.equal(oferta.querySelectorAll('script[src]').length,0); assert.equal(oferta.querySelectorAll('.plan').length,3);
 for (const a of oferta.querySelectorAll('a[href*="wa.me"]')) assert(new URL(a.href).searchParams.get('text'),'WhatsApp sin mensaje en la oferta');
 // Los precios dicen lo mismo en las dos páginas.
@@ -62,7 +67,7 @@ const precios=d=>[...new Set(d.body.textContent.match(/₡\d+\.\d{3}/g))]; for (
 for (const c of [css,cssOferta]) { assert(c.includes('Mona Sans')); assert(!/Lemon Milk|Georgia|Courier/.test(c),'Quedó una tipografía vieja'); assert(!/transition:\s*all/.test(c),'Hay un transition: all'); assert(/prefers-reduced-motion/.test(c),'Falta la versión con movimiento reducido'); }
 
 // 4. Los módulos arrancan sin errores y responden, en inicio y en proyectos.
-for (const p of ['index.html','proyectos/index.html']) {
+for (const p of ['index.html','proyectos/index.html','proyectos/auren/index.html']) {
     const errores=[], consola=new VirtualConsole(); consola.on('error',(...a)=>errores.push(a.join(' '))); consola.on('jsdomError',e=>{ if (!/Not implemented/.test(e.message)) errores.push(e.message); });
     const dom=new JSDOM(paginas.get(p).html,{url:`https://house.test/${p.replace('index.html','')}`,runScripts:'outside-only',pretendToBeVisual:true,virtualConsole:consola}), w=dom.window, d=w.document;
     w.matchMedia=()=>({matches:false,addEventListener(){},removeEventListener(){}});
