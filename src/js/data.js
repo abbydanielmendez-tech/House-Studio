@@ -193,6 +193,20 @@ window.STUDIO = {
                 { title: "El proyecto", text: "Catálogo, buscador, cuentas, bolsa, pedidos, inventario y panel de administración. Los precios y las existencias son de demostración." },
             ],
         },
+        {
+            id: "axion",
+            title: "AXION",
+            label: "Sneakers & tienda en línea",
+            image: "assets/Axion.webp",
+            url: "https://axion-costarica.netlify.app/",
+            tech: ["Astro", "TypeScript", "GSAP", "Lenis"],
+            summary: "Una tienda de tenis de Turrialba donde cada par flota en su vitrina.",
+            story: [
+                { title: "La idea", text: "Proponerle a AXION, una tienda de tenis de Turrialba, una tienda en línea hecha con sus propios modelos, fotos y logo, tomados de su Instagram." },
+                { title: "La construcción", text: "Utilicé Astro y TypeScript para las páginas, GSAP y Lenis para el movimiento, y recorté los tenis de sus fotos para que floten en la vitrina." },
+                { title: "El proyecto", text: "Vitrina, catálogo con filtros y buscador, ficha con tallas, carrito y pedido armado por WhatsApp. Es una demostración: los precios y las tallas los confirma la tienda." },
+            ],
+        },
     ],
 
     // 02. MUNDOS. Los cinco proyectos de la portada. Las imágenes son src/images/mundos/<id>-h y -v (horizontal y vertical).
