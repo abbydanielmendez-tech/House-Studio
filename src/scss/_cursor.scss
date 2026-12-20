@@ -1,0 +1,12 @@
+// CURSOR: un aro con un punto. Sobre algo que se puede tocar, dice qué pasa. Solo con ratón.
+.cursor { position: fixed; left: 0; top: 0; z-index: 90; pointer-events: none; opacity: 0; transition: opacity .2s; mix-blend-mode: normal; color: #fff;
+    &.ver { opacity: 1; } &[data-sobre="claro"] { color: #000; }
+    .cursor__aro { position: absolute; width: 20px; height: 20px; margin: -10px; border: 1.5px solid currentColor; border-radius: 50%; transition: transform .25s var(--sale), opacity .2s; &::after { content: ""; position: absolute; inset: 5.5px; border-radius: 50%; background: currentColor; transform: scale(0); transition: transform .25s var(--sale); } }
+    &.toca .cursor__aro { transform: scale(.72); &::after { transform: scale(1.5); } }
+    &.marco .cursor__aro { opacity: 0; } &.nada .cursor__aro { opacity: 0; }
+    .cursor__mira { position: absolute; width: 54px; height: 54px; margin: -27px; opacity: 0; transform: scale(.7); transition: transform .35s var(--sale), opacity .2s; .marcas i { transform-origin: 50% 50%; &:nth-child(2) { left: auto; right: 0; transform: scaleX(-1); } &:nth-child(3) { inset: auto 0 0 auto; transform: scale(-1); } &:nth-child(4) { inset: auto auto 0 0; transform: scaleY(-1); } } .marcas { color: inherit; } }
+    &.marco .cursor__mira { opacity: 1; transform: none; }
+    .cursor__txt { position: absolute; left: 24px; top: -12px; white-space: nowrap; line-height: 24px; opacity: 0; transform: translateX(-6px); transition: opacity .15s, transform .25s var(--sale); }
+    &.marco .cursor__txt { left: 38px; } &.dice .cursor__txt { opacity: 1; transform: none; }
+}
+@media (hover: hover) and (pointer: fine) { .con-cursor, .con-cursor a, .con-cursor button, .con-cursor summary, .con-cursor .tira, .con-cursor .globo, .con-cursor .paso__marco { cursor: none; } }

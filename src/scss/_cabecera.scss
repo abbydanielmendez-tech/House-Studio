@@ -1,0 +1,36 @@
+// CABECERA. Arriba acompaña a la escena y cambia de color con cada mundo; después vuelve, al subir, como una píldora compacta.
+.cab {
+    position: fixed; inset: 0 0 auto; z-index: 40; display: flex; align-items: center; gap: 28px; padding: 22px var(--m) 0; color: var(--claro); pointer-events: none;
+    transition: color .3s, opacity .25s, transform .45s var(--sale);
+    > * { pointer-events: auto; }
+    &[data-tema="oscuro"] { color: #000; .cab__cta { background: #000; color: var(--claro); } }
+}
+.cab__logo { position: relative; display: block; margin-right: auto; padding-block: 10px; svg { width: 86px; height: 31px; fill: currentColor; }
+    // el ojo: un punto dentro de la O que mira al cursor
+    .ojo { position: absolute; left: 35.46%; top: 25.4px; width: 8px; height: 8px; margin: -4px; border-radius: 50%; background: currentColor; will-change: transform; }
+}
+.cab__nav { display: flex; gap: 8px; a { padding: 12px 10px; position: relative; &::after { content: ""; position: absolute; inset: auto 10px 9px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .35s var(--sale); } @media (hover: hover) { &:hover::after { transform: none; transform-origin: left; } } } }
+.cab__menu { display: none; }
+.cab.fuera { opacity: 0; transform: translateY(-24px); pointer-events: none !important; visibility: hidden; transition: color .3s, opacity .18s, transform .2s var(--sale), visibility 0s .2s; > * { pointer-events: none; } }
+.cab.cruza { opacity: 0; transition-duration: .2s; > * { pointer-events: none; } }
+.cab.compacta {
+    left: 50%; right: auto; top: 12px; translate: -50% 0; gap: 12px; padding: 5px 6px 5px 22px; border-radius: 99px; background: #000; color: var(--claro); pointer-events: auto;
+    .cab__logo { margin-right: 14px; padding-block: 0; svg { width: 66px; height: 24px; } .ojo { top: 11.9px; width: 6px; height: 6px; margin: -3px; } }
+    .cab__cta { background: var(--claro); color: #000; min-height: 44px; }
+}
+@media (max-width: 860px) {
+    .cab { padding-top: 14px; .cab__nav, .cab__cta { display: none; } }
+    .cab__menu { display: grid; place-content: center; gap: 7px; width: 44px; height: 44px; border-radius: 50%; background: color-mix(in srgb, currentColor 14%, transparent); transition: background-color .2s, transform .16s var(--sale); &:active { transform: scale(.94); }
+        i { width: 16px; height: 1.5px; background: currentColor; transition: transform .3s var(--sale); }
+    }
+    .cab.compacta { translate: none; inset: 0 0 auto; padding: 10px var(--m); border-radius: 0; background: #000; .cab__logo { margin-right: auto; } }
+    .con-menu .cab { color: var(--claro); background: transparent; .cab__menu { background: var(--claro); i { background: #000; &:first-child { transform: translateY(4.25px) rotate(45deg); } &:last-child { transform: translateY(-4.25px) rotate(-45deg); } } } }
+}
+.menu {
+    position: fixed; inset: 0; z-index: 39; display: flex; flex-direction: column; padding: 150px var(--m) 36px; background: #000; color: var(--claro); opacity: 0; visibility: hidden; transition: opacity .2s, visibility 0s .2s;
+    &[hidden] { display: none; }
+    nav { display: grid; margin-bottom: auto; a { font-size: 64px; line-height: 1.22; letter-spacing: -.045em; transform: translateY(24px); opacity: 0; transition: transform .2s var(--sale), opacity .2s; &:active { opacity: .6 !important; } } }
+    p { color: var(--gris); font-size: 20px; margin-bottom: 20px; }
+    .boton { align-self: flex-start; }
+    .con-menu & { opacity: 1; visibility: visible; transition: opacity .25s; nav a { transform: none; opacity: 1; transition: transform .6s var(--sale), opacity .4s; @for $i from 1 through 4 { &:nth-child(#{$i}) { transition-delay: #{30ms + $i * 35ms - $i * $i * 3ms}; } } } }
+}

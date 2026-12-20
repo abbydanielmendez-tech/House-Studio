@@ -1,0 +1,31 @@
+// VOCES: una sola superficie de color por proyecto. La nueva barre a la anterior.
+.voces { position: relative; height: clamp(720px, 72.2vw, 1500px); max-height: max(760px, 130svh); overflow: clip; color: #fff; background: var(--rojo); }
+.voces__escena, .voz { position: absolute; inset: 0; }
+.voces__escena { z-index: 0; }      // encierra a las voces: ninguna puede quedar sobre las pestañas
+.voz { background: var(--c); visibility: hidden; clip-path: inset(0 100% 0 0); color: var(--claro); &.ver { visibility: visible; clip-path: inset(0); } &.voz--oscura { color: #000; }
+    &.entra { visibility: visible; transition: clip-path .85s var(--mueve); }
+    > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0 50%; }
+}
+// El color de la voz baja desde arriba: las pestañas se leen aunque detrás haya un gorro claro.
+.voz::after { content: ""; position: absolute; inset: 0 0 auto; height: clamp(190px, 19vw, 380px); background: linear-gradient(var(--c) 42%, transparent); pointer-events: none; }
+.voz__txt { position: absolute; z-index: 1; left: 45.6%; right: var(--m); top: clamp(230px, 22.2vw, 450px); bottom: clamp(40px, 5vw, 100px); display: flex; flex-direction: column; }
+.voz__frase { font-size: clamp(34px, 5vw, 112px); line-height: 1.03; letter-spacing: -.04em; text-wrap: balance; max-width: 9.4em; }
+.voz__pie { text-shadow: 0 0 3px var(--c), 0 0 8px var(--c), 0 0 16px var(--c), 0 0 26px var(--c); margin-top: auto; display: grid; gap: 2px; b { font-weight: 500; font-size: clamp(20px, 1.95vw, 40px); line-height: 1.25; letter-spacing: -.015em; } }
+.voces__pestanas { position: absolute; inset: clamp(40px, 6.6vw, 130px) var(--m) auto; z-index: 3; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border-bottom: 1px solid rgb(255 255 255 / .22);
+    button { height: clamp(72px, 7.6vw, 130px); font-size: clamp(16px, 1.75vw, 34px); letter-spacing: -.02em; color: #fff; transition: background-color .25s, color .25s; border-left: 1px solid rgb(255 255 255 / .22); &:first-child { border-left-color: transparent; }
+        &[aria-selected="true"] { background: var(--claro); color: #000; } &:active { background: rgb(255 255 255 / .24); }
+        @media (hover: hover) { &:not([aria-selected="true"]):hover { background: rgb(255 255 255 / .14); } }
+        &:focus-visible { outline-offset: -6px; }
+    }
+}
+.voces__flechas { position: absolute; right: var(--m); bottom: clamp(40px, 5vw, 100px); z-index: 3; display: flex; gap: 8px; button { width: 56px; height: 56px; border-radius: 50%; border: 1px solid rgb(255 255 255 / .5); display: grid; place-content: center; transition: background-color .2s, color .2s, transform .16s var(--sale); svg { width: 18px; height: 18px; } &:active { transform: scale(.95); } @media (hover: hover) { &:hover { background: #fff; color: #000; } } } }
+.voces.oscura { .voces__pestanas { border-color: rgb(0 0 0 / .22); button { color: #000; border-color: rgb(0 0 0 / .22); } } .voces__flechas button { color: #000; border-color: rgb(0 0 0 / .5); } }
+html:not(.js) .voces { height: auto; max-height: none; .voces__pestanas, .voces__flechas { display: none; } .voces__escena, .voz { position: relative; } .voz { visibility: visible; clip-path: none; height: 80svh; } }
+@media (max-width: 860px) {
+    .voces { height: max(720px, 100svh); max-height: none; }
+    .voces__pestanas { inset: 0 0 auto; overflow-x: auto; grid-auto-columns: auto; scrollbar-width: none; &::-webkit-scrollbar { display: none; } button { height: 68px; padding-inline: 22px; font-size: 18px; } }
+    .voz > img { top: auto; height: 60%; object-position: 8% 100%; mask-image: linear-gradient(transparent, #000 26%); -webkit-mask-image: linear-gradient(transparent, #000 26%); }
+    .voz__txt { inset: 104px var(--m) auto; gap: 18px; }
+    .voz__pie { margin: 0; }
+    .voces__flechas { bottom: 22px; right: var(--m); button { background: rgb(0 0 0 / .18); } }
+}

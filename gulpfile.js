@@ -16,7 +16,12 @@ import { createHash } from 'node:crypto';
 const { series, parallel, watch } = gulp;
 const server = browserSync.create();
 let production = true;
-const JS_FILES = ['data.js','motion.js','vertical-tabs.js','site-menu.js','flip-links.js','detail-motion.js','script.js','interactions.js','projects-carousel.js','parallax.js','dot-art.js','hero.js','intro.js','perf-meter.js'];
+const JS_FILES = ['base.js','cabecera.js','cursor.js','viaje.js','marcos.js','tablas.js','proceso.js','voces.js','preguntas.js','piezas.js','pie.js'];
+// Librerías de movimiento: GSAP (licencia gratuita de GSAP) y Lenis (MIT). Van antes del código propio.
+const VENDOR = ['node_modules/gsap/dist/gsap.min.js','node_modules/lenis/dist/lenis.min.js'];
+// WhatsApp del estudio: se escribe una sola vez y llega a todas las páginas.
+const WA = 'https://wa.me/50662395171';
+const WA_PROYECTO = `${WA}?text=${encodeURIComponent('Hola Abby, quiero empezar un proyecto.')}`;
 const IMAGE_ROOT = 'src/images';
 // Imágenes con transparencia: se conservan sin pérdida mientras pesen poco. Si el WebP sin pérdida pasa de este límite
 // (fotos o ilustraciones grandes) el color se guarda con pérdida y la transparencia (los bordes) queda idéntica.
@@ -95,6 +100,13 @@ export async function images() {
                 else await sharp(input).rotate().webp({quality:86,effort:5,alphaQuality:100}).toFile(output);
             }
             else await sharp(input).rotate().webp({quality:88,effort:5,alphaQuality:100}).toFile(output);
+            // Miniatura de 800 px para paneles y tarjetas. Los mundos ya vienen en dos tamaños.
+            const rel=path.relative(IMAGE_ROOT,output.replace(/^dist[\\/]assets/,IMAGE_ROOT));
+            if (!/^mundos[\\/]/.test(rel)) {
+                const small=path.join('dist/assets/chicas',rel);
+                await fs.mkdir(path.dirname(small),{recursive:true});
+                await sharp(input).rotate().resize({width:800,withoutEnlargement:true}).webp({quality:80,effort:5}).toFile(small);
+            }
             const report={source:input,output,originalBytes:stat.size,webpBytes:(await fs.stat(output)).size,alpha:!!transparent};
             imageReport.push(report);imageCache.set(input,{signature,report});
         }
@@ -103,7 +115,7 @@ export async function images() {
     // Elimina WebP huérfanos cuando borrás o renombrás un original en desarrollo.
     const wanted=new Set(jobs.map(job=>path.resolve(job.output)));
     if (await exists('dist/assets')) for (const file of await filesIn('dist/assets')) {
-        if (/\.webp$/i.test(file) && !wanted.has(path.resolve(file))) await fs.unlink(file);
+        if (/\.webp$/i.test(file) && !/assets[\\/]chicas[\\/]/.test(file) && !wanted.has(path.resolve(file))) await fs.unlink(file);
     }
     imageReport.sort((a,b)=>a.source.localeCompare(b.source));
 }
@@ -133,47 +145,78 @@ export async function fonts() {
     }
 }
 
-// 6. JavaScript: respetar el orden es importante; la intro se ejecuta al final.
-// Si falta una captura, el catálogo fuente se conserva y se muestra portada editorial.
-// Al añadir el original a src/images y recompilar, la captura aparece automáticamente.
+// 6. JavaScript: un solo paquete. El orden importa: base.js define lo que usan los demás.
 export async function scripts() {
-    missingCaptures=[];
     const sources={};
-    // anime.js (npm install animejs): se antepone al paquete único. Si no está instalado, el hero
-    // usa la Web Animations API del navegador y el sitio funciona igual.
-    const animeCandidates=['node_modules/animejs/dist/bundles/anime.umd.min.js','node_modules/animejs/dist/bundles/anime.umd.js','node_modules/animejs/lib/anime.min.js'];
-    let animeFile=null;
-    for (const candidate of animeCandidates) if (await exists(candidate)) { animeFile=candidate; break; }
-    if (animeFile) sources['vendor-animejs.js']=`try{${await fs.readFile(animeFile,'utf8')}\n}catch(error){}`;
-    else console.warn('animejs no está instalado: ejecutá "npm install". El hero usará animaciones nativas.');
-    for (const name of JS_FILES) {
-        let source=await fs.readFile(`src/js/${name}`,'utf8');
-        if (name==='data.js') {
-            const sandbox={window:{}};
-            vm.runInNewContext(source,sandbox,{timeout:1000});
-            const catalog=sandbox.window.STUDIO;
-            for (const project of catalog.projects) if (project.image?.startsWith('assets/') && !await exists(`dist/${project.image}`)) {
-                missingCaptures.push(project.image);
-                project.image='';
-            }
-            // Solo la copia generada cambia; src/js/data.js sigue completo y comentado.
-            source=`window.STUDIO=${JSON.stringify(catalog)};`;
-        }
-        sources[name]=source;
-    }
+    for (const file of VENDOR) sources[path.basename(file)]=(await fs.readFile(file,'utf8')).replace(/\/\/# sourceMappingURL=.*/,'');
+    for (const name of JS_FILES) sources[name]=await fs.readFile(`src/js/${name}`,'utf8');
     if (production) {
-        const result=await minify(sources,{compress:true,mangle:true,format:{comments:false}});
+        const result=await minify(sources,{compress:true,mangle:true,format:{comments:/^!|license/i}});
         await write('dist/js/app.min.js',result.code);
     } else {
-        // Las fuentes comentadas quedan visibles durante el desarrollo.
         await write('dist/js/app.min.js',Object.entries(sources).map(([name,code])=>`\n/* ARCHIVO: ${name} */\n${code}\n;`).join('\n'));
     }
-    if (missingCaptures.length) console.warn(`Capturas pendientes (${missingCaptures.length}): se muestran portadas editoriales. Consultá reports/build.json.`);
 }
 
-// 7a. Una página: completa la versión de sus recursos y las etiquetas para compartir.
-async function renderPage(input,destination,hash) {
-    let page=(await fs.readFile(input,'utf8')).replaceAll('__ASSET_VERSION__',hash);
+// 6b. Catálogo (src/js/data.js) y avisos de capturas que faltan.
+async function catalogo() {
+    const sandbox={window:{}};
+    vm.runInNewContext(await fs.readFile('src/js/data.js','utf8'),sandbox,{timeout:1000});
+    const datos=sandbox.window.STUDIO; missingCaptures=[];
+    for (const p of datos.projects) if (!p.image || !await exists(`dist/${p.image}`)) { missingCaptures.push(p.image||p.id); p.image=''; }
+    if (missingCaptures.length) console.warn(`Capturas pendientes: ${missingCaptures.join(', ')}`);
+    return datos;
+}
+
+// 6c. Plantillas: convierten el catálogo en HTML. Todo queda escrito en la página, para buscadores y sin JavaScript.
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const fuera=url=>/^https?:/.test(url)?' target="_blank" rel="noopener noreferrer"':'';
+const letras=s=>[...s].map((l,i)=>`<i style="--i:${i}">${esc(l)}</i>`).join('');
+const chica=ruta=>ruta.replace(/^assets\//,'assets/chicas/');
+const plantillas={
+    mundos:d=>d.mundos.map((m,i)=>`
+                        <article class="mundo${i?'':' mundo--uno'}" id="mundo-${m.id}" data-tema="${m.tema}">
+                            <div class="mundo__foto"><picture><source media="(orientation:portrait)" srcset="assets/mundos/${m.id}-v-720.webp 720w, assets/mundos/${m.id}-v.webp 1080w" sizes="110vw" /><img src="assets/mundos/${m.id}-h-1400.webp" srcset="assets/mundos/${m.id}-h-1400.webp 1400w, assets/mundos/${m.id}-h.webp 2400w" sizes="100vw" width="2400" height="1350" alt="${esc(m.alt)}"${i?' decoding="async"':' fetchpriority="high"'} /></picture></div>
+                            <a class="mundo__enlace" href="${esc(m.url)}"${fuera(m.url)} data-cursor="Ver ${esc(m.nombre)}" aria-label="${esc(m.nombre)}: ${esc(m.tipo)}. ${fuera(m.url)?'Abrir el sitio':'Ver la ficha'}"></a>
+                            <div class="ficha">
+                                <div class="ficha__dato" style="--velo:${m.velo}"><span class="ficha__captura"><img src="assets/chicas/${m.captura}.webp" width="800" height="455" alt="" loading="lazy" decoding="async" /></span><p><b>${esc(m.tipo)}</b><span>${esc(m.texto)}</span></p></div>
+                                <h2 class="nombre${m.nombre.length>8?' nombre--largo':''}" aria-label="${esc(m.nombre)}">${letras(m.nombre)}</h2>
+                            </div>
+                        </article>`).join(''),
+    'lista-mundos':d=>d.mundos.map((m,i)=>`<li><button type="button" data-mundo="${i}"${i?'':' class="ver"'}><b>${esc(m.nombre)}</b><span>${esc(m.tipo)}</span></button></li>`).join(''),
+    'voces-pestanas':d=>d.voces.map((v,i)=>`<button type="button" role="tab" id="pestana-${v.id}" aria-controls="voz-${v.id}" aria-selected="${!i}"${i?' tabindex="-1"':''}>${esc(v.nombre)}</button>`).join(''),
+    voces:d=>d.voces.map((v,i)=>`
+                    <div class="voz${i?'':' ver'}${v.oscuro?' voz--oscura':''}" role="tabpanel" id="voz-${v.id}" aria-labelledby="pestana-${v.id}" style="--c:${v.color}"><img src="assets/mundos/retrato-${v.id}.webp" width="1800" height="1300" alt="" loading="lazy" decoding="async" /><div class="voz__txt"><p class="voz__frase">${esc(v.frase)}</p><p class="voz__pie"><b>${esc(v.proyecto)}</b><span>${esc(v.detalle)}</span></p></div></div>`).join(''),
+    piezas:d=>d.piezas.map(([marca,pieza],i)=>{ const b=d.brands.find(x=>x.id===marca),p=b.pieces.find(x=>x.id===pieza); return `<li><a href="proyectos/#marca-${b.id}" data-foto="${esc(p.image)}"><img src="${esc(chica(p.image))}" width="800" height="600" alt="" loading="lazy" decoding="async" /><span>${esc(b.name)}</span><b>${esc(p.title)}</b></a></li>`; }).join(''),
+    fichas:d=>[...d.projects].reverse().map(p=>`
+                    <article class="fila" id="${esc(p.id)}"><details>
+                        <summary data-foto="../${chica(esc(p.image))}"><b>${esc(p.title)}</b><span>${esc(p.label)}</span><em>${esc(p.tech.slice(0,3).join(', ')||'Contenido y SEO')}</em></summary>
+                        <div class="fila__mas"><div class="fila__caja">
+                            <figure><img src="../${chica(esc(p.image))}" srcset="../${chica(esc(p.image))} 800w, ../${esc(p.image)} 1896w" sizes="(max-width:800px) 100vw, 56vw" width="1896" height="1078" alt="Captura de ${esc(p.title)}" loading="lazy" decoding="async" /></figure>
+                            <div class="fila__txt"><p class="fila__frase">${esc(p.summary)}</p><dl>${p.story.map(s=>`<div><dt>${esc(s.title)}</dt><dd>${esc(s.text)}</dd></div>`).join('')}</dl>${p.tech.length?`<p class="fila__tec">${p.tech.map(esc).join(', ')}</p>`:''}${p.url?`<a class="boton" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Visitar el sitio</a>`:'<p class="fila__pronto">Todavía no está en línea.</p>'}</div>
+                        </div></div>
+                    </details></article>`).join(''),
+    marcas:d=>d.brands.map(b=>`
+                <article class="marca-caso" id="marca-${esc(b.id)}"><header><h3>${esc(b.name)}</h3><p>${esc(b.intro.replace(/^./,c=>c.toUpperCase()))}</p><ul class="paleta">${b.palette.map(c=>`<li style="--c:${esc(c.color)}"><span>${esc(c.name)}</span></li>`).join('')}</ul></header>
+                    <div class="tira" tabindex="0" role="region" aria-label="Piezas de ${esc(b.name)}">${b.pieces.map(p=>`<figure>${p.mascots?`<div class="trio">${b.mascots.map((m,i)=>`<img src="../${chica(esc(m.image))}" width="800" height="800" alt="${esc(m.name)}" style="background:${b.palette[[0,3,2][i%3]].color}" loading="lazy" decoding="async" />`).join('')}</div>`:`<img src="../${chica(esc(p.image))}" alt="${esc(p.title)}" loading="lazy" decoding="async" />`}<figcaption><b>${esc(p.title)}</b><span>${esc(p.description)}</span></figcaption></figure>`).join('')}</div></article>`).join(''),
+};
+
+const partes={};
+
+// 7a. Una página: inserta las partes repetidas y las plantillas, y completa la versión de sus recursos y las etiquetas para compartir.
+async function renderPage(input,destination,hash,datos) {
+    const base=path.relative(path.dirname(destination),'dist').replaceAll('\\','/');
+    let page=await fs.readFile(input,'utf8');
+    for (const [marca,nombre] of page.matchAll(/<!--parte:([\w-]+)-->/g)) page=page.replace(marca,()=>partes[nombre]);
+    for (const [nombre,fn] of Object.entries(plantillas)) if (page.includes(`<!--${nombre}-->`)) page=page.replace(`<!--${nombre}-->`,()=>fn(datos));
+    // Toda imagen lleva sus medidas reales: el navegador le guarda el lugar y nada salta al cargar.
+    for (const [img,ruta] of page.matchAll(/<img src="(?:\.\.\/)*(assets\/[^"]+)"(?![^>]*\bwidth=)[^>]*>/g)) {
+        const {width,height}=await sharp(path.join('dist',ruta)).metadata();
+        page=page.replace(img,img.replace('<img ',`<img width="${width}" height="${height}" `));
+    }
+    // Mona Sans no trae el signo de colón: en el cuerpo se dibuja con su misma letra, y queda escrito para quien lee con voz.
+    const cuerpo=page.indexOf('<body'); page=page.slice(0,cuerpo)+page.slice(cuerpo).replace(/₡(?=\d)/g,'<span class="oculto">₡</span><svg class="colon" aria-hidden="true"><use href="#colon"/></svg>');
+    page=page.replaceAll('__BASE__',base?`${base}/`:'./').replaceAll('__WA_PROYECTO__',WA_PROYECTO).replaceAll('__WA__',WA).replaceAll('__ASSET_VERSION__',hash);
     // Etiquetas para compartir: necesitan URL absolutas. Sin SITE_URL se quita el bloque (mejor nada que un enlace roto).
     const site=SITE_URL.trim().replace(/\/+$/,'');
     if (site) page=page.replaceAll('__SITE_URL__',site).replace(/[ \t]*<!--\/?social-url-->\r?\n/g,'');
@@ -187,8 +230,11 @@ export async function html() {
     const js=await fs.readFile('dist/js/app.min.js');
     const hash=createHash('sha256').update(css).update(js).digest('hex').slice(0,12);
     const offerHash=createHash('sha256').update(await fs.readFile('dist/css/arreglo-web.min.css')).digest('hex').slice(0,12);
-    await renderPage('src/index.html','dist/index.html',hash);
-    await renderPage('src/arreglo-web.html','dist/arreglo-web/index.html',offerHash);
+    const datos=await catalogo();
+    for (const file of await fs.readdir('src/partes')) partes[path.basename(file,'.html')]=(await fs.readFile(path.join('src/partes',file),'utf8')).trim();
+    await renderPage('src/index.html','dist/index.html',hash,datos);
+    await renderPage('src/proyectos.html','dist/proyectos/index.html',hash,datos);
+    await renderPage('src/arreglo-web.html','dist/arreglo-web/index.html',offerHash,datos);
     if (!SITE_URL.trim()) console.warn('SITE_URL vacío: la vista previa al compartir saldrá sin imagen. Define SITE_URL en gulpfile.js y recompila.');
     // Caché del navegador (Netlify lee dist/_headers). CSS y JS llevan ?v=<hash>: cambian de URL
     // cuando cambia su contenido, así que pueden cachearse un año. Las imágenes conservan su nombre:
@@ -213,7 +259,7 @@ export async function report() {
 
 function productionMode(done) {production=true;done();}
 function developmentMode(done) {production=false;done();}
-// Dependencia explícita: scripts espera a images para comprobar las capturas.
+// Dependencia explícita: html espera a images para comprobar las capturas.
 const compile=series(clean,parallel(styles,images,videos,social,fonts),scripts,html,report);
 export const build=series(productionMode,compile);
 

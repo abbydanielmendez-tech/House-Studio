@@ -1,0 +1,18 @@
+// PRECIOS: tres filas gigantes. Al pasar, la fila se abre y muestra un pedazo de mundo.
+.precios { padding: clamp(80px, 8vw, 160px) 0 clamp(60px, 6vw, 120px); }
+.precio { position: relative; display: grid; grid-template-columns: 1fr auto; align-content: center; min-height: 19.2vw; padding: 1.8vw var(--m); isolation: isolate; overflow: clip; transition: color .25s;
+    &::before { content: ""; position: absolute; inset: 0 var(--m) auto; height: 1px; background: var(--linea-clara); z-index: -2; }
+    &::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--foto) 50% var(--y, 50%) / cover; clip-path: inset(var(--arriba, 50%) 0 calc(100% - var(--arriba, 50%))); transition: clip-path .5s var(--sale); }
+    &:focus-visible { outline-offset: -6px; }
+}
+.precio__n, .precio__v { font-size: clamp(50px, 10vw, 220px); line-height: .92; letter-spacing: -.055em; }
+.precio__n { margin-left: -.04em; } .precio__v { text-align: right; white-space: nowrap; }
+.precio__d, .precio__i { font-size: clamp(16px, 1.95vw, 40px); line-height: 1.3; letter-spacing: -.015em; color: var(--gris-claro); transition: color .25s, opacity .2s; margin-top: .35em; } .precio__i { text-align: right; }
+.precio__b { position: absolute; right: var(--m); bottom: 1.7vw; opacity: 0; transform: translateY(8px); transition: opacity .2s, transform .35s var(--sale); .claro & { background: var(--claro); color: #000; } }
+.precios__nota { margin: 0 var(--m); padding-top: 26px; border-top: 1px solid var(--linea-clara); max-width: none; font-weight: 400; color: var(--gris-claro); columns: 1; text-wrap: pretty; a { color: var(--tinta); text-decoration: underline; text-underline-offset: 4px; } }
+@media (hover: hover) and (pointer: fine) { .precio:hover, .precio:focus-visible { color: #fff; &::after { clip-path: inset(0); } .precio__d { color: #fff; } .precio__i { opacity: 0; } .precio__b { opacity: 1; transform: none; } } }
+@media (max-width: 860px) {
+    .precios { padding-top: 40px; }
+    .precio { grid-template-columns: 1fr; padding-block: 26px 30px; row-gap: 0; min-height: 0; .precio__n { order: 0; } .precio__d { order: 1; margin-top: 4px; } .precio__v { order: 2; text-align: left; margin-top: 26px; margin-left: -.03em; } .precio__i { order: 3; text-align: left; margin-top: 6px; } &::after { clip-path: none; opacity: 0; } }
+    .precio__b, .claro .precio__b { order: 4; position: static; justify-self: start; margin-top: 20px; opacity: 1; transform: none; background: #000; color: var(--claro); }
+}

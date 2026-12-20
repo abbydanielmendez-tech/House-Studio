@@ -1,41 +1,53 @@
 <!doctype html>
 <!--
-HOUSE-STUDIO · ARREGLO-WEB.HTML → dist/arreglo-web/index.html
-Página de oferta para enviar por WhatsApp. No carga la intro, el video ni app.min.js: abre directo.
+HOUSE STUDIO · ARREGLO WEB (src/arreglo-web.html → dist/arreglo-web/index.html)
+Página de oferta para enviar por WhatsApp. No usa JavaScript: abre directo.
 MAPA: cabecera → propuesta y ejemplo → qué arreglo → precios → cómo trabajo → proyectos → preguntas → cierre.
 Estilos: src/scss/arreglo-web.scss. Los números 1–5 del celular de ejemplo corresponden a la lista #arreglos.
 -->
-<html lang="es" data-theme="dark">
+<html lang="es">
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width,initial-scale=1" />
-        <meta name="theme-color" content="#0b0b0c" />
-        <meta name="description" content="Arreglo tu página web en 72 horas: WhatsApp, precios, Google y versión para celular. ₡60.000 + IVA. House-Studio, Costa Rica." />
-        <title>Arreglo tu página web en 72 horas — House-Studio</title>
+        <meta name="theme-color" content="#000000" />
+        <meta name="color-scheme" content="dark" />
+        <meta name="description" content="Arreglo tu página web en 72 horas: WhatsApp, precios, Google y versión para celular. ₡60.000 + IVA. House Studio, Costa Rica." />
+        <title>Arreglo tu página web en 72 horas — House Studio</title>
         <meta property="og:type" content="website" />
-        <meta property="og:site_name" content="House-Studio" />
+        <meta property="og:site_name" content="House Studio" />
         <meta property="og:locale" content="es_CR" />
         <meta property="og:title" content="Arreglo tu página web en 72 horas" />
         <meta property="og:description" content="Hasta 5 correcciones para que tus clientes te encuentren y te escriban. ₡60.000 + IVA." />
         <meta name="twitter:card" content="summary_large_image" />
+        <link rel="canonical" href="https://house-studio.netlify.app/arreglo-web/" />
         <meta property="og:url" content="https://house-studio.netlify.app/arreglo-web/" />
         <meta property="og:image" content="https://house-studio.netlify.app/assets/og-image.jpg" />
-        <link rel="stylesheet" href="../css/arreglo-web.min.css?v=833e160cbbc9" />
-        <link rel="icon" href="../assets/avatar.webp" />
-        <link rel="preload" as="font" href="../assets/fonts/lemon-milk-400.otf" type="font/otf" crossorigin />
-        <script>
-            // Mismo tema que el portafolio, si la persona ya eligió uno.
-            try { if (localStorage.getItem('house-studio-atmosphere-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}
-        </script>
+        <link rel="stylesheet" href="../css/arreglo-web.min.css?v=d67d7a5b6dc5" />
+        <link rel="icon" href="../assets/icono.svg" type="image/svg+xml" />
+        <link rel="preload" as="font" href="../assets/fonts/mona-sans.woff2" type="font/woff2" crossorigin />
     </head>
     <body>
+        <!-- Trazos compartidos: la palabra-marca (Mona Sans, OFL), el logo chico, el signo de colón y los íconos. -->
+<svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <defs>
+        <g id="marca-letras"><path d="M0 353V4.1H46.2V353ZM123.4 353V4.1H170.1V353ZM35.2 193.5V153.3H135V193.5Z"/><path d="M354.4 357.3Q318 357.3 288.7 345.4Q259.4 333.6 238.3 310.6Q217.2 287.6 206.2 254.4Q195.1 221.1 195.1 178.6Q195.1 135.8 206.3 102.6Q217.5 69.4 238.4 46.6Q259.4 23.7 288.7 11.9Q318 0 354.4 0Q391.1 0 420.4 11.9Q449.7 23.8 470.7 46.7Q491.8 69.7 502.9 102.8Q513.9 135.8 513.9 178.6Q513.9 221.3 502.7 254.6Q491.5 287.9 470.5 310.7Q449.4 333.6 420.1 345.4Q390.8 357.3 354.4 357.3ZM354.4 313Q388.1 313 412.1 296.9Q436 280.9 448.8 250.9Q461.5 220.8 461.5 178.6Q461.5 146.4 454.2 121.6Q446.8 96.7 433 79.5Q419.2 62.2 399.3 53.3Q379.5 44.3 354.4 44.3Q320.9 44.3 297.1 60.2Q273.2 76 260.5 106Q247.7 136 247.7 178.6Q247.7 210.5 255.1 235.6Q262.4 260.7 276.1 277.9Q289.8 295.1 309.6 304Q329.3 313 354.4 313Z"/><path d="M589.2 357.8Q570.9 357.8 558.8 349.2Q546.8 340.5 541 322.3Q535.3 304 535.3 275.4V100.9H579.5V271.1Q579.5 291.2 582.7 302.3Q585.9 313.3 592.3 317.5Q598.7 321.7 607.8 321.7Q621 321.7 628.7 313.1Q636.3 304.4 639.7 288.7Q643 273.1 643 252.1V100.9H687.1V353H644.5L643 318.8H641.1Q634.5 337.3 621.5 347.5Q608.6 357.8 589.2 357.8Z"/><path d="M772.2 357.8Q754.8 357.8 741.4 352.6Q727.9 347.5 718.5 337Q709.1 326.6 704.3 311.1Q699.5 295.6 699.3 274.8H739.8Q739.8 291.5 742.9 303.2Q746.1 315 753.1 321Q760 327.1 771.8 327.1Q786.3 327.1 792.7 317.6Q799.1 308.1 799.1 293Q799.1 279.4 794.5 270.5Q789.8 261.5 780.5 254.1Q771.2 246.7 756.5 238.6Q741.8 230.2 730.1 220.2Q718.3 210.2 711.5 196.1Q704.6 182 704.6 161.7Q704.6 139.9 712.5 125.5Q720.5 111.1 735.7 103.7Q750.9 96.4 771.9 96.4Q792.5 96.4 807.8 104.3Q823.1 112.3 831.6 129.6Q840.2 147 839.9 175.1H800.4Q800 158.3 797.1 147.6Q794.2 136.9 788.1 131.7Q782.1 126.5 771.4 126.5Q757.4 126.5 752.2 135.3Q747 144.1 747 157.8Q747 170.4 752.2 179.1Q757.4 187.8 766.5 194.1Q775.5 200.5 786.5 206.9Q805.4 216.8 817.9 227.8Q830.3 238.9 836.6 253.3Q842.8 267.7 842.8 287.8Q842.8 309.4 834.7 325.2Q826.6 341 810.7 349.4Q794.9 357.8 772.2 357.8Z"/><path d="M926.6 357.8Q899.8 357.8 882.6 342.9Q865.3 327.9 857.2 298.7Q849.1 269.5 849.1 226.5Q849.1 184.2 856.9 155.1Q864.7 126.1 881.9 111Q899 96 926.6 96Q955 96 971.3 112.5Q987.6 129.1 994 160Q1000.5 190.9 999.4 233.8H893.3Q893.3 268.9 897.2 288.5Q901.1 308 908.7 315.8Q916.4 323.6 926.6 323.6Q942.2 323.6 948.9 310.9Q955.5 298.1 957.4 274.7H1000Q997.4 306.1 987.6 324.2Q977.8 342.3 962.2 350Q946.6 357.8 926.6 357.8ZM892.8 212.9 888.6 204.8H960.9L957.1 213.1Q956.8 179.6 952.7 161.7Q948.6 143.8 942 137Q935.4 130.3 926.6 130.3Q916.7 130.3 909.4 137.3Q902 144.3 897.8 162.2Q893.6 180 892.8 212.9Z"/></g>
+        <symbol id="logo" viewBox="0 0 1000 357"><use href="#marca-letras"/></symbol>
+        <symbol id="colon" viewBox="0 -800 771 880"><path d="M402.9 8.9Q321.7 8.9 255.7 -16.8Q189.7 -42.4 141.9 -91.1Q94.1 -139.7 68.8 -208.9Q43.4 -278 43.4 -364.4Q43.4 -451.4 69.1 -520.4Q94.7 -589.3 142.2 -637.6Q189.7 -686 255.7 -711.6Q321.7 -737.3 402.9 -737.3Q493 -737.3 563.6 -706.1Q634.3 -674.9 678.9 -618.3Q723.4 -561.7 734.3 -484.6H623.6Q613.9 -531.4 584.1 -566.9Q554.4 -602.4 508.6 -622.7Q462.7 -643 402.9 -643Q327 -643 271.7 -610.2Q216.4 -577.4 186.2 -515.2Q156 -453 156 -364.4Q156 -298.4 173.4 -246.3Q190.9 -194.1 222.9 -158.4Q255 -122.7 300.4 -104.1Q345.9 -85.4 402.9 -85.4Q461.9 -85.4 508.2 -105.4Q554.6 -125.4 584.7 -161.8Q614.9 -198.1 623.6 -246.6H734.3Q725.1 -169.4 680.4 -111.8Q635.7 -54.1 564.5 -22.6Q493.3 8.9 402.9 8.9Z"/><path d="M300 78 L500 -806 L572 -806 L372 78Z M448 78 L648 -806 L720 -806 L520 78Z" transform="translate(-70 0)"/></symbol>
+        <symbol id="flecha" viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+        <symbol id="i-izq" viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+        <symbol id="i-der" viewBox="0 0 16 16"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+        <symbol id="i-ver" viewBox="0 0 16 16"><path d="M5 3.2v9.6L12.8 8z"/></symbol>
+        <symbol id="i-pausa" viewBox="0 0 16 16"><path d="M4.5 3h2.4v10H4.5zM9.1 3h2.4v10H9.1z"/></symbol>
+        <symbol id="mano" viewBox="0 0 22 24"><path d="M2 1.5 20 10l-7.6 2.6L9 20.5z" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+    </defs>
+</svg>
         <a class="skip" href="#contenido">Saltar al contenido</a>
         <header class="top wrap">
-            <a class="wordmark" href="../" aria-label="House-Studio, ir al portafolio">House<span>Studio®</span></a>
+            <a class="wordmark" href="../" aria-label="House Studio, ir al inicio"><svg aria-hidden="true"><use href="#logo"/></svg></a>
             <nav aria-label="Navegación de la página">
                 <a class="top-link" href="#precios">Precios</a>
                 <a class="top-link" href="#preguntas">Preguntas</a>
-                <a class="top-wa" href="https://wa.me/50662395171?text=Hola%2C%20vi%20la%20p%C3%A1gina%20de%20arreglo%20web%20y%20quiero%20hacer%20una%20consulta." target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                <a class="btn btn-main" href="https://wa.me/50662395171?text=Hola%2C%20vi%20la%20p%C3%A1gina%20de%20arreglo%20web%20y%20quiero%20hacer%20una%20consulta." target="_blank" rel="noopener noreferrer">WhatsApp</a>
             </nav>
         </header>
 
@@ -44,7 +56,7 @@ Estilos: src/scss/arreglo-web.scss. Los números 1–5 del celular de ejemplo co
                 <div class="hero-copy">
                     <h1>Arreglo tu página web en <em>72 horas.</em></h1>
                     <p class="lead">Para negocios que ya tienen buenas reseñas, pero cuya página hace difícil ver precios o escribir. Corrijo hasta cinco cosas concretas, sin rehacerla.</p>
-                    <p class="hero-price"><strong>₡60.000</strong> + IVA</p>
+                    <p class="hero-price"><strong><span class="oculto">₡</span><svg class="colon" aria-hidden="true"><use href="#colon"/></svg>60.000</strong> + IVA</p>
                     <a class="btn btn-main" href="https://wa.me/50662395171?text=Hola%2C%20quiero%20que%20revis%C3%A9s%20mi%20p%C3%A1gina%20web.%20Este%20es%20el%20enlace%3A%20" target="_blank" rel="noopener noreferrer">Mandame el enlace de tu página</a>
                     <p class="hint">Te respondo qué corregiría antes de que pagués nada.</p>
                 </div>
@@ -68,7 +80,7 @@ Estilos: src/scss/arreglo-web.scss. Los números 1–5 del celular de ejemplo co
                                 <div class="new-search"><i class="n">3</i><span>Tour en kayak por el manglar</span><small>Salidas diarias. Reservá por WhatsApp.</small></div>
                                 <div class="new-photo"></div>
                                 <div class="new-title"><i class="n">4</i>Kayak por<br />el manglar</div>
-                                <div class="new-price"><i class="n">2</i><strong>₡25.000</strong> por persona</div>
+                                <div class="new-price"><i class="n">2</i><strong><span class="oculto">₡</span><svg class="colon" aria-hidden="true"><use href="#colon"/></svg>25.000</strong> por persona</div>
                                 <div class="new-links"><i class="n">5</i>Google · Instagram</div>
                                 <div class="new-wa"><i class="n">1</i>Reservar por WhatsApp</div>
                             </div>
@@ -78,7 +90,7 @@ Estilos: src/scss/arreglo-web.scss. Los números 1–5 del celular de ejemplo co
                 </figure>
             </section>
 
-            <section class="fixes wrap" id="arreglos" aria-labelledby="t-arreglos">
+            <section class="fixes wrap claro" id="arreglos" aria-labelledby="t-arreglos">
                 <h2 id="t-arreglos">Cinco arreglos que tu cliente nota</h2>
                 <ol>
                     <li><h3>WhatsApp con el mensaje listo</h3><p>Un botón visible que abre el chat con la consulta ya escrita.</p></li>
@@ -96,7 +108,7 @@ Estilos: src/scss/arreglo-web.scss. Los números 1–5 del celular de ejemplo co
                     <div class="plans">
                         <article class="plan plan-main">
                             <h3>Arreglo exprés</h3>
-                            <p class="amount">₡60.000 <small>+ IVA</small></p>
+                            <p class="amount"><span class="oculto">₡</span><svg class="colon" aria-hidden="true"><use href="#colon"/></svg>60.000 <small>+ IVA</small></p>
                             <p>Para la página que ya tenés.</p>
                             <ul>
                                 <li>Hasta 5 correcciones</li>
@@ -109,7 +121,7 @@ Estilos: src/scss/arreglo-web.scss. Los números 1–5 del celular de ejemplo co
                         </article>
                         <article class="plan">
                             <h3>Página de reservas</h3>
-                            <p class="amount">₡145.000 <small>+ IVA</small></p>
+                            <p class="amount"><span class="oculto">₡</span><svg class="colon" aria-hidden="true"><use href="#colon"/></svg>145.000 <small>+ IVA</small></p>
                             <p>Una página nueva para tours o cabinas, en español e inglés.</p>
                             <ul>
                                 <li>Hasta 6 tours o habitaciones</li>
@@ -121,7 +133,7 @@ Estilos: src/scss/arreglo-web.scss. Los números 1–5 del celular de ejemplo co
                         </article>
                         <article class="plan">
                             <h3>Sitio de reservas</h3>
-                            <p class="amount">₡245.000 <small>+ IVA</small></p>
+                            <p class="amount"><span class="oculto">₡</span><svg class="colon" aria-hidden="true"><use href="#colon"/></svg>245.000 <small>+ IVA</small></p>
                             <p>Todo lo de la página, con espacio para explicar cada tour.</p>
                             <ul>
                                 <li>Una página por tour, hasta 6</li>
@@ -132,14 +144,14 @@ Estilos: src/scss/arreglo-web.scss. Los números 1–5 del celular de ejemplo co
                         </article>
                     </div>
                     <div class="price-notes">
-                        <p><strong>Si empezás con el arreglo</strong> y en 30 días pedís la Página de reservas, te descuento ₡30.000.</p>
-                        <p><strong>Mantenimiento opcional:</strong> ₡15.000 + IVA al mes, con hasta 2 cambios pequeños, revisión y respaldo.</p>
+                        <p><strong>Si empezás con el arreglo</strong> y en 30 días pedís la Página de reservas, te descuento <span class="oculto">₡</span><svg class="colon" aria-hidden="true"><use href="#colon"/></svg>30.000.</p>
+                        <p><strong>Mantenimiento opcional:</strong> <span class="oculto">₡</span><svg class="colon" aria-hidden="true"><use href="#colon"/></svg>15.000 + IVA al mes, con hasta 2 cambios pequeños, revisión y respaldo.</p>
                         <p><strong>No incluido:</strong> dominio, hosting y plataformas. Los pagás vos y quedan a tu nombre.</p>
                     </div>
                 </div>
             </section>
 
-            <section class="steps wrap" aria-labelledby="t-pasos">
+            <section class="steps wrap claro" aria-labelledby="t-pasos">
                 <h2 id="t-pasos">Cómo trabajo</h2>
                 <ol>
                     <li><h3>Me mandás el enlace</h3><p>Reviso tu página en el celular y te digo qué corregiría.</p></li>
@@ -153,11 +165,11 @@ Estilos: src/scss/arreglo-web.scss. Los números 1–5 del celular de ejemplo co
                 <h2 id="t-proyectos">Así diseño</h2>
                 <p class="work-intro">Son proyectos de concepto: los diseñé y programé para mi portafolio, no por encargo.</p>
                 <div class="work-grid">
-                    <a href="https://brasaelartedelfuego.netlify.app/" target="_blank" rel="noopener noreferrer"><img src="../assets/BRASA.webp" alt="Página de inicio de Brasa Restaurante" loading="lazy" decoding="async" /><span>Brasa Restaurante <small>Concepto</small></span></a>
-                    <a href="https://nebulatte.netlify.app/" target="_blank" rel="noopener noreferrer"><img src="../assets/Nebulatte.webp" alt="Página de inicio de Cafetería Nebulatte" loading="lazy" decoding="async" /><span>Cafetería Nebulatte <small>Concepto</small></span></a>
-                    <a href="https://club-27.netlify.app/" target="_blank" rel="noopener noreferrer"><img src="../assets/Club27.webp" alt="Página de inicio de la barbería Club-27" loading="lazy" decoding="async" /><span>Barbería Club-27 <small>Concepto</small></span></a>
+                    <a href="https://brasaelartedelfuego.netlify.app/" target="_blank" rel="noopener noreferrer"><img src="../assets/chicas/BRASA.webp" width="800" height="455" alt="Página de inicio de Brasa Restaurante" loading="lazy" decoding="async" /><span>Brasa Restaurante <small>Concepto</small></span></a>
+                    <a href="https://nebulatte.netlify.app/" target="_blank" rel="noopener noreferrer"><img src="../assets/chicas/Nebulatte.webp" width="800" height="455" alt="Página de inicio de Cafetería Nebulatte" loading="lazy" decoding="async" /><span>Cafetería Nebulatte <small>Concepto</small></span></a>
+                    <a href="https://club-27.netlify.app/" target="_blank" rel="noopener noreferrer"><img src="../assets/chicas/Club27.webp" width="800" height="455" alt="Página de inicio de la barbería Club-27" loading="lazy" decoding="async" /><span>Barbería Club-27 <small>Concepto</small></span></a>
                 </div>
-                <a class="more" href="../#proyectos">Ver todo el portafolio</a>
+                <a class="btn more" href="../proyectos/">Ver todos los proyectos</a>
             </section>
 
             <section class="faq wrap" id="preguntas" aria-labelledby="t-preguntas">
@@ -180,8 +192,9 @@ Estilos: src/scss/arreglo-web.scss. Los números 1–5 del celular de ejemplo co
         </main>
 
         <footer class="foot wrap">
-            <p>Abby Mendez Alvarez · House-Studio<br />La Suiza, Turrialba, Costa Rica</p>
-            <a href="../">Ir al portafolio</a>
+            <p>© 2026 House Studio. Abby Mendez Alvarez, La Suiza, Turrialba, Costa Rica</p>
+            <a href="../">Ir al inicio</a>
+            <span>Generado por House Studio</span>
         </footer>
     </body>
 </html>

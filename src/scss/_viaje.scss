@@ -1,0 +1,80 @@
+// PORTADA Y MUNDOS. Una escena fija dentro de una sección muy alta; viaje.js la dibuja según el scroll.
+.viaje { position: relative; background: #000; }
+.escena { position: relative; height: 100svh; min-height: 340px; overflow: clip; }
+.js .viaje { height: 660svh; .escena { position: sticky; top: 0; } }
+.mundo { position: absolute; inset: 0; overflow: clip; background: #000; color: var(--claro); &[data-tema="oscuro"] { color: #000; } }
+.mundo__foto { position: absolute; inset: 0; overflow: clip; picture, img { width: 100%; height: 100%; } img { position: absolute; inset: 0; object-fit: cover; max-width: none; } }
+.mundo__foto .asomo { opacity: 0; transition: opacity .35s; &.ver { opacity: 1; } }
+.mundo__enlace { position: absolute; inset: 0; z-index: 1; visibility: hidden; .activo > & { visibility: visible; } &:focus-visible { outline-offset: -10px; } }
+.mundo__foto { transform-origin: 0 0; will-change: transform; } .mundo:not(.activo) .mundo__foto { cursor: pointer; }
+.fichas { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
+.ficha { color: var(--claro); &[data-tema="oscuro"] { color: #000; } }
+.js .mundo:not(.mundo--uno) { visibility: hidden; }
+
+// La palabra-marca se dibuja a pantalla completa y solo cambia la transformación del grupo: siempre nítida.
+.marca { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 8; }
+.marca__lleno { fill: var(--claro); }
+.marca__linea { fill: none; stroke: #3a3936; stroke-width: 1px; opacity: 0; transition: opacity .5s; .cargando & { opacity: 1; } }
+
+.portada { position: absolute; inset: 0; z-index: 9; pointer-events: none; > * { position: absolute; } button { pointer-events: auto; } }
+.portada__texto { left: var(--m); top: clamp(112px, 8.8vw, 190px); width: min(21.5em, 100% - 2 * var(--m)); font-size: var(--t-intro); line-height: 1.214; letter-spacing: -.015em; color: var(--gris); text-wrap: pretty; b { font-weight: 500; color: var(--claro); } }
+.portada__lista { top: clamp(106px, 8.6vw, 186px); left: 65.2vw; font-size: 16px; line-height: 24px; color: var(--gris);
+    button { position: relative; display: grid; grid-template-columns: 112px auto; padding: 2px 0 2px 22px; text-align: left; transition: color .2s; b { font-weight: 500; }
+        &::before { content: ""; position: absolute; left: 0; top: 10px; width: 8px; height: 8px; background: var(--rojo); opacity: 0; transition: opacity .2s; }
+        &.ver { color: var(--claro); &::before { opacity: 1; } }
+        &:active { color: #fff; }
+    }
+}
+.portada__lado { right: calc(var(--m) - 4px); bottom: 34px; writing-mode: vertical-rl; transform: rotate(180deg); display: flex; align-items: center; gap: 12px; font-size: 16px; line-height: 24px; i { width: 8px; height: 8px; background: var(--rojo); } }
+.portada__o { border-radius: 50%; left: 0; top: 0; }
+.js .portada__texto, .js .portada__lista, .js .portada__lado { transition: opacity .6s, transform .7s var(--sale); }
+.cargando { .portada__texto, .portada__lista, .portada__lado, .cab__nav, .cab__cta, .cab__menu, .marca__linea { transition: none !important; } .portada__texto, .portada__lista, .portada__lado { opacity: 0; transform: translateY(10px); } .portada__lado { transform: rotate(180deg); } .cab__nav, .cab__cta, .cab__menu { opacity: 0; } }
+.js .cab__nav, .js .cab__cta, .js .cab__menu { transition: opacity .6s, transform .16s var(--sale), background-color .2s; }
+
+// Carga: contador arriba a la derecha y una línea fina abajo.
+.carga { position: fixed; inset: 0; z-index: 41; pointer-events: none; color: var(--claro); transition: opacity .3s; span { position: absolute; right: var(--m); top: 32px; font-variant-numeric: tabular-nums; } &::after, i { content: ""; position: absolute; inset: auto var(--m) 18px; height: 1px; background: #1c1b1a; } i { background: var(--claro); z-index: 1; transform: scaleX(0); transform-origin: 0 0; } &.lista { opacity: 0; } }
+
+// Ficha de cada mundo: captura real, una línea y el nombre gigante.
+.ficha { position: absolute; left: var(--m); right: var(--m); bottom: clamp(14px, 1.4vw, 30px); z-index: 2; pointer-events: none; }
+.ficha__dato { display: flex; align-items: flex-end; gap: 16px; margin-bottom: clamp(6px, .9vw, 18px); opacity: 0; transform: translateY(14px); transition: opacity .2s, transform .2s var(--sale);
+    p { display: grid; gap: 2px; max-width: 13em; font-size: 20px; line-height: 26px; letter-spacing: -.01em; span { font-size: 16px; line-height: 22px; letter-spacing: 0; text-wrap: pretty; } }
+    // Halo del color del fondo: el texto se lee aunque pase sobre el pastel o la hamburguesa, y sobre el fondo liso no se ve.
+    p { text-shadow: 0 0 2px var(--velo), 0 0 5px var(--velo), 0 0 10px var(--velo), 0 0 10px var(--velo), 0 0 18px var(--velo), 0 0 18px var(--velo); position: relative; z-index: 0;
+        &::before { content: ""; position: absolute; z-index: -1; inset: -34px -46px; background: radial-gradient(closest-side, var(--velo) 46%, transparent); opacity: .82; }
+    }
+    .ficha.activa > & { opacity: 1; transform: none; transition: opacity .5s .12s, transform .7s var(--sale) .12s; }
+    .ficha.activa.cede > & { opacity: 0; transition: opacity .18s; }
+}
+.ficha__captura { flex: none; width: clamp(112px, 12vw, 240px); aspect-ratio: 16 / 9; overflow: clip; img { width: 100%; height: 100%; object-fit: cover; object-position: top; } }
+.nombre { display: flex; font-size: var(--t-gigante); line-height: .89; letter-spacing: -.055em; margin-left: -.04em; padding-bottom: .1em; margin-bottom: -.1em; overflow: clip; overflow-clip-margin: 0; white-space: nowrap;
+    // Entra desde abajo y sale hacia arriba; al volver, al revés.
+    i { font-style: normal; display: block; transform: translateY(112%); transition: transform .55s var(--mueve); transition-delay: calc(var(--i) * 12ms); }
+    .antes > & i { transform: translateY(-112%); }
+    .ficha.activa > & i { transform: none; transition: transform .95s var(--sale); transition-delay: calc(var(--i) * 26ms); }
+}
+#marca-letras path { vector-effect: non-scaling-stroke; }
+// Los nombres largos dejan lugar a la miniatura.
+.nombre--largo { font-size: clamp(70px, 13.7vw, 300px); line-height: 1; }
+.marcas--escena { z-index: 7; opacity: 0; transition: opacity .2s, color .3s; &.ver { opacity: 1; transition: opacity .5s .15s, color .3s; } }
+// Sin JavaScript: todo apilado y legible.
+html:not(.js) {
+    .escena { height: auto; display: flex; flex-direction: column; } .marca, .marcas--escena, .portada__o, .portada__lista, .cab__menu { display: none; }
+    .portada { position: static; order: -1; padding: 120px var(--m) 60px; > * { position: static; writing-mode: horizontal-tb; transform: none; } } .portada__lado { margin-top: 20px; }
+    .mundos { display: grid; } .mundo { position: relative; height: 100svh; } .mundo[data-tema="oscuro"] .ficha { color: #000; } .ficha__dato { opacity: 1; transform: none; } .nombre i { transform: none; }
+}
+
+@media (max-width: 860px), (orientation: portrait) {
+    .portada__texto { top: 98px; width: min(14.2em, 100% - 2 * var(--m)); line-height: 1.24; }
+    .portada__lista { top: auto; bottom: calc(36vw + 130px); left: var(--m); font-size: 20px; line-height: 28px; button { grid-template-columns: 132px auto; padding: 8px 0 8px 22px; &::before { top: 18px; } } }
+    .portada__lado { right: auto; left: var(--m); bottom: 34px; writing-mode: horizontal-tb; transform: none; gap: 14px; .cargando & { transform: none; } }
+    .ficha__dato { p { font-size: 18px; line-height: 24px; max-width: 13em; } }
+    .ficha { bottom: 22px; }
+    .nombre { line-height: .98; letter-spacing: -.055em; font-size: clamp(60px, 21.2vw, 190px); }
+    .nombre--largo { font-size: clamp(50px, 17.6vw, 160px); }
+}
+@media (max-height: 720px) and (min-width: 861px) { .portada__texto { top: 92px; } .portada__lista { top: 86px; } }
+@media (max-height: 620px) and (max-width: 400px) { .portada__lista { display: none; } }
+@media (max-height: 700px) and (max-width: 860px) { .portada__lista { font-size: 17px; line-height: 22px; button { padding-block: 7px; &::before { top: 14px; } } } .portada__texto { font-size: 22px; top: 84px; } }
+@media (max-height: 560px) { .portada__lista { display: none; } }
+// Teléfono acostado: la palabra a la izquierda y la frase a su lado.
+@media (max-height: 480px) and (orientation: landscape) and (max-width: 860px) { .portada__texto { inset: auto var(--m) 92px auto; width: 13.4em; } .nombre, .nombre--largo { font-size: 104px; } }

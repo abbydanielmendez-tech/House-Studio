@@ -1,35 +1,23 @@
 <!doctype html>
 <!--
-HOUSE-STUDIO · INDEX.HTML
-Este archivo define la estructura de la página, no sus colores ni interacciones.
-MAPA: cabecera → hero → proyectos → banner → identidad visual → pie.
-Los proyectos y la galería se rellenan desde data.js por medio de script.js.
-Conservá los id y las clases: conectan estas secciones con CSS y JavaScript.
-Fuente: src/index.html. La publicación se genera en dist/.
+HOUSE STUDIO · INICIO (src/index.html → dist/index.html)
+MAPA: portada y cinco mundos (una sola escena fija) → estudio → carrete → servicios → proceso → voces → precios → preguntas → piezas → pie.
+Las partes repetidas viven en src/partes; gulpfile.js las inserta. Los textos de proyectos salen de src/js/data.js.
 -->
 <html lang="es">
-    <!-- 01. METADATOS Y RECURSOS: título de la pestaña, descripción, icono y archivos vinculados. -->
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width,initial-scale=1" />
-        <meta name="theme-color" content="#0b0b0c" />
-        <meta name="color-scheme" content="dark light" />
+        <meta name="theme-color" content="#000000" />
+        <meta name="color-scheme" content="dark" />
         <meta name="author" content="Abby Mendez Alvarez" />
-        <meta
-            name="description"
-            content="House-Studio, el portafolio de Abby Mendez Alvarez. Desarrollo web, interfaces e identidad visual desde Costa Rica."
-        />
-        <title>House-Studio — Portafolio de Abby</title>
-        <!-- Vista previa al compartir el enlace (WhatsApp, redes). Las URL absolutas las completa gulpfile.js
-             con SITE_URL; si está vacío, el bloque de imagen y URL no se publica. Ver README. -->
+        <meta name="description" content="House Studio es el estudio de Abby Mendez Alvarez en Costa Rica: diseño y desarrollo de páginas web, interfaces e identidad visual con personalidad." />
+        <title>House Studio — Diseño y desarrollo web en Costa Rica</title>
         <meta property="og:type" content="website" />
-        <meta property="og:site_name" content="House-Studio" />
+        <meta property="og:site_name" content="House Studio" />
         <meta property="og:locale" content="es_CR" />
-        <meta property="og:title" content="House-Studio — Portafolio de Abby" />
-        <meta
-            property="og:description"
-            content="House-Studio, el portafolio de Abby Mendez Alvarez. Desarrollo web, interfaces e identidad visual desde Costa Rica."
-        />
+        <meta property="og:title" content="House Studio — Diseño y desarrollo web en Costa Rica" />
+        <meta property="og:description" content="Páginas web, interfaces e identidad visual con personalidad. Desde La Suiza, Turrialba." />
         <meta name="twitter:card" content="summary_large_image" />
         <link rel="canonical" href="https://house-studio.netlify.app/" />
         <meta property="og:url" content="https://house-studio.netlify.app/" />
@@ -37,14 +25,13 @@ Fuente: src/index.html. La publicación se genera en dist/.
         <meta property="og:image:type" content="image/jpeg" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
-        <meta property="og:image:alt" content="Escritorio de House-Studio de noche, con lámpara, televisor antiguo y la ciudad bajo la lluvia" />
+        <meta property="og:image:alt" content="La palabra House en letras gigantes; dentro de la O salta el mono del estudio con una rebanada de pizza" />
         <meta name="twitter:image" content="https://house-studio.netlify.app/assets/og-image.jpg" />
-        <!-- Datos estructurados para buscadores (Google): quién es el estudio, dónde está y cómo contactarlo. -->
         <script type="application/ld+json">
         {
             "@context": "https://schema.org",
             "@type": "ProfessionalService",
-            "name": "House-Studio",
+            "name": "House Studio",
             "description": "Diseño y desarrollo web, interfaces e identidad visual.",
             "founder": { "@type": "Person", "name": "Abby Mendez Alvarez", "jobTitle": "Diseñador y desarrollador web" },
             "areaServed": "CR",
@@ -54,234 +41,227 @@ Fuente: src/index.html. La publicación se genera en dist/.
             "knowsAbout": ["Diseño web", "Desarrollo frontend", "Identidad visual", "Branding"]
         }
         </script>
-        <!-- Salidas generadas por npm run build. Editá src/scss y src/js. -->
-        <link rel="stylesheet" href="css/app.min.css?v=d4b518715275" />
-        <script src="js/app.min.js?v=d4b518715275" defer></script>
-        <link rel="icon" href="assets/avatar.webp" />
-        <!-- Tipografía de títulos (Lemon Milk): se pide temprano para evitar el cambio de fuente visible. -->
-        <link rel="preload" as="font" href="assets/fonts/lemon-milk-400.otf" type="font/otf" crossorigin />
-        <!-- La imagen del escritorio de la intro es lo primero que se ve: se pide con prioridad. -->
-        <link rel="preload" as="image" href="assets/intro/estudio-hd.webp" type="image/webp" fetchpriority="high" />
-        <!-- Primero los datos; después la lógica. Gulp compila SASS y reúne los scripts. -->
-    <script>
-            // .js: hay JavaScript (las imágenes pueden aparecer con fundido). El tema se aplica antes de pintar.
-            document.documentElement.classList.add('js');
-            try {
-                const saved = localStorage.getItem('house-studio-atmosphere-theme');
-                document.documentElement.dataset.theme = ['dark','light'].includes(saved) ? saved : 'dark';
-            } catch { document.documentElement.dataset.theme = 'dark'; }
-        </script>
-
-
+        <script>document.documentElement.classList.add('js')</script>
+        <link rel="preload" as="font" href="assets/fonts/mona-sans.woff2" type="font/woff2" crossorigin />
+        <link rel="stylesheet" href="css/app.min.css?v=378ffa12ad8a" />
+        <link rel="icon" href="assets/icono.svg" type="image/svg+xml" />
+        <script src="js/app.min.js?v=378ffa12ad8a" defer></script>
     </head>
-    <body>
-        <!-- ENTRADA CRT: oculta por defecto; intro.js la abre como diálogo modal. -->
-        <dialog id="studio-intro" aria-label="Bienvenida a House-Studio" aria-describedby="intro-status">
-            <div class="intro-stage">
-                <img class="intro-room" src="assets/intro/estudio-hd.webp" alt="" fetchpriority="high" decoding="async" />
-                <div class="intro-rain" aria-hidden="true"></div>
-                <div class="intro-glow" aria-hidden="true"></div>
-                <div class="intro-dim" aria-hidden="true"></div>
-                <div class="intro-dust" aria-hidden="true"></div>
-                <div class="intro-vcr" aria-hidden="true"></div>
-                <button class="intro-lamp" type="button" aria-pressed="true" aria-label="Lámpara del escritorio"></button>
-                <div class="intro-cassettes" role="group" aria-label="Casetes interactivos"><button class="intro-cassette" type="button" aria-label="Reproducir casete DISEÑO WEB" aria-pressed="false" data-info="INTERFACES CLARAS" style="--left:0%;--top:44%;--order:1;--angle:-2deg;--tape:#9a4e38">
- <span class="tape-face tape-front"><small>01</small><b>DISEÑO WEB</b></span>
- <span class="tape-face tape-back"></span>
- <span class="tape-face tape-top"><span class="tape-label"><strong>HOUSE-STUDIO</strong><span class="tape-reels"><i></i><i></i></span><small>VHS · DISEÑO WEB</small></span></span>
- <span class="tape-face tape-bottom"></span><span class="tape-face tape-left"></span><span class="tape-face tape-right"></span>
- </button><button class="intro-cassette" type="button" aria-label="Reproducir casete FRONTEND" aria-pressed="false" data-info="HTML · CSS · JS" style="--left:0%;--top:22%;--order:2;--angle:1deg;--tape:#315a57">
- <span class="tape-face tape-front"><small>02</small><b>FRONTEND</b></span>
- <span class="tape-face tape-back"></span>
- <span class="tape-face tape-top"><span class="tape-label"><strong>HOUSE-STUDIO</strong><span class="tape-reels"><i></i><i></i></span><small>VHS · FRONTEND</small></span></span>
- <span class="tape-face tape-bottom"></span><span class="tape-face tape-left"></span><span class="tape-face tape-right"></span>
- </button><button class="intro-cassette" type="button" aria-label="Reproducir casete BACKEND" aria-pressed="false" data-info="JAVA · APRENDIENDO" style="--left:0%;--top:0%;--order:3;--angle:-1deg;--tape:#45425e">
- <span class="tape-face tape-front"><small>03</small><b>BACKEND</b></span>
- <span class="tape-face tape-back"></span>
- <span class="tape-face tape-top"><span class="tape-label"><strong>HOUSE-STUDIO</strong><span class="tape-reels"><i></i><i></i></span><small>VHS · BACKEND</small></span></span>
- <span class="tape-face tape-bottom"></span><span class="tape-face tape-left"></span><span class="tape-face tape-right"></span>
- </button><button class="intro-cassette" type="button" aria-label="Reproducir casete BRANDING" aria-pressed="false" data-info="LOGOS E IDENTIDAD" style="--left:49%;--top:44%;--order:1;--angle:-2deg;--tape:#a0773d">
- <span class="tape-face tape-front"><small>04</small><b>BRANDING</b></span>
- <span class="tape-face tape-back"></span>
- <span class="tape-face tape-top"><span class="tape-label"><strong>HOUSE-STUDIO</strong><span class="tape-reels"><i></i><i></i></span><small>VHS · BRANDING</small></span></span>
- <span class="tape-face tape-bottom"></span><span class="tape-face tape-left"></span><span class="tape-face tape-right"></span>
- </button><button class="intro-cassette" type="button" aria-label="Reproducir casete CARMENCITA" aria-pressed="false" data-info="REPOSTERÍA DE CASA" style="--left:49%;--top:22%;--order:2;--angle:1deg;--tape:#843744">
- <span class="tape-face tape-front"><small>05</small><b>CARMENCITA</b></span>
- <span class="tape-face tape-back"></span>
- <span class="tape-face tape-top"><span class="tape-label"><strong>HOUSE-STUDIO</strong><span class="tape-reels"><i></i><i></i></span><small>VHS · CARMENCITA</small></span></span>
- <span class="tape-face tape-bottom"></span><span class="tape-face tape-left"></span><span class="tape-face tape-right"></span>
- </button><button class="intro-cassette" type="button" aria-label="Reproducir casete MOONFLOWER" aria-pressed="false" data-info="CROCHET &amp; ART" style="--left:49%;--top:0%;--order:3;--angle:-1deg;--tape:#776581">
- <span class="tape-face tape-front"><small>06</small><b>MOONFLOWER</b></span>
- <span class="tape-face tape-back"></span>
- <span class="tape-face tape-top"><span class="tape-label"><strong>HOUSE-STUDIO</strong><span class="tape-reels"><i></i><i></i></span><small>VHS · MOONFLOWER</small></span></span>
- <span class="tape-face tape-bottom"></span><span class="tape-face tape-left"></span><span class="tape-face tape-right"></span>
- </button></div>
-                <p class="intro-hint" aria-hidden="true">ARRASTRÁ UN CASETE A LA VIDEOGRABADORA</p>
-                <span class="intro-tv-label" aria-hidden="true">HOUSE-STUDIO</span>
-                <div class="intro-screen">
-                    <div class="intro-channel" aria-live="polite"><span class="intro-play">▶ PLAY</span><span class="intro-ch">CH 01</span></div>
-                    <div><h2 class="intro-title">HOUSE<br>STUDIO</h2><p class="intro-tagline">WEB · APPS · BRANDING</p></div>
-                    <div class="intro-progress-row">
-                        <div class="intro-progress" role="progressbar" aria-label="Preparando la entrada" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="intro-progress-fill"></div></div>
-                        <span class="intro-percent" aria-hidden="true">0%</span>
+    <body class="inicio">
+        <!-- Trazos compartidos: la palabra-marca (Mona Sans, OFL), el logo chico, el signo de colón y los íconos. -->
+<svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <defs>
+        <g id="marca-letras"><path d="M0 353V4.1H46.2V353ZM123.4 353V4.1H170.1V353ZM35.2 193.5V153.3H135V193.5Z"/><path d="M354.4 357.3Q318 357.3 288.7 345.4Q259.4 333.6 238.3 310.6Q217.2 287.6 206.2 254.4Q195.1 221.1 195.1 178.6Q195.1 135.8 206.3 102.6Q217.5 69.4 238.4 46.6Q259.4 23.7 288.7 11.9Q318 0 354.4 0Q391.1 0 420.4 11.9Q449.7 23.8 470.7 46.7Q491.8 69.7 502.9 102.8Q513.9 135.8 513.9 178.6Q513.9 221.3 502.7 254.6Q491.5 287.9 470.5 310.7Q449.4 333.6 420.1 345.4Q390.8 357.3 354.4 357.3ZM354.4 313Q388.1 313 412.1 296.9Q436 280.9 448.8 250.9Q461.5 220.8 461.5 178.6Q461.5 146.4 454.2 121.6Q446.8 96.7 433 79.5Q419.2 62.2 399.3 53.3Q379.5 44.3 354.4 44.3Q320.9 44.3 297.1 60.2Q273.2 76 260.5 106Q247.7 136 247.7 178.6Q247.7 210.5 255.1 235.6Q262.4 260.7 276.1 277.9Q289.8 295.1 309.6 304Q329.3 313 354.4 313Z"/><path d="M589.2 357.8Q570.9 357.8 558.8 349.2Q546.8 340.5 541 322.3Q535.3 304 535.3 275.4V100.9H579.5V271.1Q579.5 291.2 582.7 302.3Q585.9 313.3 592.3 317.5Q598.7 321.7 607.8 321.7Q621 321.7 628.7 313.1Q636.3 304.4 639.7 288.7Q643 273.1 643 252.1V100.9H687.1V353H644.5L643 318.8H641.1Q634.5 337.3 621.5 347.5Q608.6 357.8 589.2 357.8Z"/><path d="M772.2 357.8Q754.8 357.8 741.4 352.6Q727.9 347.5 718.5 337Q709.1 326.6 704.3 311.1Q699.5 295.6 699.3 274.8H739.8Q739.8 291.5 742.9 303.2Q746.1 315 753.1 321Q760 327.1 771.8 327.1Q786.3 327.1 792.7 317.6Q799.1 308.1 799.1 293Q799.1 279.4 794.5 270.5Q789.8 261.5 780.5 254.1Q771.2 246.7 756.5 238.6Q741.8 230.2 730.1 220.2Q718.3 210.2 711.5 196.1Q704.6 182 704.6 161.7Q704.6 139.9 712.5 125.5Q720.5 111.1 735.7 103.7Q750.9 96.4 771.9 96.4Q792.5 96.4 807.8 104.3Q823.1 112.3 831.6 129.6Q840.2 147 839.9 175.1H800.4Q800 158.3 797.1 147.6Q794.2 136.9 788.1 131.7Q782.1 126.5 771.4 126.5Q757.4 126.5 752.2 135.3Q747 144.1 747 157.8Q747 170.4 752.2 179.1Q757.4 187.8 766.5 194.1Q775.5 200.5 786.5 206.9Q805.4 216.8 817.9 227.8Q830.3 238.9 836.6 253.3Q842.8 267.7 842.8 287.8Q842.8 309.4 834.7 325.2Q826.6 341 810.7 349.4Q794.9 357.8 772.2 357.8Z"/><path d="M926.6 357.8Q899.8 357.8 882.6 342.9Q865.3 327.9 857.2 298.7Q849.1 269.5 849.1 226.5Q849.1 184.2 856.9 155.1Q864.7 126.1 881.9 111Q899 96 926.6 96Q955 96 971.3 112.5Q987.6 129.1 994 160Q1000.5 190.9 999.4 233.8H893.3Q893.3 268.9 897.2 288.5Q901.1 308 908.7 315.8Q916.4 323.6 926.6 323.6Q942.2 323.6 948.9 310.9Q955.5 298.1 957.4 274.7H1000Q997.4 306.1 987.6 324.2Q977.8 342.3 962.2 350Q946.6 357.8 926.6 357.8ZM892.8 212.9 888.6 204.8H960.9L957.1 213.1Q956.8 179.6 952.7 161.7Q948.6 143.8 942 137Q935.4 130.3 926.6 130.3Q916.7 130.3 909.4 137.3Q902 144.3 897.8 162.2Q893.6 180 892.8 212.9Z"/></g>
+        <symbol id="logo" viewBox="0 0 1000 357"><use href="#marca-letras"/></symbol>
+        <symbol id="colon" viewBox="0 -800 771 880"><path d="M402.9 8.9Q321.7 8.9 255.7 -16.8Q189.7 -42.4 141.9 -91.1Q94.1 -139.7 68.8 -208.9Q43.4 -278 43.4 -364.4Q43.4 -451.4 69.1 -520.4Q94.7 -589.3 142.2 -637.6Q189.7 -686 255.7 -711.6Q321.7 -737.3 402.9 -737.3Q493 -737.3 563.6 -706.1Q634.3 -674.9 678.9 -618.3Q723.4 -561.7 734.3 -484.6H623.6Q613.9 -531.4 584.1 -566.9Q554.4 -602.4 508.6 -622.7Q462.7 -643 402.9 -643Q327 -643 271.7 -610.2Q216.4 -577.4 186.2 -515.2Q156 -453 156 -364.4Q156 -298.4 173.4 -246.3Q190.9 -194.1 222.9 -158.4Q255 -122.7 300.4 -104.1Q345.9 -85.4 402.9 -85.4Q461.9 -85.4 508.2 -105.4Q554.6 -125.4 584.7 -161.8Q614.9 -198.1 623.6 -246.6H734.3Q725.1 -169.4 680.4 -111.8Q635.7 -54.1 564.5 -22.6Q493.3 8.9 402.9 8.9Z"/><path d="M300 78 L500 -806 L572 -806 L372 78Z M448 78 L648 -806 L720 -806 L520 78Z" transform="translate(-70 0)"/></symbol>
+        <symbol id="flecha" viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+        <symbol id="i-izq" viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+        <symbol id="i-der" viewBox="0 0 16 16"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+        <symbol id="i-ver" viewBox="0 0 16 16"><path d="M5 3.2v9.6L12.8 8z"/></symbol>
+        <symbol id="i-pausa" viewBox="0 0 16 16"><path d="M4.5 3h2.4v10H4.5zM9.1 3h2.4v10H9.1z"/></symbol>
+        <symbol id="mano" viewBox="0 0 22 24"><path d="M2 1.5 20 10l-7.6 2.6L9 20.5z" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+    </defs>
+</svg>
+        <a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cab" data-tema="claro">
+    <a class="cab__logo" href="./" aria-label="House Studio, inicio"><svg aria-hidden="true"><use href="#logo"/></svg><i class="ojo" aria-hidden="true"></i></a>
+    <nav class="cab__nav" aria-label="Principal">
+        <a href="./proyectos/">Proyectos</a>
+        <a href="./#estudio">Estudio</a>
+        <a href="./#servicios">Servicios</a>
+        <a href="./#precios">Precios</a>
+    </nav>
+    <a class="boton cab__cta" href="https://wa.me/50662395171?text=Hola%20Abby%2C%20quiero%20empezar%20un%20proyecto." target="_blank" rel="noopener noreferrer">Empezar un proyecto</a>
+    <button class="cab__menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir el menú"><i></i><i></i></button>
+</header>
+<div class="menu" id="menu" hidden>
+    <nav aria-label="Menú">
+        <a href="./proyectos/">Proyectos</a>
+        <a href="./#estudio">Estudio</a>
+        <a href="./#servicios">Servicios</a>
+        <a href="./#precios">Precios</a>
+    </nav>
+    <p>La Suiza, Turrialba, Costa Rica</p>
+    <a class="boton" href="https://wa.me/50662395171?text=Hola%20Abby%2C%20quiero%20empezar%20un%20proyecto." target="_blank" rel="noopener noreferrer">Empezar un proyecto</a>
+</div>
+        <main id="contenido">
+            <!-- 1. PORTADA Y MUNDOS: una escena fija. El scroll entra por la O y pasa de un mundo al siguiente. -->
+            <section class="viaje" id="inicio" aria-label="Portada y proyectos destacados">
+                <div class="escena">
+                    <div class="mundos">
+                        <article class="mundo mundo--uno" id="mundo-lumus" data-tema="claro">
+                            <div class="mundo__foto"><picture><source media="(orientation:portrait)" srcset="assets/mundos/lumus-v-720.webp 720w, assets/mundos/lumus-v.webp 1080w" sizes="110vw" /><img src="assets/mundos/lumus-h-1400.webp" srcset="assets/mundos/lumus-h-1400.webp 1400w, assets/mundos/lumus-h.webp 2400w" sizes="100vw" width="2400" height="1350" alt="El mono, todo en rojo, salta con una rebanada de pizza en la mano" fetchpriority="high" /></picture></div>
+                            <a class="mundo__enlace" href="https://lumuspizzeria.netlify.app/" target="_blank" rel="noopener noreferrer" data-cursor="Ver Lumus" aria-label="Lumus: Sitio web. Abrir el sitio"></a>
+                            <div class="ficha">
+                                <div class="ficha__dato" style="--velo:#a8120d"><span class="ficha__captura"><img src="assets/chicas/Lumus.webp" width="800" height="455" alt="" loading="lazy" decoding="async" /></span><p><b>Sitio web</b><span>Una pizzería de Turrialba donde cada pizza tiene su propio color.</span></p></div>
+                                <h2 class="nombre" aria-label="Lumus"><i style="--i:0">L</i><i style="--i:1">u</i><i style="--i:2">m</i><i style="--i:3">u</i><i style="--i:4">s</i></h2>
+                            </div>
+                        </article>
+                        <article class="mundo" id="mundo-qburguer" data-tema="oscuro">
+                            <div class="mundo__foto"><picture><source media="(orientation:portrait)" srcset="assets/mundos/qburguer-v-720.webp 720w, assets/mundos/qburguer-v.webp 1080w" sizes="110vw" /><img src="assets/mundos/qburguer-h-1400.webp" srcset="assets/mundos/qburguer-h-1400.webp 1400w, assets/mundos/qburguer-h.webp 2400w" sizes="100vw" width="2400" height="1350" alt="El mono, todo en amarillo, come una hamburguesa sentado sobre otra gigante" decoding="async" /></picture></div>
+                            <a class="mundo__enlace" href="https://q-burguer.netlify.app/" target="_blank" rel="noopener noreferrer" data-cursor="Ver Qburguer" aria-label="Qburguer: Web y marca. Abrir el sitio"></a>
+                            <div class="ficha">
+                                <div class="ficha__dato" style="--velo:#fb9a10"><span class="ficha__captura"><img src="assets/chicas/Qburguer.webp" width="800" height="455" alt="" loading="lazy" decoding="async" /></span><p><b>Web y marca</b><span>Un restaurante de hamburguesas, del menú al papel que las envuelve.</span></p></div>
+                                <h2 class="nombre" aria-label="Qburguer"><i style="--i:0">Q</i><i style="--i:1">b</i><i style="--i:2">u</i><i style="--i:3">r</i><i style="--i:4">g</i><i style="--i:5">u</i><i style="--i:6">e</i><i style="--i:7">r</i></h2>
+                            </div>
+                        </article>
+                        <article class="mundo" id="mundo-carmencita" data-tema="claro">
+                            <div class="mundo__foto"><picture><source media="(orientation:portrait)" srcset="assets/mundos/carmencita-v-720.webp 720w, assets/mundos/carmencita-v.webp 1080w" sizes="110vw" /><img src="assets/mundos/carmencita-h-1400.webp" srcset="assets/mundos/carmencita-h-1400.webp 1400w, assets/mundos/carmencita-h.webp 2400w" sizes="100vw" width="2400" height="1350" alt="El mono, todo en rosa y con gorro de chef, presenta un pastel con cereza" decoding="async" /></picture></div>
+                            <a class="mundo__enlace" href="https://lacocinadecarmencita.netlify.app/" target="_blank" rel="noopener noreferrer" data-cursor="Ver Carmencita" aria-label="Carmencita: Web y marca. Abrir el sitio"></a>
+                            <div class="ficha">
+                                <div class="ficha__dato" style="--velo:#b81447"><span class="ficha__captura"><img src="assets/chicas/Carmencita.webp" width="800" height="455" alt="" loading="lazy" decoding="async" /></span><p><b>Web y marca</b><span>Repostería hecha en casa, con personajes que cuentan la historia.</span></p></div>
+                                <h2 class="nombre nombre--largo" aria-label="Carmencita"><i style="--i:0">C</i><i style="--i:1">a</i><i style="--i:2">r</i><i style="--i:3">m</i><i style="--i:4">e</i><i style="--i:5">n</i><i style="--i:6">c</i><i style="--i:7">i</i><i style="--i:8">t</i><i style="--i:9">a</i></h2>
+                            </div>
+                        </article>
+                        <article class="mundo" id="mundo-moonflower" data-tema="claro">
+                            <div class="mundo__foto"><picture><source media="(orientation:portrait)" srcset="assets/mundos/moonflower-v-720.webp 720w, assets/mundos/moonflower-v.webp 1080w" sizes="110vw" /><img src="assets/mundos/moonflower-h-1400.webp" srcset="assets/mundos/moonflower-h-1400.webp 1400w, assets/mundos/moonflower-h.webp 2400w" sizes="100vw" width="2400" height="1350" alt="El mono, todo en lila, teje sentado en una luna, entre flores de crochet" decoding="async" /></picture></div>
+                            <a class="mundo__enlace" href="proyectos/#marca-moonflower" data-cursor="Ver Moonflower" aria-label="Moonflower: Identidad visual. Ver la ficha"></a>
+                            <div class="ficha">
+                                <div class="ficha__dato" style="--velo:#67469a"><span class="ficha__captura"><img src="assets/chicas/moonflower/tarjetas.webp" width="800" height="455" alt="" loading="lazy" decoding="async" /></span><p><b>Identidad visual</b><span>Crochet y arte: una identidad que se teje con personalidad.</span></p></div>
+                                <h2 class="nombre nombre--largo" aria-label="Moonflower"><i style="--i:0">M</i><i style="--i:1">o</i><i style="--i:2">o</i><i style="--i:3">n</i><i style="--i:4">f</i><i style="--i:5">l</i><i style="--i:6">o</i><i style="--i:7">w</i><i style="--i:8">e</i><i style="--i:9">r</i></h2>
+                            </div>
+                        </article>
+                        <article class="mundo" id="mundo-auren" data-tema="claro">
+                            <div class="mundo__foto"><picture><source media="(orientation:portrait)" srcset="assets/mundos/auren-v-720.webp 720w, assets/mundos/auren-v.webp 1080w" sizes="110vw" /><img src="assets/mundos/auren-h-1400.webp" srcset="assets/mundos/auren-h-1400.webp 1400w, assets/mundos/auren-h.webp 2400w" sizes="100vw" width="2400" height="1350" alt="El mono, todo en azul y con audífonos, huele un frasco de perfume" decoding="async" /></picture></div>
+                            <a class="mundo__enlace" href="proyectos/#auren" data-cursor="Ver Auren" aria-label="Auren: Tienda en línea. Ver la ficha"></a>
+                            <div class="ficha">
+                                <div class="ficha__dato" style="--velo:#1a1ecb"><span class="ficha__captura"><img src="assets/chicas/Auren.webp" width="800" height="455" alt="" loading="lazy" decoding="async" /></span><p><b>Tienda en línea</b><span>Una tienda de perfumes donde cada fragancia es un mundo.</span></p></div>
+                                <h2 class="nombre" aria-label="Auren"><i style="--i:0">A</i><i style="--i:1">u</i><i style="--i:2">r</i><i style="--i:3">e</i><i style="--i:4">n</i></h2>
+                            </div>
+                        </article></div>
+                    <svg class="marca" aria-hidden="true"><defs><clipPath id="marca-corte"><rect x="-20" y="-20" width="1040" height="420"/></clipPath></defs><g class="marca__g"><g class="marca__linea"><use href="#marca-letras"/></g><g clip-path="url(#marca-corte)"><use href="#marca-letras" class="marca__lleno"/></g></g></svg>
+                    <div class="portada">
+                        <h1 class="portada__texto"><b>Estudio de diseño en Costa Rica.</b> Páginas web, interfaces e identidad visual con personalidad.</h1>
+                        <ul class="portada__lista"><li><button type="button" data-mundo="0" class="ver"><b>Lumus</b><span>Sitio web</span></button></li><li><button type="button" data-mundo="1"><b>Qburguer</b><span>Web y marca</span></button></li><li><button type="button" data-mundo="2"><b>Carmencita</b><span>Web y marca</span></button></li><li><button type="button" data-mundo="3"><b>Moonflower</b><span>Identidad visual</span></button></li><li><button type="button" data-mundo="4"><b>Auren</b><span>Tienda en línea</span></button></li></ul>
+                        <p class="portada__lado"><i></i>La Suiza, Turrialba</p>
+                        <button class="portada__o" type="button" data-cursor="Acercate" data-cursor-tipo="marco"><span class="oculto">Entrar a los proyectos</span></button>
                     </div>
-                    <button class="intro-enter" type="button" disabled>ENCENDIENDO…</button>
+                    <div class="marcas marcas--escena" aria-hidden="true"></div>
                 </div>
-            </div>
-            <div class="intro-top"><strong>HOUSE-STUDIO</strong><span>DISEÑO · CÓDIGO · IDENTIDAD</span></div>
-            <div class="intro-bottom"><p id="intro-status" class="intro-status" role="status">PREPARANDO EL ESTUDIO…</p><button class="intro-skip" type="button">Omitir intro</button></div>
-        </dialog>
-
-        <!-- 02. ACCESIBILIDAD: el primer enlace permite saltar la navegación con teclado. -->
-        <a class="skip" href="#proyectos">Saltar a proyectos</a>
-        <!-- 03. CABECERA: marca, menú de enlaces internos y acceso directo a WhatsApp. wrap limita el ancho. -->
-        <header class="nav wrap">
-            <a class="wordmark" href="#inicio" aria-label="House Studio, inicio">House<span>Studio®</span></a>
-            <!-- Menú desplegable (estilo hamburguesa). Estilos y animación: scss/components/_site-header.scss · lógica: js/site-menu.js.
-                 Los enlaces conservan la misma lista de antes; WhatsApp pasó del encabezado al menú. -->
-            <div class="nav-actions">
-                <a class="nav-contact" href="https://wa.me/50662395171" target="_blank" rel="noopener noreferrer">Hablemos</a>
-                <div class="site-menu" data-site-menu>
-                    <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu-panel">
-                        <span class="menu-label">Menú</span>
-                        <span class="menu-icon" aria-hidden="true"><i></i><i></i></span>
-                    </button>
-                    <nav class="menu-panel" id="site-menu-panel" aria-label="Navegación principal">
-                        <ul>
-                            <li class="menu-item"><a href="#proyectos"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></span><span>Proyectos <sup>10</sup></span></a></li>
-                            <li class="menu-item"><a href="#identidad"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span><span>Identidad visual</span></a></li>
-                            <li class="menu-item"><a href="arreglo-web/"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span><span>Arreglo web</span></a></li>
-                            <li class="menu-item menu-item--extra"><a href="https://wa.me/50662395171" target="_blank" rel="noopener noreferrer"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><span>WhatsApp <em aria-hidden="true">↗</em></span></a></li>
-                        </ul>
-                    </nav>
-                </div>
-            </div>
-        </header>
-        <main>
-            <!-- 04. HERO · video de fondo (assets/videos/Mono-animacion.mp4, póster heroal) + sombras + interfaz.
-                 Estilos: scenes/_hero.scss · lógica y animaciones (anime.js): js/hero.js. -->
-            <section id="inicio" class="hero hero-poster" data-parallax-scene="top" aria-label="House-Studio, portafolio">
-                <h1 class="sr-only">PORTAFOLIO</h1>
-                <div class="hero-bg" data-parallax="back" aria-hidden="true">
-                    <video class="hero-video" muted loop playsinline preload="auto" disablepictureinpicture
-                        poster="assets/heroal.webp" data-src="assets/videos/Mono-animacion.mp4"></video>
-                </div>
-                <div class="hero-haze" data-parallax="deep" aria-hidden="true"></div>
-                <div class="hero-shade" aria-hidden="true"></div>
-                <div class="hero-dim" aria-hidden="true"></div>
-                <div class="hero-fade" aria-hidden="true"></div>
-                <div class="hero-ui">
-                    <div class="hero-main">
-                        <ul class="hero-stats" data-parallax="near" data-parallax-cursor="44" aria-label="El estudio en números">
-                            <li><strong data-stat="projects">9+</strong><span>Proyectos publicados</span></li>
-                            <li><strong data-stat="brands">2+</strong><span>Marcas diseñadas</span></li>
-                            <li><strong data-stat="tech">6+</strong><span>Tecnologías</span></li>
-                        </ul>
-                        <div class="hero-cta-row" data-parallax="near" data-parallax-y="-165" data-parallax-cursor="60">
-                            <a class="hero-cta" href="#proyectos">Ver proyectos</a>
-                            <a class="hero-cta-arrow" href="#proyectos" aria-label="Ir a los proyectos">↗</a>
-                            <p class="hero-desc">Diseño y desarrollo web con personalidad: interfaces claras, rápidas y agradables de usar. Desde Costa Rica.</p>
-                        </div>
-                    </div>
-                    <button class="hero-card" type="button" data-parallax="front" data-parallax-small="-185" data-parallax-tilt="8" aria-label="Ver el siguiente proyecto">
-                        <span class="hero-card__inner">
-                            <span class="hero-card__thumb"><img src="assets/ProyectoMusica.webp" alt="" decoding="async" /></span>
-                            <span class="hero-card__title"><strong>Festival de Música</strong><small>Música &amp; experiencias</small></span>
-                            <span class="hero-card__meta"><span class="hero-card__count">01/09</span><span class="hero-card__bar"><i></i></span></span>
-                        </span>
-                    </button>
-                </div>
-                <p class="sr-only" id="hero-status" aria-live="polite"></p>
             </section>
 
-            <!-- FRANJA DE SERVICIOS: separador visual entre el hero y el catálogo de proyectos. -->
-            <div class="service-strip" aria-label="Áreas creativas">
-                <div>
-                    DESARROLLO WEB <b></b> IDENTIDAD VISUAL <b></b> FRONTEND <b></b> IDEAS CON
-                    PERSONALIDAD <b></b>
+            <!-- 2. ESTUDIO: la frase se enciende palabra por palabra. -->
+            <section class="estudio claro" id="estudio">
+                <div class="estudio__frase">
+                    <h2 data-palabras>Interfaces claras, rápidas y agradables de usar. Un poco de forma, mucha personalidad.</h2>
+                    <a class="boton boton--linea" href="proyectos/">Todos los proyectos</a>
                 </div>
-            </div>
-            <!-- 06. PROYECTOS: se generan desde STUDIO.projects en data.js. -->
-            <section id="proyectos" class="section wrap">
-                <div class="section-head" data-parallax-scene>
-                    <span class="section-ghost" data-parallax="back" data-parallax-y="260" data-parallax-cursor="60" aria-hidden="true">01</span>
-                    <div data-parallax="mid" data-parallax-y="70" data-parallax-small="0" data-parallax-cursor="0">
-                        <p class="eyebrow">01 / DISEÑO & DESARROLLO</p>
-                        <h2>Ideas que ya<br />viven en la <em>web.</em></h2>
-                    </div>
-                    <p data-parallax="near" data-parallax-y="-90" data-parallax-small="0" data-parallax-cursor="0">Cada proyecto, un pequeño universo. Explorá el resultado y lo que hay detrás.</p>
+                <div class="crece">
+                        <div class="crece__foto"><img src="assets/mono/multitud-1400.webp" srcset="assets/mono/multitud-1400.webp 1400w, assets/mono/multitud.webp 2400w" sizes="100vw" width="2400" height="1350" alt="Vista desde arriba: cien monos del estudio, con sombras largas, forman el dibujo de una casa" loading="lazy" decoding="async" /></div>
                 </div>
-                <!-- Los botones y el contador se construyen a partir de las categorías de data.js. -->
-                <div id="project-filters" class="filters" aria-label="Filtrar proyectos"></div>
-                <!-- Contenedor vacío intencionalmente: renderProjects() inserta las tarjetas aquí. -->
-                <!-- CARRUSEL: script.js dibuja las tarjetas en #projects; js/projects-carousel.js las mueve. -->
-                <div class="projects-carousel" role="region" aria-roledescription="carrusel" aria-label="Proyectos: arrastrá o usá las flechas" tabindex="0" data-parallax-scene>
-                    <div class="carousel-halo" data-parallax="deep" data-parallax-cursor="160" aria-hidden="true"></div>
-                    <div id="projects" class="carousel-track" data-parallax="near" data-parallax-y="-44" data-parallax-cursor="0"></div>
-                    <div class="carousel-edge is-left" aria-hidden="true"></div>
-                    <div class="carousel-edge is-right" aria-hidden="true"></div>
-                </div>
-                <div id="projects-controls" class="carousel-controls"></div>
-                <!-- Mensaje alternativo cuando el navegador tiene JavaScript desactivado. -->
-                <noscript
-                    ><p>
-                        Activá JavaScript para explorar el catálogo de proyectos y la galería.
-                    </p></noscript
-                >
             </section>
-            <!-- 07. PRIMER BANNER: preparado para videos; configurables sin tocar este HTML. -->
-            <section
-                id="film-one"
-                class="film"
-                aria-label="El código también puede tener alma"
-            ></section>
-            <!-- 08. IDENTIDAD VISUAL: los casos de marca se generan desde STUDIO.brands (data.js). -->
-            <section id="identidad" class="section wrap">
-                <div class="section-head" data-parallax-scene>
-                    <span class="section-ghost" data-parallax="back" data-parallax-y="260" data-parallax-cursor="60" aria-hidden="true">02</span>
-                    <div data-parallax="mid" data-parallax-y="70" data-parallax-small="0" data-parallax-cursor="0">
-                        <p class="eyebrow">02 / IDENTIDAD VISUAL</p>
-                        <h2>Un poco de forma.<br />Mucha <em>personalidad.</em></h2>
-                    </div>
-                    <p data-parallax="near" data-parallax-y="-90" data-parallax-small="0" data-parallax-cursor="0">Logos, personajes y universos visuales. El lado más expresivo del estudio.</p>
+
+            <!-- 3. CARRETE: animación propia del mono, cuadro por cuadro. -->
+            <section class="carrete" aria-labelledby="carrete-t">
+                <h2 class="oculto" id="carrete-t">El mono en movimiento</h2>
+                <div class="carrete__marco" data-cursor="Pausar">
+                    <video src="assets/videos/carrete.mp4" poster="assets/mono/carrete.webp" width="1280" height="720" muted loop playsinline preload="none" aria-label="Animación cuadro por cuadro del mono en los seis mundos del estudio"></video>
+                    <div class="marcas marcas--fijas" aria-hidden="true"></div>
+                    <button class="carrete__boton" type="button"><svg aria-hidden="true"><use href="#i-ver"/></svg><span>Ver carrete</span></button>
+                    <div class="carrete__tiempo" aria-hidden="true"><span>0:00</span><i><b></b></i><span>0:12</span></div>
                 </div>
-                <!-- CASOS DE BRANDING: cada marca tiene colores y estilos limitados a su propio contenedor.
-                        Los datos e imágenes se editan en STUDIO.brands dentro de data.js. -->
-                <nav class="brand-jump" aria-label="Explorar marcas">
-                    <a href="#marca-carmencita">La Cocina de Carmencita</a>
-                    <a href="#marca-moonflower">MoonFlower</a>
-                    <a href="#marca-qburguer">Qburguer</a>
-                </nav>
-                <div id="brand-cases"></div>
+            </section>
+
+            <!-- 4. SERVICIOS -->
+            <section class="servicios" id="servicios">
+                <h2 class="gigante" data-sube>Servicios</h2>
+                <div class="tabla" data-tabla>
+                    <p class="tabla__cab" aria-hidden="true"><span>Servicio</span><span>Visto en</span><span>Qué incluye</span></p>
+                    <ul>
+                        <li><a href="https://lumuspizzeria.netlify.app/" target="_blank" rel="noopener noreferrer" style="--c:var(--rojo)" data-foto="assets/chicas/Lumus.webp"><b>Sitios web</b><span>Lumus</span><em>Diseño y código a la medida</em></a></li>
+                        <li><a href="proyectos/#auren" style="--c:var(--azul)" data-foto="assets/chicas/Auren.webp"><b>Tiendas en línea</b><span>AUREN</span><em>Catálogo, bolsa, pedidos y panel</em></a></li>
+                        <li><a href="proyectos/#marca-moonflower" style="--c:var(--lila)" data-foto="assets/chicas/moonflower/logo.webp"><b>Identidad visual</b><span>MoonFlower</span><em>Logo, paleta y papelería</em></a></li>
+                        <li><a href="proyectos/#marca-qburguer" style="--c:var(--ambar);--t:#000" data-foto="assets/chicas/QBurguer/PapasQBurguer.webp"><b>Empaques</b><span>Q Burguer</span><em>Papel, bolsas, cajas y servilletas</em></a></li>
+                        <li><a href="proyectos/#marca-carmencita" style="--c:var(--rosa)" data-foto="assets/chicas/carmencita/pastel-rosa.webp"><b>Personajes</b><span>Carmencita</span><em>Mascotas, lettering y stickers</em></a></li>
+                        <li><a href="#precios" style="--c:var(--verde)" data-foto="assets/chicas/mono/estudio-b.webp"><b>Sitios de reservas</b><span>Tours y cabinas</span><em>Español e inglés, de 7 a 14 días</em></a></li>
+                        <li><a href="arreglo-web/" style="--c:var(--claro);--t:#000" data-foto="assets/chicas/mono/lupa.webp"><b>Arreglo de páginas</b><span>La página que ya tenés</span><em>Hasta cinco cambios en 72 horas</em></a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- 5. PROCESO: la misma escena, cada vez más cerca. -->
+            <section class="proceso claro" id="proceso">
+                <header><h2 class="titulo" data-sube>Cuatro pasos,<br>de lejos a cerca.</h2>
+                <p class="proceso__nota"><span class="con-raton">Arrastrá un área en cualquier cuadro. El siguiente se acerca.</span><span class="con-dedo">Deslizá: cada cuadro se acerca un poco más.</span></p></header>
+                <ol class="pasos">
+                    <li class="paso"><figure class="paso__marco"><img src="assets/mono/estudio-a.webp" width="1200" height="900" alt="El mono trabaja en su escritorio, visto de lejos, en un estudio verde" loading="lazy" decoding="async" /></figure><h3>Mirar</h3><p>Me mandás el enlace o la idea y te digo qué haría, antes de que pagués nada.</p></li>
+                    <li class="paso"><figure class="paso__marco"><img src="assets/mono/estudio-b.webp" width="1200" height="900" alt="El mono toma té con perlas frente a una computadora antigua" loading="lazy" decoding="async" /></figure><h3>Acordar</h3><p>Aprobás la lista y pagás el 50% por SINPE o transferencia.</p></li>
+                    <li class="paso"><figure class="paso__marco"><img src="assets/mono/estudio-c.webp" width="1200" height="900" alt="La cara del mono, con sus lentes y la pajilla" loading="lazy" decoding="async" /></figure><h3>Afinar</h3><p>Ves el antes y el después, y pedís una ronda de cambios.</p></li>
+                    <li class="paso"><figure class="paso__marco"><img src="assets/mono/estudio-d.webp" width="1200" height="900" alt="Detalle del lente del mono: en el reflejo se ve la página de Lumus" loading="lazy" decoding="async" /></figure><h3>Publicar</h3><p>Pagás el saldo y tu página queda en línea.</p></li>
+                </ol>
+            </section>
+
+            <!-- 6. VOCES: cada proyecto dice lo suyo, con su propio color. -->
+            <section class="voces" aria-roledescription="carrusel" aria-label="Lo que dice cada proyecto">
+                <div class="voces__pestanas" role="tablist" aria-label="Proyectos"><button type="button" role="tab" id="pestana-lumus" aria-controls="voz-lumus" aria-selected="true">Lumus</button><button type="button" role="tab" id="pestana-qburguer" aria-controls="voz-qburguer" aria-selected="false" tabindex="-1">Qburguer</button><button type="button" role="tab" id="pestana-carmencita" aria-controls="voz-carmencita" aria-selected="false" tabindex="-1">Carmencita</button><button type="button" role="tab" id="pestana-moonflower" aria-controls="voz-moonflower" aria-selected="false" tabindex="-1">Moonflower</button><button type="button" role="tab" id="pestana-auren" aria-controls="voz-auren" aria-selected="false" tabindex="-1">Auren</button><button type="button" role="tab" id="pestana-nebulatte" aria-controls="voz-nebulatte" aria-selected="false" tabindex="-1">Nebulatte</button></div>
+                <div class="voces__escena">
+                    <div class="voz ver" role="tabpanel" id="voz-lumus" aria-labelledby="pestana-lumus" style="--c:#c91e15"><img src="assets/mundos/retrato-lumus.webp" width="1800" height="1300" alt="" loading="lazy" decoding="async" /><div class="voz__txt"><p class="voz__frase">Cada pizza tiene su propio color.</p><p class="voz__pie"><b>Lumus Pizzería</b><span>Sitio web con GSAP y Vite</span></p></div></div>
+                    <div class="voz voz--oscura" role="tabpanel" id="voz-qburguer" aria-labelledby="pestana-qburguer" style="--c:#f19a07"><img src="assets/mundos/retrato-qburguer.webp" width="1800" height="1300" alt="" loading="lazy" decoding="async" /><div class="voz__txt"><p class="voz__frase">Un sabor que se siente.</p><p class="voz__pie"><b>Qburguer</b><span>Sitio web, empaques y menú</span></p></div></div>
+                    <div class="voz" role="tabpanel" id="voz-carmencita" aria-labelledby="pestana-carmencita" style="--c:#d01c60"><img src="assets/mundos/retrato-carmencita.webp" width="1800" height="1300" alt="" loading="lazy" decoding="async" /><div class="voz__txt"><p class="voz__frase">Una marca hecha con mucho cariño.</p><p class="voz__pie"><b>La Cocina de Carmencita</b><span>Sitio web, personajes y lettering</span></p></div></div>
+                    <div class="voz" role="tabpanel" id="voz-moonflower" aria-labelledby="pestana-moonflower" style="--c:#7a50a8"><img src="assets/mundos/retrato-moonflower.webp" width="1800" height="1300" alt="" loading="lazy" decoding="async" /><div class="voz__txt"><p class="voz__frase">Ideas que se tejen con personalidad.</p><p class="voz__pie"><b>MoonFlower</b><span>Identidad visual para crochet y arte</span></p></div></div>
+                    <div class="voz" role="tabpanel" id="voz-auren" aria-labelledby="pestana-auren" style="--c:#1c33d6"><img src="assets/mundos/retrato-auren.webp" width="1800" height="1300" alt="" loading="lazy" decoding="async" /><div class="voz__txt"><p class="voz__frase">Cada perfume es un mundo.</p><p class="voz__pie"><b>AUREN</b><span>Tienda en línea con Astro y Express</span></p></div></div>
+                    <div class="voz" role="tabpanel" id="voz-nebulatte" aria-labelledby="pestana-nebulatte" style="--c:#0a7546"><img src="assets/mundos/retrato-nebulatte.webp" width="1800" height="1300" alt="" loading="lazy" decoding="async" /><div class="voz__txt"><p class="voz__frase">Una cafetería convertida en experiencia digital.</p><p class="voz__pie"><b>Cafetería Nebulatte</b><span>Sitio web con HTML, CSS y JavaScript</span></p></div></div></div>
+                <div class="voces__flechas"><button type="button" data-ir="-1" aria-label="Proyecto anterior"><svg aria-hidden="true"><use href="#i-izq"/></svg></button><button type="button" data-ir="1" aria-label="Proyecto siguiente"><svg aria-hidden="true"><use href="#i-der"/></svg></button></div>
+            </section>
+
+            <!-- 7. PRECIOS -->
+            <section class="precios claro" id="precios">
+                <h2 class="oculto">Precios</h2>
+                <a class="precio" href="https://wa.me/50662395171?text=Hola%2C%20quiero%20pedir%20el%20Arreglo%20expr%C3%A9s." target="_blank" rel="noopener noreferrer" style="--foto:url(../assets/mundos/lumus-h-1400.webp);--y:44%"><span class="precio__n">Arreglo</span><span class="precio__v"><span class="oculto">₡</span><svg class="colon" aria-hidden="true"><use href="#colon"/></svg>60.000</span><span class="precio__d">72 horas, hasta cinco correcciones</span><span class="precio__i">+ IVA</span><span class="boton precio__b">Pedir el arreglo</span></a>
+                <a class="precio" href="https://wa.me/50662395171?text=Hola%2C%20quiero%20pedir%20la%20P%C3%A1gina%20de%20reservas." target="_blank" rel="noopener noreferrer" style="--foto:url(../assets/mundos/carmencita-h-1400.webp);--y:40%"><span class="precio__n">Página</span><span class="precio__v"><span class="oculto">₡</span><svg class="colon" aria-hidden="true"><use href="#colon"/></svg>145.000</span><span class="precio__d">7 días, para tours o cabinas</span><span class="precio__i">+ IVA</span><span class="boton precio__b">Pedir la página</span></a>
+                <a class="precio" href="https://wa.me/50662395171?text=Hola%2C%20quiero%20pedir%20el%20Sitio%20de%20reservas." target="_blank" rel="noopener noreferrer" style="--foto:url(../assets/mundos/auren-h-1400.webp);--y:34%"><span class="precio__n">Sitio</span><span class="precio__v"><span class="oculto">₡</span><svg class="colon" aria-hidden="true"><use href="#colon"/></svg>245.000</span><span class="precio__d">14 días, una página por tour</span><span class="precio__i">+ IVA</span><span class="boton precio__b">Pedir el sitio</span></a>
+                <p class="precios__nota">Tiendas, identidad y otros proyectos se cotizan según lo que necesités. Dominio, hosting y plataformas no están incluidos: los pagás vos y quedan a tu nombre. <a href="arreglo-web/">Ver todo lo que incluye cada opción</a></p>
+            </section>
+
+            <!-- 8. PREGUNTAS: globos en computadora, lista desplegable en celular y sin JavaScript. -->
+            <section class="preguntas" id="preguntas">
+                <div class="preguntas__izq">
+                    <h2 class="titulo" data-sube>Lo que preguntan<br>antes de empezar.</h2>
+                    <p class="preguntas__resp" aria-live="polite"><span>Mandame el enlace de tu página y te digo qué corregiría, antes de que pagués nada.</span><i class="preguntas__caret" aria-hidden="true"></i><b class="firma firma--roja" aria-hidden="true"><svg><use href="#mano"/></svg>Abby</b></p>
+                    <a class="boton boton--linea" href="https://wa.me/50662395171" target="_blank" rel="noopener noreferrer">Escribile a Abby</a>
+                </div>
+                <div class="globos">
+                    <details style="--c:var(--claro);--t:#000"><summary>¿Qué accesos necesitás?</summary><p>Un usuario para editar la página, creado para mí. No me mandés tu contraseña personal. Al terminar, lo eliminás.</p></details>
+                    <details style="--c:var(--ambar);--t:#000"><summary>¿Y si nadie recuerda cómo entrar?</summary><p>Puedo publicar una página aparte, y vos la enlazás desde Google e Instagram. Lo hablamos antes de cobrar.</p></details>
+                    <details style="--c:var(--rosa);--t:#000"><summary>¿Voy a tener más ventas?</summary><p>No te lo puedo garantizar. Lo que hago es quitar obstáculos: que se vea el precio, que la página se lea bien en el celular y que escribirte tome un toque.</p></details>
+                    <details style="--c:var(--lila);--t:#000"><summary>¿Cuándo empiezan las 72 horas?</summary><p>Cuando tengo el adelanto, los accesos, los precios y las fotos que vayamos a usar.</p></details>
+                    <details style="--c:var(--azul);--t:#fff"><summary>¿Y si todavía no tengo página?</summary><p>Si tenés tours o cabinas, te sirve la Página de reservas. Para otros negocios, escribime por WhatsApp.</p></details>
+                    <details style="--c:var(--verde);--t:#fff"><summary>¿Qué queda a mi nombre?</summary><p>El dominio, el hosting y las plataformas. Los pagás vos y quedan a tu nombre.</p></details>
+                </div>
+            </section>
+
+            <!-- 9. PIEZAS: detalles reales de las marcas, con lupa. -->
+            <section class="piezas claro" id="piezas">
+                <header><h2 class="titulo" data-sube>Piezas, de cerca</h2><a class="boton boton--linea" href="proyectos/#marcas">Todas las marcas</a></header>
+                <div class="piezas__grid">
+                    <div class="piezas__foto" data-cursor-tipo="nada"><img class="ver" src="assets/mono/lupa.webp" width="1600" height="1200" alt="El mono mira por una lupa que le agranda el ojo" loading="lazy" decoding="async" /><div class="marcas marcas--fijas" aria-hidden="true"></div><div class="lupa" aria-hidden="true"></div></div>
+                    <ul class="piezas__lista"><li><a class="ver" href="proyectos/" data-foto="assets/mono/lupa.webp"><img src="assets/chicas/mono/lupa.webp" width="800" height="600" alt="" loading="lazy" decoding="async" /><span>House Studio</span><b>El mono, personaje del estudio</b></a></li><li><a href="proyectos/#marca-carmencita" data-foto="assets/carmencita/abuela-maria.webp"><img src="assets/chicas/carmencita/abuela-maria.webp" width="800" height="600" alt="" loading="lazy" decoding="async" /><span>La Cocina de Carmencita</span><b>Abuela María · el origen visual</b></a></li><li><a href="proyectos/#marca-qburguer" data-foto="assets/QBurguer/PapasQBurguer.webp"><img src="assets/chicas/QBurguer/PapasQBurguer.webp" width="800" height="600" alt="" loading="lazy" decoding="async" /><span>Q Burguer</span><b>Papas Q Burguer</b></a></li><li><a href="proyectos/#marca-moonflower" data-foto="assets/moonflower/logo.webp"><img src="assets/chicas/moonflower/logo.webp" width="800" height="600" alt="" loading="lazy" decoding="async" /><span>MoonFlower</span><b>Luna, flor y textura</b></a></li><li><a href="proyectos/#marca-carmencita" data-foto="assets/carmencita/bolsa.webp"><img src="assets/chicas/carmencita/bolsa.webp" width="800" height="600" alt="" loading="lazy" decoding="async" /><span>La Cocina de Carmencita</span><b>La identidad sale de paseo</b></a></li><li><a href="proyectos/#marca-qburguer" data-foto="assets/QBurguer/poster.webp"><img src="assets/chicas/QBurguer/poster.webp" width="800" height="600" alt="" loading="lazy" decoding="async" /><span>Q Burguer</span><b>Póster promocional</b></a></li></ul>
+                </div>
             </section>
         </main>
-        <!-- 12. PIE DE PÁGINA: autor, ubicación y año actualizado desde script.js. -->
-        <footer class="wrap footer">
-            <!-- Enlaces grandes con efecto "flip": al pasar el cursor, las letras suben una tras otra y revelan el mismo
-                 texto en color de acento. js/flip-links.js separa las letras; estilos en scss/components/_flip-links.scss.
-                 Para añadir un canal (Instagram, LinkedIn, GitHub, correo...), copia una línea y cambia texto y enlace. -->
-            <nav class="footer-links" aria-label="Contacto y secciones">
-                <a class="flip-link" href="https://wa.me/50662395171" target="_blank" rel="noopener noreferrer" data-flip>WhatsApp</a>
-                <a class="flip-link" href="https://www.instagram.com/housestudiocr/" target="_blank" rel="noopener noreferrer" data-flip>Instagram</a>
-                <a class="flip-link" href="https://github.com/housestudiocr" target="_blank" rel="noopener noreferrer" data-flip>GitHub</a>
-                <a class="flip-link" href="#identidad" data-flip>Galería</a>
-            </nav>
-            <div class="footer-meta">
-                <a class="wordmark" href="#inicio">House<span>Studio®</span></a>
-                <p>Abby Mendez Alvarez<br />La Suiza, Turrialba · Costa Rica</p>
-                <span>© <span id="year"></span> House-Studio</span
-                ><a href="#inicio">Volver arriba ↑</a>
-            </div>
-        </footer>
-        <!-- Modal nativo: accesible con teclado, cierra con Escape y devuelve el foco. -->
-        <!-- 13. DETALLE REUTILIZABLE: script.js inserta una historia o una imagen al abrirlo. -->
-        <dialog id="detail-dialog">
-            <button class="dialog-close" aria-label="Cerrar detalle">✕</button>
-            <div id="dialog-content"></div>
-        </dialog>
-    <!-- Control persistente de tema; se guarda solo en este navegador. -->
-        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Activar modo oscuro">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10Z"/></svg><span>Modo oscuro</span>
-        </button>
+        <footer class="pie" id="contacto">
+    <div class="pie__arriba">
+        <div class="pie__contacto"><a class="pie__grande" href="https://wa.me/50662395171?text=Hola%20Abby%2C%20quiero%20empezar%20un%20proyecto." target="_blank" rel="noopener noreferrer" data-cursor="Escribime">+506 6239 5171</a>
+        <p class="pie__texto">Contame qué querés construir. Te respondo yo, Abby, por WhatsApp.</p></div>
+        <address>House Studio<br>La Suiza, Turrialba<br>Costa Rica</address>
+        <nav aria-label="Páginas">
+            <a href="./proyectos/">Proyectos</a>
+            <a href="./#servicios">Servicios</a>
+            <a href="./#precios">Precios</a>
+            <a href="./arreglo-web/">Arreglo de páginas</a>
+        </nav>
+        <nav aria-label="Redes">
+            <a href="https://www.instagram.com/housestudiocr/" target="_blank" rel="noopener noreferrer">Instagram <svg aria-hidden="true"><use href="#flecha"/></svg></a>
+            <a href="https://github.com/housestudiocr" target="_blank" rel="noopener noreferrer">GitHub <svg aria-hidden="true"><use href="#flecha"/></svg></a>
+            <a href="https://wa.me/50662395171" target="_blank" rel="noopener noreferrer">WhatsApp <svg aria-hidden="true"><use href="#flecha"/></svg></a>
+        </nav>
+    </div>
+    <div class="pie__marca">
+        <div class="pie__ventana" data-hoja="./assets/mono/mirada.webp" data-hoja-chica="./assets/mono/mirada-chica.webp"><canvas width="480" height="560" role="img" aria-label="El mono de House Studio te sigue con la mirada"></canvas></div>
+        <svg class="pie__letras" viewBox="0 0 1000 357" aria-hidden="true"><use href="#marca-letras"/></svg>
+        <p class="pie__cuadro">Este cuadro es para tu proyecto. <a class="boton boton--linea" href="https://wa.me/50662395171?text=Hola%20Abby%2C%20quiero%20empezar%20un%20proyecto." target="_blank" rel="noopener noreferrer">Empezar un proyecto</a></p>
+    </div>
+    <div class="pie__linea"><span>© 2026 House Studio</span><span>Abby Mendez Alvarez</span><span>Generado por House Studio</span></div>
+</footer>
     </body>
 </html>

@@ -1,43 +1,42 @@
 <!doctype html>
 <!--
-HOUSE-STUDIO · ARREGLO-WEB.HTML → dist/arreglo-web/index.html
-Página de oferta para enviar por WhatsApp. No carga la intro, el video ni app.min.js: abre directo.
+HOUSE STUDIO · ARREGLO WEB (src/arreglo-web.html → dist/arreglo-web/index.html)
+Página de oferta para enviar por WhatsApp. No usa JavaScript: abre directo.
 MAPA: cabecera → propuesta y ejemplo → qué arreglo → precios → cómo trabajo → proyectos → preguntas → cierre.
 Estilos: src/scss/arreglo-web.scss. Los números 1–5 del celular de ejemplo corresponden a la lista #arreglos.
 -->
-<html lang="es" data-theme="dark">
+<html lang="es">
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width,initial-scale=1" />
-        <meta name="theme-color" content="#0b0b0c" />
-        <meta name="description" content="Arreglo tu página web en 72 horas: WhatsApp, precios, Google y versión para celular. ₡60.000 + IVA. House-Studio, Costa Rica." />
-        <title>Arreglo tu página web en 72 horas — House-Studio</title>
+        <meta name="theme-color" content="#000000" />
+        <meta name="color-scheme" content="dark" />
+        <meta name="description" content="Arreglo tu página web en 72 horas: WhatsApp, precios, Google y versión para celular. ₡60.000 + IVA. House Studio, Costa Rica." />
+        <title>Arreglo tu página web en 72 horas — House Studio</title>
         <meta property="og:type" content="website" />
-        <meta property="og:site_name" content="House-Studio" />
+        <meta property="og:site_name" content="House Studio" />
         <meta property="og:locale" content="es_CR" />
         <meta property="og:title" content="Arreglo tu página web en 72 horas" />
         <meta property="og:description" content="Hasta 5 correcciones para que tus clientes te encuentren y te escriban. ₡60.000 + IVA." />
         <meta name="twitter:card" content="summary_large_image" />
         <!--social-url-->
+        <link rel="canonical" href="__SITE_URL__/arreglo-web/" />
         <meta property="og:url" content="__SITE_URL__/arreglo-web/" />
         <meta property="og:image" content="__SITE_URL__/assets/og-image.jpg" />
         <!--/social-url-->
         <link rel="stylesheet" href="../css/arreglo-web.min.css?v=__ASSET_VERSION__" />
-        <link rel="icon" href="../assets/avatar.webp" />
-        <link rel="preload" as="font" href="../assets/fonts/lemon-milk-400.otf" type="font/otf" crossorigin />
-        <script>
-            // Mismo tema que el portafolio, si la persona ya eligió uno.
-            try { if (localStorage.getItem('house-studio-atmosphere-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}
-        </script>
+        <link rel="icon" href="../assets/icono.svg" type="image/svg+xml" />
+        <link rel="preload" as="font" href="../assets/fonts/mona-sans.woff2" type="font/woff2" crossorigin />
     </head>
     <body>
+        <!--parte:sprite-->
         <a class="skip" href="#contenido">Saltar al contenido</a>
         <header class="top wrap">
-            <a class="wordmark" href="../" aria-label="House-Studio, ir al portafolio">House<span>Studio®</span></a>
+            <a class="wordmark" href="../" aria-label="House Studio, ir al inicio"><svg aria-hidden="true"><use href="#logo"/></svg></a>
             <nav aria-label="Navegación de la página">
                 <a class="top-link" href="#precios">Precios</a>
                 <a class="top-link" href="#preguntas">Preguntas</a>
-                <a class="top-wa" href="https://wa.me/50662395171?text=Hola%2C%20vi%20la%20p%C3%A1gina%20de%20arreglo%20web%20y%20quiero%20hacer%20una%20consulta." target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                <a class="btn btn-main" href="https://wa.me/50662395171?text=Hola%2C%20vi%20la%20p%C3%A1gina%20de%20arreglo%20web%20y%20quiero%20hacer%20una%20consulta." target="_blank" rel="noopener noreferrer">WhatsApp</a>
             </nav>
         </header>
 
@@ -80,7 +79,7 @@ Estilos: src/scss/arreglo-web.scss. Los números 1–5 del celular de ejemplo co
                 </figure>
             </section>
 
-            <section class="fixes wrap" id="arreglos" aria-labelledby="t-arreglos">
+            <section class="fixes wrap claro" id="arreglos" aria-labelledby="t-arreglos">
                 <h2 id="t-arreglos">Cinco arreglos que tu cliente nota</h2>
                 <ol>
                     <li><h3>WhatsApp con el mensaje listo</h3><p>Un botón visible que abre el chat con la consulta ya escrita.</p></li>
@@ -141,7 +140,7 @@ Estilos: src/scss/arreglo-web.scss. Los números 1–5 del celular de ejemplo co
                 </div>
             </section>
 
-            <section class="steps wrap" aria-labelledby="t-pasos">
+            <section class="steps wrap claro" aria-labelledby="t-pasos">
                 <h2 id="t-pasos">Cómo trabajo</h2>
                 <ol>
                     <li><h3>Me mandás el enlace</h3><p>Reviso tu página en el celular y te digo qué corregiría.</p></li>
@@ -155,11 +154,11 @@ Estilos: src/scss/arreglo-web.scss. Los números 1–5 del celular de ejemplo co
                 <h2 id="t-proyectos">Así diseño</h2>
                 <p class="work-intro">Son proyectos de concepto: los diseñé y programé para mi portafolio, no por encargo.</p>
                 <div class="work-grid">
-                    <a href="https://brasaelartedelfuego.netlify.app/" target="_blank" rel="noopener noreferrer"><img src="../assets/BRASA.webp" alt="Página de inicio de Brasa Restaurante" loading="lazy" decoding="async" /><span>Brasa Restaurante <small>Concepto</small></span></a>
-                    <a href="https://nebulatte.netlify.app/" target="_blank" rel="noopener noreferrer"><img src="../assets/Nebulatte.webp" alt="Página de inicio de Cafetería Nebulatte" loading="lazy" decoding="async" /><span>Cafetería Nebulatte <small>Concepto</small></span></a>
-                    <a href="https://club-27.netlify.app/" target="_blank" rel="noopener noreferrer"><img src="../assets/Club27.webp" alt="Página de inicio de la barbería Club-27" loading="lazy" decoding="async" /><span>Barbería Club-27 <small>Concepto</small></span></a>
+                    <a href="https://brasaelartedelfuego.netlify.app/" target="_blank" rel="noopener noreferrer"><img src="../assets/chicas/BRASA.webp" width="800" height="455" alt="Página de inicio de Brasa Restaurante" loading="lazy" decoding="async" /><span>Brasa Restaurante <small>Concepto</small></span></a>
+                    <a href="https://nebulatte.netlify.app/" target="_blank" rel="noopener noreferrer"><img src="../assets/chicas/Nebulatte.webp" width="800" height="455" alt="Página de inicio de Cafetería Nebulatte" loading="lazy" decoding="async" /><span>Cafetería Nebulatte <small>Concepto</small></span></a>
+                    <a href="https://club-27.netlify.app/" target="_blank" rel="noopener noreferrer"><img src="../assets/chicas/Club27.webp" width="800" height="455" alt="Página de inicio de la barbería Club-27" loading="lazy" decoding="async" /><span>Barbería Club-27 <small>Concepto</small></span></a>
                 </div>
-                <a class="more" href="../#proyectos">Ver todo el portafolio</a>
+                <a class="btn more" href="../proyectos/">Ver todos los proyectos</a>
             </section>
 
             <section class="faq wrap" id="preguntas" aria-labelledby="t-preguntas">
@@ -182,8 +181,9 @@ Estilos: src/scss/arreglo-web.scss. Los números 1–5 del celular de ejemplo co
         </main>
 
         <footer class="foot wrap">
-            <p>Abby Mendez Alvarez · House-Studio<br />La Suiza, Turrialba, Costa Rica</p>
-            <a href="../">Ir al portafolio</a>
+            <p>© 2026 House Studio. Abby Mendez Alvarez, La Suiza, Turrialba, Costa Rica</p>
+            <a href="../">Ir al inicio</a>
+            <span>Generado por House Studio</span>
         </footer>
     </body>
 </html>

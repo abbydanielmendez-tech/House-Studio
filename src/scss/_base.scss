@@ -1,0 +1,46 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--negro); -webkit-text-size-adjust: 100%; scrollbar-color: #444 #000; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: clip; }
+body { margin: 0; background: var(--negro); color: var(--claro); font: 500 16px/1.375 "Mona Sans", "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: clip; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; font: inherit; }
+ul, ol { list-style: none; }
+img, video, svg, canvas { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: inherit; text-decoration: none; }
+address { font-style: normal; }
+button { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+a { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+::selection { background: var(--rojo); color: #fff; }
+.saltar { position: fixed; top: -80px; left: var(--m); z-index: 60; padding: 12px 20px; border-radius: 99px; background: var(--claro); color: #000; &:focus { top: 14px; } }
+.claro { background: var(--claro); color: var(--tinta); }
+
+.gigante { font-size: var(--t-gigante); line-height: .89; letter-spacing: -.055em; margin-left: -.045em; }
+.titulo { font-size: var(--t-titulo); line-height: 1.042; letter-spacing: -.045em; text-wrap: balance; }
+
+// Botones: píldora llena o de línea. Responden al toque con una leve presión.
+.boton {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: 99px;
+    background: var(--claro); color: #000; white-space: nowrap; transition: transform .16s var(--sale), background-color .2s, color .2s, border-color .2s;
+    &:active { transform: scale(.97); }
+    @media (hover: hover) { &:hover { background: #fff; } }
+}
+.claro .boton { background: #000; color: var(--claro); @media (hover: hover) { &:hover { background: #2a2825; } } }
+.boton--linea, .claro .boton--linea { background: transparent; color: inherit; border: 1px solid color-mix(in srgb, currentColor 28%, transparent); min-height: 44px; @media (hover: hover) { &:hover { background: currentColor; border-color: currentColor; } &:hover { color: inherit; } } }
+@media (hover: hover) { .boton--linea:hover { background: var(--claro) !important; color: #000 !important; } .claro .boton--linea:hover { background: #000 !important; color: var(--claro) !important; } }
+
+// Marcas de corte: cuatro esquinas. Las mueve marcos.js, o se quedan fijas con .marcas--fijas.
+.marcas { position: absolute; inset: 0; pointer-events: none; color: var(--claro); i { position: absolute; left: 0; top: 0; width: 12px; height: 12px; border: solid currentColor; border-width: 1px 0 0 1px; transform-origin: 0 0; } }
+.marcas--fijas i { transform-origin: 50% 50%; inset: 14px auto auto 14px; width: 22px; height: 22px; &:nth-child(2) { inset: 14px 14px auto auto; transform: scaleX(-1); } &:nth-child(3) { inset: auto 14px 14px auto; transform: scale(-1); } &:nth-child(4) { inset: auto auto 14px 14px; transform: scaleY(-1); } }
+
+// Títulos que suben al entrar: una máscara por renglón. base.js los prepara y agrega .ver una vez.
+.renglon { display: block; overflow: clip; padding-block: .1em .16em; margin-block: -.1em -.16em; > span { display: block; transform: translateY(128%); transition: transform 1s var(--sale); } &:nth-child(2) > span { transition-delay: 70ms; } .ver > & > span { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .renglon > span { transform: none; opacity: 0; transition: opacity .3s; } .ver > .renglon > span { opacity: 1; } }
+
+// Firma: el cursor con nombre, como en una mesa de trabajo compartida.
+.firma { position: relative; display: inline-block; padding: 18px 13px 3px 27px; font-weight: 500; font-size: 16px; line-height: 24px; letter-spacing: 0; color: #fff; white-space: nowrap; isolation: isolate;
+    svg { position: absolute; left: 0; top: 0; width: 18px; height: 20px; fill: var(--f, var(--rojo)); }
+    &::before { content: ""; position: absolute; inset: 16px 0 0 14px; border-radius: 99px; background: var(--f, var(--rojo)); z-index: -1; }
+}

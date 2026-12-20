@@ -1,413 +1,231 @@
 /* ==========================================================
-   ARCHIVO: data.js
-   Catálogo de contenido. projects: sitios y apps. banners: separadores con imagen. brands: casos de identidad visual.
-   Agregá objetos respetando las comas.
+   HOUSE STUDIO · CATÁLOGO DE CONTENIDO (src/js/data.js)
+   De acá salen las fichas de proyectos, los cinco mundos de la portada, las voces y las marcas.
+   Lo lee gulpfile.js al compilar y escribe el HTML: este archivo no se descarga al navegador.
+   Para agregar un proyecto, copiá un objeto de projects y usá un id único.
    ========================================================== */
-
-/**
- * HOUSE-STUDIO · CATÁLOGO DE CONTENIDO
- * Esta es una base de datos local: objetos JavaScript, sin servidor ni contraseñas.
- * Para agregar un proyecto, copiá un objeto de projects y usá un id único.
- * image: ruta a tu captura (ej. 'assets/mi-web.webp'); vacío usa portada editorial.
- * story: contá tu proceso real. tech: solo tecnologías que efectivamente usaste.
- * category: 'web' o 'apps'. Los filtros se construyen con estos valores.
- */
-// window.STUDIO hace que script.js pueda consultar este catálogo.
-// IMPORTANTE: se descarga al navegador. Nunca coloqués claves o datos privados aquí.
 window.STUDIO = {
-    // 01. PROYECTOS WEB Y APPS.
-    // id: identificador único. title: nombre visible. label: especialidad.
-    // category: filtro ('web', 'apps' o una categoría nueva).
-    // cover: clase de portada editorial ('festival', 'store', 'cafe', etc.).
-    // coverTitle: título de esa portada; \n introduce un salto de línea.
-    // color: color hexadecimal de respaldo. image: captura real o '' si no hay.
-    // url: enlace público del proyecto, o '' si todavía no está en línea (no se muestran enlaces). tech: herramientas verificadas.
-    // summary: resumen de la tarjeta. story: pasos mostrados en el modal.
-    // tech vacío significa que la ficha técnica está pendiente de completar.
+    // 01. PROYECTOS. Salen en /proyectos/, en este orden de abajo hacia arriba: el último es el primero.
+    // title: nombre visible. label: tipo. image: captura (assets/…webp; el original va en src/images).
+    // url: enlace público, o "" si todavía no está en línea. tech: solo lo que de verdad se usó.
+    // summary: una frase. story: los tres pasos de la ficha.
     projects: [
-        // PROYECTO: Festival de Música.
         {
             id: "festival",
             title: "Festival de Música",
             label: "Música & experiencias",
-            category: "web",
-            cover: "festival",
-            coverTitle: "TURN UP\nTHE WEB.",
-            color: "#d9e5ce",
             image: "assets/ProyectoMusica.webp",
             url: "https://festivalmusicaabbyto.netlify.app/",
-            tech: ["HTML", "JavaScript", "SASS", "Gulp", "Node.js"],
+            tech: ["HTML", "JavaScript", "Sass", "Gulp", "Node.js"],
             summary: "Un encuentro entre música, diseño y código.",
             story: [
                 { title: "La idea", text: "Construir un sitio para un festival de música." },
-                {
-                    title: "La construcción",
-                    text: "Desarrollé el sitio con HTML, JavaScript y SASS, con Gulp y Node.js como herramientas de trabajo.",
-                },
-                {
-                    title: "El proyecto",
-                    text: "Una experiencia web dedicada al festival. Podés explorar la versión publicada desde el enlace.",
-                },
+                { title: "La construcción", text: "Desarrollé el sitio con HTML, JavaScript y Sass, con Gulp y Node.js como herramientas de trabajo." },
+                { title: "El proyecto", text: "Una experiencia web dedicada al festival. Podés explorar la versión publicada desde el enlace." },
             ],
         },
-        // PROYECTO: T-Shirts Store.
         {
             id: "store",
             title: "T-Shirts Store",
             label: "Catálogo & diseño responsive",
-            category: "web",
-            cover: "store",
-            coverTitle: "WEAR\nYOUR CODE.",
-            color: "#e7dff6",
             image: "assets/FrontEnd.webp",
             url: "https://frontend-storeabbytomendez.netlify.app/",
             tech: ["HTML", "CSS"],
             summary: "Una tienda pensada para acompañarte en cualquier pantalla.",
             story: [
-                {
-                    title: "La idea",
-                    text: "Crear una tienda de camisetas con una presentación clara.",
-                },
-                {
-                    title: "La construcción",
-                    text: "Trabajé con HTML y CSS, prestando especial atención a la adaptación para dispositivos móviles.",
-                },
-                {
-                    title: "El proyecto",
-                    text: "Un ejercicio de diseño de tienda y maquetación responsive.",
-                },
+                { title: "La idea", text: "Crear una tienda de camisetas con una presentación clara." },
+                { title: "La construcción", text: "Trabajé con HTML y CSS, prestando especial atención a la adaptación para dispositivos móviles." },
+                { title: "El proyecto", text: "Un ejercicio de diseño de tienda y maquetación responsive." },
             ],
         },
-        // PROYECTO: Blog de Café.
         {
             id: "cafe",
             title: "Blog de Café",
             label: "Contenido & lectura",
-            category: "web",
-            cover: "cafe",
-            coverTitle: "UN CAFÉ.\nUNA HISTORIA.",
-            color: "#e1cab0",
             image: "assets/BlogCafe.webp",
             url: "https://blogdecafeabbyto.netlify.app/",
             tech: [],
             summary: "Un espacio limpio y funcional para disfrutar del contenido.",
             story: [
                 { title: "La idea", text: "Diseñar un blog alrededor del café." },
-                {
-                    title: "El enfoque",
-                    text: "El proyecto original destaca un diseño limpio y funcional y contenido orientado al SEO.",
-                },
-                {
-                    title: "El proyecto",
-                    text: "Una propuesta donde el contenido ocupa el primer lugar.",
-                },
+                { title: "El enfoque", text: "El proyecto original destaca un diseño limpio y funcional y contenido orientado al SEO." },
+                { title: "El proyecto", text: "Una propuesta donde el contenido ocupa el primer lugar." },
             ],
         },
-        // PROYECTO: Bienes Raíces.
         {
             id: "bienes",
             title: "Bienes Raíces",
             label: "Inmobiliaria",
-            category: "web",
-            cover: "bienes",
-            coverTitle: "UN LUGAR\nPARA QUEDARSE.",
-            color: "#d8dfd0",
             image: "assets/BienesRaices.webp",
             url: "https://bienesraicesabbysw.netlify.app/",
             tech: [],
             summary: "Una presencia digital clara para una inmobiliaria.",
             story: [
                 { title: "La idea", text: "Crear un sitio informativo para una inmobiliaria." },
-                {
-                    title: "El enfoque",
-                    text: "Organizar la propuesta con un diseño limpio y funcional.",
-                },
-                {
-                    title: "El proyecto",
-                    text: "El sitio publicado reúne el trabajo de diseño web de este proyecto.",
-                },
+                { title: "El enfoque", text: "Organizar la propuesta con un diseño limpio y funcional." },
+                { title: "El proyecto", text: "El sitio publicado reúne el trabajo de diseño web de este proyecto." },
             ],
         },
-        // PROYECTO: Pizzería.
         {
             id: "pizza",
             title: "Sitio Web Pizzería",
             label: "Gastronomía",
-            category: "web",
-            cover: "pizza",
-            coverTitle: "BUEN DISEÑO.\nBUENA PIZZA.",
-            color: "#f4b785",
             image: "assets/PizzeriaAbbytos.webp",
             url: "https://pizzeriaabbytos.netlify.app/",
             tech: ["HTML", "CSS"],
             summary: "Una propuesta web para una pizzería.",
             story: [
                 { title: "La idea", text: "Llevar una pizzería a la web." },
-                {
-                    title: "La construcción",
-                    text: "Trabajé con HTML y CSS para crear un sitio atractivo y funcional.",
-                },
-                {
-                    title: "El proyecto",
-                    text: "Una pieza de mi portafolio de sitios para gastronomía.",
-                },
+                { title: "La construcción", text: "Trabajé con HTML y CSS para crear un sitio atractivo y funcional." },
+                { title: "El proyecto", text: "Una pieza de mi portafolio de sitios para gastronomía." },
             ],
         },
-        // PROYECTO: Restaurante de Hamburguesas.
         {
             id: "estacion",
             title: "Restaurante de Hamburguesas",
             label: "Gastronomía",
-            category: "web",
-            cover: "estacion",
-            coverTitle: "NEXT STOP:\nBUEN DISEÑO.",
-            color: "#efd46f",
             image: "assets/EpicBurguer.webp",
             url: "https://laestacionabby.netlify.app/",
             tech: ["HTML5", "CSS", "JavaScript"],
             summary: "Diseño y desarrollo para un restaurante de hamburguesas.",
             story: [
-                {
-                    title: "La idea",
-                    text: "Presentar un restaurante mediante su propio sitio web.",
-                },
-                { title: "La construcción", text: "Utilicé HTML5, CSS, SAAS,GULP, JAVASCRIPT para desarrollar su presentación web." },
-                {
-                    title: "El proyecto",
-                    text: "Una web de restaurante con un diseño limpio y funcional.",
-                },
+                { title: "La idea", text: "Presentar un restaurante mediante su propio sitio web." },
+                { title: "La construcción", text: "Utilicé HTML5, CSS, Sass, Gulp y JavaScript para desarrollar su presentación web." },
+                { title: "El proyecto", text: "Una web de restaurante con un diseño limpio y funcional." },
             ],
         },
-        // PROYECTO: Cafetería Nebulatte.
         {
             id: "nebulatte",
             title: "Cafetería Nebulatte",
             label: "Café & atmósfera",
-            category: "web",
-            cover: "nebulatte",
-            coverTitle: "TAKE A\nCOFFEE BREAK.",
-            color: "#c5d1ed",
             image: "assets/Nebulatte.webp",
             url: "https://nebulatte.netlify.app/",
             tech: ["HTML5", "CSS", "JavaScript"],
             summary: "Una cafetería convertida en experiencia digital.",
             story: [
                 { title: "La idea", text: "Diseñar un sitio web para la cafetería Nebulatte." },
-                {
-                    title: "La construcción",
-                    text: "Utilicé HTML5, CSS, SAAS,GULP, JAVASCRIPT para desarrollar su presentación web.",
-                },
-                {
-                    title: "El proyecto",
-                    text: "Una propuesta de diseño limpio y funcional que podés visitar en línea.",
-                },
+                { title: "La construcción", text: "Utilicé HTML5, CSS, Sass, Gulp y JavaScript para desarrollar su presentación web." },
+                { title: "El proyecto", text: "Una propuesta de diseño limpio y funcional que podés visitar en línea." },
             ],
         },
-          // Proyecto: Brasa
-           {
+        {
             id: "BRASA",
             title: "Brasa Restaurante",
             label: "Cortes de carne & parrilla",
-            category: "web",
-            cover: "brasa",
-            coverTitle: "SABOR QUE\nSE SIENTE.",
-            color: "#c5d1ed",
             image: "assets/BRASA.webp",
             url: "https://brasaelartedelfuego.netlify.app/",
             tech: ["HTML5", "CSS", "JavaScript"],
             summary: "Un restaurante de cortes de carne y parrilla.",
             story: [
                 { title: "La idea", text: "Diseñar un sitio web para el restaurante Brasa." },
-                {
-                    title: "La construcción",
-                    text: "Utilicé HTML5, CSS, SAAS,GULP, JAVASCRIPT para desarrollar su presentación web.",
-                },
-                {
-                    title: "El proyecto",
-                    text: "Una propuesta de diseño limpio y funcional que podés visitar en línea.",
-                },
+                { title: "La construcción", text: "Utilicé HTML5, CSS, Sass, Gulp y JavaScript para desarrollar su presentación web." },
+                { title: "El proyecto", text: "Una propuesta de diseño limpio y funcional que podés visitar en línea." },
             ],
         },
-
-
-
-        // Proyecto: Club-27
-           {
+        {
             id: "Club27",
             title: "Club-27",
             label: "Cortes de cabello & barbería",
-            category: "web",
-            cover: "club",
-            coverTitle: "UN ESTILO\nQUE PERDURA.",
-            color: "#2c303a",
             image: "assets/Club27.webp",
             url: "https://club-27.netlify.app/",
             tech: ["HTML5", "CSS", "JavaScript"],
             summary: "Un sitio web para una barbería especializada en cortes de cabello.",
             story: [
                 { title: "La idea", text: "Diseñar un sitio web para la barbería Club-27." },
-                {
-                    title: "La construcción",
-                    text: "Utilicé HTML5, CSS, SAAS,GULP, JAVASCRIPT para desarrollar su presentación web.",
-                },
-                {
-                    title: "El proyecto",
-                    text: "Una propuesta de diseño limpio y funcional que podés visitar en línea.",
-                },
+                { title: "La construcción", text: "Utilicé HTML5, CSS, Sass, Gulp y JavaScript para desarrollar su presentación web." },
+                { title: "El proyecto", text: "Una propuesta de diseño limpio y funcional que podés visitar en línea." },
             ],
         },
-
-
-         // Proyecto: Qburguer
-           {
+        {
             id: "Qburguer",
             title: "Qburguer",
             label: "Restaurante",
-            category: "web",
-            cover: "restaurante",
-            coverTitle: "UN SABOR\nQUE SE SIENTE.",
-            color: "#2c303a",
             image: "assets/Qburguer.webp",
             url: "https://q-burguer.netlify.app/",
             tech: ["HTML5", "CSS", "JavaScript"],
             summary: "Un sitio web para un restaurante de hamburguesas.",
             story: [
                 { title: "La idea", text: "Diseñar un sitio web para el restaurante Qburguer." },
-                {
-                    title: "La construcción",
-                    text: "Utilicé HTML5, CSS, SAAS,GULP, JAVASCRIPT para desarrollar su presentación web.",
-                },
-                {
-                    title: "El proyecto",
-                    text: "Una propuesta de diseño limpio y funcional que podés visitar en línea.",
-                },
+                { title: "La construcción", text: "Utilicé HTML5, CSS, Sass, Gulp y JavaScript para desarrollar su presentación web." },
+                { title: "El proyecto", text: "Una propuesta de diseño limpio y funcional que podés visitar en línea." },
             ],
         },
-
-
-
-
         {
             id: "carmencita",
-            title: "La Cocina De Carmencita",
+            title: "La Cocina de Carmencita",
             label: "Gastronomía",
-            category: "web",
-            cover: "estacion",
-            coverTitle: "NEXT STOP:\nBUEN DISEÑO.",
-            color: "#efd46f",
             image: "assets/Carmencita.webp",
             url: "https://lacocinadecarmencita.netlify.app/",
             tech: ["HTML5", "CSS", "JavaScript"],
-            summary: "Diseño y desarrollo para una pasteleria y reposteria hecha en casa.",
+            summary: "Diseño y desarrollo para una pastelería y repostería hecha en casa.",
             story: [
-                {
-                    title: "La idea",
-                    text: "Presentar un restaurante mediante su propio sitio web.",
-                },
+                { title: "La idea", text: "Presentar un restaurante mediante su propio sitio web." },
                 { title: "La construcción", text: "Trabajé con HTML5, CSS y JavaScript." },
-                {
-                    title: "El proyecto",
-                    text: "Una web de restaurante con un diseño limpio y funcional.",
-                },
+                { title: "El proyecto", text: "Una web de restaurante con un diseño limpio y funcional." },
             ],
         },
-        // PROYECTO: Lumus Pizzería.
         {
             id: "lumus",
             title: "Lumus Pizzería",
             label: "Gastronomía",
-            category: "web",
-            cover: "lumus",
-            coverTitle: "ENCENDÉ\nEL ANTOJO.",
-            color: "#c5112f",
             image: "assets/Lumus.webp",
             url: "https://lumuspizzeria.netlify.app/",
             tech: ["HTML", "CSS", "JavaScript", "Vite", "GSAP"],
             summary: "Una pizzería de Turrialba donde cada pizza tiene su propio color.",
             story: [
                 { title: "La idea", text: "Llevar a la web a LUMUS, una pizzería de La Suiza de Turrialba." },
-                {
-                    title: "La construcción",
-                    text: "Trabajé con HTML, CSS y JavaScript sobre Vite, con GSAP y Lenis para las animaciones que siguen el scroll.",
-                },
-                {
-                    title: "El proyecto",
-                    text: "Una carta animada, un espacio para armar tu pizza y los combos, con pedidos por WhatsApp.",
-                },
+                { title: "La construcción", text: "Trabajé con HTML, CSS y JavaScript sobre Vite, con GSAP y Lenis para las animaciones que siguen el scroll." },
+                { title: "El proyecto", text: "Una carta animada, un espacio para armar tu pizza y los combos, con pedidos por WhatsApp." },
             ],
         },
-        // PROYECTO: AUREN. Al publicarla, poné su dirección en url y aparecen los enlaces.
         {
             id: "auren",
             title: "AUREN",
             label: "Perfumería & tienda en línea",
-            category: "web",
-            cover: "auren",
-            coverTitle: "CADA PERFUME\nES UN MUNDO.",
-            color: "#c6aa78",
             image: "assets/Auren.webp",
             url: "",
             tech: ["Astro", "TypeScript", "Express", "PostgreSQL", "GSAP"],
             summary: "Una tienda de perfumes donde cada fragancia es un mundo.",
             story: [
-                {
-                    title: "La idea",
-                    text: "Crear una tienda de perfumes para Costa Rica donde cada frasco flota en su propio color, rodeado de sus ingredientes.",
-                },
-                {
-                    title: "La construcción",
-                    text: "Utilicé Astro y TypeScript para las páginas, Express y PostgreSQL para el servidor y los datos, y GSAP para el movimiento.",
-                },
-                {
-                    title: "El proyecto",
-                    text: "Catálogo, buscador, cuentas, bolsa, pedidos, inventario y panel de administración. Los precios y las existencias son de demostración.",
-                },
+                { title: "La idea", text: "Crear una tienda de perfumes para Costa Rica donde cada frasco flota en su propio color, rodeado de sus ingredientes." },
+                { title: "La construcción", text: "Utilicé Astro y TypeScript para las páginas, Express y PostgreSQL para el servidor y los datos, y GSAP para el movimiento." },
+                { title: "El proyecto", text: "Catálogo, buscador, cuentas, bolsa, pedidos, inventario y panel de administración. Los precios y las existencias son de demostración." },
             ],
         },
     ],
-    // 02. BANNERS ENTRE SECCIONES.
-    // id debe coincidir con el id del contenedor en index.html.
-    // src vacío muestra la composición con imagen; completarlo activa video MP4.
-    // poster es la imagen de respaldo. eyebrow, title y caption son los textos.
-    // Para activar un video: agregá su archivo a assets/ y completá src.
-    // Se muestra con controles, sin audio automático y con póster de respaldo.
-    banners: [
-        {
-            id: "film-one",
-            src: "",
-            poster: "assets/wanted.webp",
-            // El mono de puntos (js/dot-art.js): mapa de la trama y papel sin el mono. Sin estas dos líneas queda la imagen fija.
-            dots: "assets/mono-puntos.webp",
-            paper: "assets/wanted-fondo.webp",
-            eyebrow: "Diseño que se siente.",
-            title: "house studio",
-            caption: "Diseño que se siente. Ideas que funcionan.",
-        },
+
+    // 02. MUNDOS. Los cinco proyectos de la portada. Las imágenes son src/images/mundos/<id>-h y -v (horizontal y vertical).
+    // ficha: adónde lleva la captura. tema: "claro" = texto blanco sobre el color; "oscuro" = texto negro.
+    mundos: [
+        { id: "lumus", nombre: "Lumus", tipo: "Sitio web", tema: "claro", velo: "#a8120d", captura: "Lumus", url: "https://lumuspizzeria.netlify.app/", texto: "Una pizzería de Turrialba donde cada pizza tiene su propio color.", alt: "El mono, todo en rojo, salta con una rebanada de pizza en la mano" },
+        { id: "qburguer", nombre: "Qburguer", tipo: "Web y marca", tema: "oscuro", velo: "#fb9a10", captura: "Qburguer", url: "https://q-burguer.netlify.app/", texto: "Un restaurante de hamburguesas, del menú al papel que las envuelve.", alt: "El mono, todo en amarillo, come una hamburguesa sentado sobre otra gigante" },
+        { id: "carmencita", nombre: "Carmencita", tipo: "Web y marca", tema: "claro", velo: "#b81447", captura: "Carmencita", url: "https://lacocinadecarmencita.netlify.app/", texto: "Repostería hecha en casa, con personajes que cuentan la historia.", alt: "El mono, todo en rosa y con gorro de chef, presenta un pastel con cereza" },
+        { id: "moonflower", nombre: "Moonflower", tipo: "Identidad visual", tema: "claro", velo: "#67469a", captura: "moonflower/tarjetas", url: "proyectos/#marca-moonflower", texto: "Crochet y arte: una identidad que se teje con personalidad.", alt: "El mono, todo en lila, teje sentado en una luna, entre flores de crochet" },
+        { id: "auren", nombre: "Auren", tipo: "Tienda en línea", tema: "claro", velo: "#1a1ecb", captura: "Auren", url: "proyectos/#auren", texto: "Una tienda de perfumes donde cada fragancia es un mundo.", alt: "El mono, todo en azul y con audífonos, huele un frasco de perfume" },
+    ],
+
+    // 03. VOCES. La frase de cada proyecto, con el retrato del mono (src/images/mundos/retrato-<id>).
+    // color: el del fondo del retrato, para que la foto y la sección sean una sola superficie.
+    voces: [
+        { id: "lumus", nombre: "Lumus", color: "#c91e15", frase: "Cada pizza tiene su propio color.", proyecto: "Lumus Pizzería", detalle: "Sitio web con GSAP y Vite" },
+        { id: "qburguer", nombre: "Qburguer", color: "#f19a07", oscuro: true, frase: "Un sabor que se siente.", proyecto: "Qburguer", detalle: "Sitio web, empaques y menú" },
+        { id: "carmencita", nombre: "Carmencita", color: "#d01c60", frase: "Una marca hecha con mucho cariño.", proyecto: "La Cocina de Carmencita", detalle: "Sitio web, personajes y lettering" },
+        { id: "moonflower", nombre: "Moonflower", color: "#7a50a8", frase: "Ideas que se tejen con personalidad.", proyecto: "MoonFlower", detalle: "Identidad visual para crochet y arte" },
+        { id: "auren", nombre: "Auren", color: "#1c33d6", frase: "Cada perfume es un mundo.", proyecto: "AUREN", detalle: "Tienda en línea con Astro y Express" },
+        { id: "nebulatte", nombre: "Nebulatte", color: "#0a7546", frase: "Una cafetería convertida en experiencia digital.", proyecto: "Cafetería Nebulatte", detalle: "Sitio web con HTML, CSS y JavaScript" },
+    ],
+
+    // 04. PIEZAS. Las que salen en la portada: marca y pieza (por su id en brands).
+    piezas: [
+        ["carmencita", "logo"],
+        ["qburguer", "papas qb"],
+        ["moonflower", "logo"],
+        ["carmencita", "bolsa"],
+        ["qburguer", "poster"],
     ],
 };
 
-/*
-CÓMO AGREGAR UN PROYECTO
-1. Copiá un objeto completo dentro de projects (desde { hasta }).
-2. Separalo del anterior con una coma y elegí un id nuevo.
-3. Completá tus textos, herramientas, enlace e historia real.
-4. Guardá una captura en assets/ y escribí su ruta en image.
-5. Guardá data.js y recargá la página: tarjeta, filtro y contador se actualizan.
-
-No hace falta modificar script.js para sumar proyectos o piezas de marcas.
-Esto es un catálogo local en JavaScript, no una base de datos de servidor.
-*/
-
-/* ==========================================================
-   03. CASOS DE BRANDING
-   Cada marca vive en una sección independiente del portafolio.
-   theme define el estilo CSS, nunca cambia los colores globales.
-   pieces guarda las imágenes completas que se abren en el modal.
-   Cada pieza de pieces es una pestaña del componente de pestañas verticales (js/vertical-tabs.js): título, descripción e
-   imagen. Una pieza con mascots: true muestra brand.mascots (los pasteles recortados) en lugar de una sola imagen.
-   Para agregar piezas, duplicá un objeto con id único dentro de pieces.
-   Los textos describen las piezas recibidas; no suponen bocetos inexistentes.
-   ========================================================== */
+// 05. MARCAS. Casos de identidad visual: paleta y piezas.
 window.STUDIO.brands = [
     {
         id: "carmencita",
@@ -577,11 +395,11 @@ window.STUDIO.brands = [
             },
             {
                 id: "poster",
-                title: "poster promocional",
-                group: "Poster",
+                title: "Póster promocional",
+                group: "Póster",
                 image: "assets/QBurguer/poster.webp",
                 description:
-                    "Un poster promocional que destaca la calidad de los ingredientes y el sabor único de las hamburguesas, utilizando colores cálidos y tipografía llamativa.",
+                    "Un póster promocional que destaca la calidad de los ingredientes y el sabor único de las hamburguesas, utilizando colores cálidos y tipografía llamativa.",
             },
            
             {
