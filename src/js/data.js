@@ -183,7 +183,7 @@ window.STUDIO = {
             title: "AUREN",
             label: "Perfumería & tienda en línea",
             image: "assets/Auren.webp",
-            url: "",
+            url: "https://auren-3fcx.onrender.com/",
             tech: ["Astro", "TypeScript", "Express", "PostgreSQL", "GSAP"],
             summary: "Una tienda de perfumes donde cada fragancia es un mundo.",
             story: [
