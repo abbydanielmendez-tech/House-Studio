@@ -221,6 +221,20 @@ window.STUDIO = {
                 { title: "El proyecto", text: "Un recorrido continuo del jardín a la luna, con los muñecos de la marca repartidos por el camino, un catálogo en forma de libro y pedidos por WhatsApp." },
             ],
         },
+        {
+            id: "la-cueva",
+            title: "La Cueva",
+            label: "Fútbol & boletería en 3D",
+            image: "assets/LaCueva.webp",
+            url: "https://la-cueva-boleteria-demo.vercel.app/",
+            tech: ["React", "Three.js", "Vite", "Express", "SQLite"],
+            summary: "Una boletería donde se elige el asiento sobre el estadio y se mira la cancha desde ahí antes de comprar.",
+            story: [
+                { title: "La idea", text: "Cambiar el mapa plano de las boleterías por el Estadio Ricardo Saprissa en 3D, para que cada persona sepa cómo se ve la cancha desde el lugar que va a elegir." },
+                { title: "La construcción", text: "Modelé el estadio con un programa propio, a partir de OpenStreetMap, imágenes satelitales y fotografías. Three.js lo dibuja en el navegador, React lleva la compra, y una versión con Express y SQLite aparta y firma cada entrada." },
+                { title: "El proyecto", text: "Diez partidos, 79 bloques y 16.902 lugares, con la vista desde cada bloque, reserva de diez minutos y boletos para descargar. Es una demostración sin relación con el club: el pago y la disponibilidad son simulados." },
+            ],
+        },
     ],
 
     // 02. MUNDOS. Los cinco proyectos de la portada. Las imágenes son src/images/mundos/<id>-h y -v (horizontal y vertical).
