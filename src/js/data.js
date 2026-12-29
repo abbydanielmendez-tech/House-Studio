@@ -207,6 +207,20 @@ window.STUDIO = {
                 { title: "El proyecto", text: "Vitrina, catálogo con filtros y buscador, ficha con tallas, carrito y pedido armado por WhatsApp. Es una demostración: los precios y las tallas los confirma la tienda." },
             ],
         },
+        {
+            id: "moonflower",
+            title: "Moonflower",
+            label: "Crochet & mundo interactivo",
+            image: "assets/Moonflower.webp",
+            url: "https://moonflower-mu.vercel.app/",
+            tech: ["Astro", "TypeScript", "WebGL", "Blender", "Python"],
+            summary: "Un mundo tejido a crochet que se recorre siguiendo un hilo.",
+            story: [
+                { title: "La idea", text: "Llevar a la web a Moonflower, una marca de crochet de Turrialba, con un paisaje donde todo es de hilo: los árboles, el agua y hasta la luna." },
+                { title: "La construcción", text: "Utilicé Astro y TypeScript para la página, un motor propio en WebGL para el paisaje, y Blender con Python para tejer cada imagen puntada por puntada." },
+                { title: "El proyecto", text: "Un recorrido continuo del jardín a la luna, con los muñecos de la marca repartidos por el camino, un catálogo en forma de libro y pedidos por WhatsApp." },
+            ],
+        },
     ],
 
     // 02. MUNDOS. Los cinco proyectos de la portada. Las imágenes son src/images/mundos/<id>-h y -v (horizontal y vertical).
