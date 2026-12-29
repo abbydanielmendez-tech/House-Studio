@@ -27,8 +27,10 @@ const IMAGE_ROOT = 'src/images';
 // (fotos o ilustraciones grandes) el color se guarda con pérdida y la transparencia (los bordes) queda idéntica.
 const LOSSLESS_ALPHA_MAX = 300 * 1024;
 // Dirección pública del sitio, sin barra final (ej. 'https://house-studio.com'). Alimenta las etiquetas para
-// compartir (og:url, og:image). También puede venir de la variable de entorno SITE_URL. Vacío = no se publican.
-const SITE_URL = process.env.SITE_URL || 'https://house-studio.netlify.app';
+// compartir (og:url, og:image). Manda la variable de entorno SITE_URL; si no está, la dirección que da Vercel al
+// publicar; y si no, la de acá. Vacío = no se publican.
+const EN_VERCEL = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const SITE_URL = process.env.SITE_URL || (EN_VERCEL ? `https://${EN_VERCEL}` : 'https://house-studio-cr.vercel.app');
 const imageCache = new Map();
 let imageReport = [];
 let missingCaptures = [];
@@ -237,14 +239,9 @@ export async function html() {
     await renderPage('src/auren.html','dist/proyectos/auren/index.html',hash,datos);
     await renderPage('src/arreglo-web.html','dist/arreglo-web/index.html',offerHash,datos);
     if (!SITE_URL.trim()) console.warn('SITE_URL vacío: la vista previa al compartir saldrá sin imagen. Define SITE_URL en gulpfile.js y recompila.');
-    // Caché del navegador (Netlify lee dist/_headers). CSS y JS llevan ?v=<hash>: cambian de URL
-    // cuando cambia su contenido, así que pueden cachearse un año. Las imágenes conservan su nombre:
-    // un día fresco y hasta una semana mientras se revalida en segundo plano.
-    await write('dist/_headers',[
-        '/css/*','  Cache-Control: public, max-age=31536000, immutable',
-        '/js/*','  Cache-Control: public, max-age=31536000, immutable',
-        '/assets/*','  Cache-Control: public, max-age=86400, stale-while-revalidate=604800',''
-    ].join('\n'));
+    // La caché del navegador está en vercel.json. CSS y JS llevan ?v=<hash>: cambian de URL cuando cambia
+    // su contenido, así que pueden cachearse un año. Las imágenes conservan su nombre: un día fresco y hasta
+    // una semana mientras se revalida en segundo plano.
 }
 
 // 8. Informe: pesos antes/después y capturas todavía pendientes.

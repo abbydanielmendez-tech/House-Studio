@@ -86,7 +86,7 @@ Reglas para lo que agregues:
 
 ## Publicar
 
-Netlify publica solo cada cambio que llega a `main`: corre `npm run build` y sirve `dist/`. Antes de subir:
+Vercel publica solo cada cambio que llega a `main`: corre `npm run build` y `npm run check`, y sirve `dist/`. Los ajustes (caché y direcciones con barra final) están en `vercel.json`. Antes de subir:
 
 ```sh
 npm run build
@@ -95,7 +95,7 @@ npm run check
 
 `npm run check` revisa, en las tres páginas, que exista cada recurso, que ningún enlace interno esté roto, que todo el catálogo esté escrito, que aparezca el crédito «Generado por House Studio», que los módulos arranquen sin errores y que las imágenes conserven medidas y transparencia. No reemplaza mirar el sitio en un teléfono.
 
-La dirección pública está en `SITE_URL`, en `gulpfile.js`. Alimenta la URL canónica y la imagen al compartir.
+La dirección pública está en `SITE_URL`, en `gulpfile.js`; al publicar, Vercel pone la suya. Alimenta la URL canónica y la imagen al compartir.
 
 ## Licencias
 
