@@ -235,6 +235,20 @@ window.STUDIO = {
                 { title: "El proyecto", text: "Diez partidos, 79 bloques y 16.902 lugares, con la vista desde cada bloque, reserva de diez minutos y boletos para descargar. Es una demostración sin relación con el club: el pago y la disponibilidad son simulados." },
             ],
         },
+        {
+            id: "casa-turire",
+            title: "Casa Turire",
+            label: "Hotel & recorrido en 3D",
+            image: "assets/CasaTurire.webp",
+            url: "https://casa-turire-demo.vercel.app/es/",
+            tech: ["Astro", "TypeScript", "WebGL", "Blender", "Lenis"],
+            summary: "Un hotel de Turrialba que se recorre en 3D, de la fachada a la piscina, antes de reservar.",
+            story: [
+                { title: "La idea", text: "Proponerle al Hotel Casa Turire un sitio donde conocer la casa sea un paseo: la cámara entra por la puerta, una línea dorada marca el camino y la maqueta se abre por pisos." },
+                { title: "La construcción", text: "Modelé la casa en Blender a partir de fotografías y dibujé las escenas con un motor propio en WebGL. Astro y TypeScript arman las páginas, y Lenis suaviza el recorrido." },
+                { title: "El proyecto", text: "Nueve páginas en español e inglés, con habitaciones, gastronomía, experiencias y galería, y un botón de reserva que abre el sistema del hotel con las fechas elegidas. Es una propuesta, no el sitio oficial del hotel, y la maqueta es ilustrativa." },
+            ],
+        },
     ],
 
     // 02. MUNDOS. Los cinco proyectos de la portada. Las imágenes son src/images/mundos/<id>-h y -v (horizontal y vertical).
