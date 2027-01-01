@@ -338,11 +338,11 @@ window.STUDIO.brands = [
             },
             {
                 id: "lettering",
-                title: "La creación del logotipo",
-                group: "Logo",
+                title: "Los personajes visten el empaque",
+                group: "Packaging",
                 image: "assets/carmencita/lettering.webp",
                 description:
-                    "Exploración de lettering retro y sus variaciones cromáticas. Las formas compactas permiten reconocer el nombre en distintas aplicaciones.",
+                    "Bolsa de papel, envoltura y cinta con el patrón de personajes a color, y el sello de la marca al frente.",
             },
             {
                 id: "mascotas",
@@ -359,7 +359,7 @@ window.STUDIO.brands = [
                 group: "Packaging",
                 image: "assets/carmencita/papel.webp",
                 description:
-                    "Patrón de personajes y dulces para papel de envoltura: un lenguaje gráfico que acompaña al producto.",
+                    "Patrón en tonos chocolate para papel de envoltura: pasteles, barquillos y bolitas que caminan entre cerezas, merengues y corazones.",
             },
             {
                 id: "bolsa",
@@ -367,47 +367,23 @@ window.STUDIO.brands = [
                 group: "Packaging",
                 image: "assets/carmencita/bolsa.webp",
                 description:
-                    "Visualización de la marca aplicada a una bolsa, con fondo rosa y el logotipo en chocolate.",
+                    "Bolsa rosa para llevar, con el logotipo en chocolate y el rostro del personaje sobre el nombre.",
             },
             {
                 id: "branding",
-                title: "Un universo, muchos detalles",
-                group: "Branding",
+                title: "Una caja lista para regalar",
+                group: "Packaging",
                 image: "assets/carmencita/branding.webp",
                 description:
-                    "Presentación de identidad y propuestas de aplicación en empaques, tarjetas y materiales de marca.",
+                    "Caja para pastel con ventana, lazo frambuesa y sello de corazón. El patrón de personajes cubre los costados y las cajas pequeñas.",
             },
             {
                 id: "stickers",
-                title: "Abuela María en movimiento",
+                title: "La abuela, en una sola línea",
                 group: "Ilustración",
                 image: "assets/carmencita/stickers.webp",
                 description:
-                    "Variaciones del personaje y elementos ilustrados que extienden su personalidad.",
-            },
-            {
-                id: "vibes",
-                title: "Good vibes, por porción",
-                group: "Ilustración",
-                image: "assets/carmencita/good-vibes.webp",
-                description:
-                    "Composición editorial con las mascotas de pastel y una estética retro.",
-            },
-            {
-                id: "halloween",
-                title: "Una campaña con mucho espíritu",
-                group: "Campañas",
-                image: "assets/carmencita/halloween.webp",
-                description:
-                    "Pieza de Halloween que combina el producto artesanal con una ambientación de temporada.",
-            },
-            {
-                id: "instagram",
-                title: "Así se vive en Instagram",
-                group: "Instagram",
-                image: "assets/carmencita/instagram.webp",
-                description:
-                    "Captura del perfil enviada para este portafolio. Muestra la aplicación de la identidad en publicaciones y presentación de productos; no es un feed en vivo.",
+                    "Emblema de línea fina: una abuela con gorro de chef, lentes y collar de perlas, dentro de un círculo y sobre una foto de repostería.",
             },
         ],
     },
