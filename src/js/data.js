@@ -279,6 +279,7 @@ window.STUDIO = {
         ["moonflower", "logo"],
         ["carmencita", "bolsa"],
         ["qburguer", "poster"],
+        ["auren", "caja"],
     ],
 };
 
@@ -572,6 +573,106 @@ window.STUDIO.brands = [
                 image: "assets/moonflower/contacto.webp",
                 description:
                     "Pieza de contacto con lettering, motivos de tejido y patrón ondulado.",
+            },
+        ],
+    },
+    {
+        id: "auren",
+        theme: "auren",
+        name: "AUREN",
+        eyebrow: "PERFUMERÍA · IDENTIDAD VISUAL",
+        headline: "El arte de elegir\ntu fragancia.",
+        intro: "Una gota de perfume dentro de la letra A: de ahí salen el símbolo, el arco y todo lo demás. Negro y marfil llevan la marca, y el champagne aparece solo como acento.",
+        palette: [
+            {
+                name: "Negro profundo",
+                color: "#101010",
+            },
+            {
+                name: "Champagne",
+                color: "#c6aa78",
+            },
+            {
+                name: "Marfil",
+                color: "#f5f1e8",
+            },
+            {
+                name: "Gris",
+                color: "#777777",
+            },
+        ],
+        pieces: [
+            {
+                id: "logo",
+                title: "Oro, letra y gota",
+                group: "Logo",
+                image: "assets/auren-marca/logo.webp",
+                description:
+                    "El logotipo vertical: monograma, nombre y eslogan. Las letras de AUREN están dibujadas a medida, no salen de ninguna fuente.",
+            },
+            {
+                id: "gota",
+                title: "Cómo nace el símbolo",
+                group: "Logo",
+                image: "assets/auren-marca/gota.webp",
+                description:
+                    "De la gota sale la A, y de la A el monograma AU, que también es el símbolo químico del oro.",
+            },
+            {
+                id: "conceptos",
+                title: "Tres caminos, uno elegido",
+                group: "Proceso",
+                image: "assets/auren-marca/conceptos.webp",
+                description:
+                    "Los tres conceptos que comparé antes de decidir. Quedó el tercero, el único con un símbolo propio.",
+            },
+            {
+                id: "tipografia",
+                title: "Las letras de la casa",
+                group: "Tipografía",
+                image: "assets/auren-marca/tipografia.webp",
+                description:
+                    "Tenor Sans para el eslogan y los titulares. Hanken Grotesk para los textos, los precios y los botones.",
+            },
+            {
+                id: "caja",
+                title: "Caja para regalo",
+                group: "Packaging",
+                image: "assets/auren-marca/caja.webp",
+                description:
+                    "Propuesta de empaque en negro y en marfil, con una línea champagne que separa la tapa de la base.",
+            },
+            {
+                id: "bolsa",
+                title: "Bolsas de compra",
+                group: "Packaging",
+                image: "assets/auren-marca/bolsa.webp",
+                description:
+                    "La grande lleva el nombre completo. La pequeña, solo el monograma.",
+            },
+            {
+                id: "etiqueta",
+                title: "Etiqueta con forma de arco",
+                group: "Packaging",
+                image: "assets/auren-marca/etiqueta.webp",
+                description:
+                    "La silueta repite la punta de la A. Va atada a la caja con un cordón champagne.",
+            },
+            {
+                id: "tarjeta",
+                title: "Tarjeta de presentación",
+                group: "Papelería",
+                image: "assets/auren-marca/tarjeta.webp",
+                description:
+                    "Monograma champagne sobre negro y datos sobre marfil. El nombre y la dirección web son de ejemplo.",
+            },
+            {
+                id: "instagram",
+                title: "La marca en redes",
+                group: "Aplicación",
+                image: "assets/auren-marca/instagram.webp",
+                description:
+                    "Propuesta de publicación para Instagram: la caja dentro de un arco dorado, con la misma forma de la gota.",
             },
         ],
     },
