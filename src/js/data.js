@@ -249,6 +249,20 @@ window.STUDIO = {
                 { title: "El proyecto", text: "Nueve páginas en español e inglés, con habitaciones, gastronomía, experiencias y galería, y un botón de reserva que abre el sistema del hotel con las fechas elegidas. Es una propuesta, no el sitio oficial del hotel, y la maqueta es ilustrativa." },
             ],
         },
+        {
+            id: "casa-tucan",
+            title: "Casa Tucán",
+            label: "Glamping & patio en 3D",
+            image: "assets/CasaTucan.webp",
+            url: "https://casa-tucan-demo.vercel.app/",
+            tech: ["Astro", "TypeScript", "Three.js", "Blender", "Lenis"],
+            summary: "Un glamping en las faldas del volcán Turrialba que se conoce viviendo una noche: de la puerta naranja a la fogata y al amanecer.",
+            story: [
+                { title: "La idea", text: "Proponerle a Casa Tucán una página que siga el orden de una estadía: se entra por la puerta de una cabaña, cae la noche en el patio, se enciende la fogata y amanece." },
+                { title: "La construcción", text: "Modelé el tucán y el patio con sus seis cabañas en Blender, a partir de fotografías, y calculé la luz de día y de noche por separado. Three.js pasa de una a otra mientras se baja, y Astro y TypeScript arman las páginas." },
+                { title: "El proyecto", text: "Ocho hospedajes con precios y galería, once actividades, preguntas frecuentes y una consulta de fechas que calcula el estimado y abre WhatsApp o el correo. Es una propuesta, no el sitio oficial, y el patio en 3D es ilustrativo." },
+            ],
+        },
     ],
 
     // 02. MUNDOS. Los cinco proyectos de la portada. Las imágenes son src/images/mundos/<id>-h y -v (horizontal y vertical).
